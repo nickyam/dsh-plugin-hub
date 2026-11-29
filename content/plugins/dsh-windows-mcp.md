@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/helloHub1212/dsh-windows-mcp
     install: dsh plugin --profile web add github:helloHub1212/dsh-windows-mcp
+    dsh_host_note: 要 DSH Desktop 0.2.0-rc.2+（桌面版专线），Web 版不适用
     summary: 把 CursorTouch/Windows-MCP 挂到 DSH 自带的 MCP 客户端桥上，让 agent 能截屏、读界面元素、点按输入、读写剪贴板与注册表——那些只有图形界面、没有命令行入口的老软件，也能被它操作。
     features:
     - 18 个桌面工具：屏幕截图、UI 树快照、鼠标键盘输入、剪贴板、进程与注册表，注册成 mcp__windows__* 供模型调用

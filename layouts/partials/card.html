@@ -7,7 +7,7 @@
 {{/* data-hay = 首页行内搜索的匹配源。这里刻意不放 features：133 张卡各塞 5 条功能亮点，
    压缩后要多背 40KB，而功能词搜索由 ⌘K 浮层（search.json）覆盖。 */}}
 {{ $hay := printf "%s %s %s %s %s" $p.name (delimit ($p.aliases | default (slice)) " ") $p.summary (delimit ($p.tags | default (slice)) " ") $p.category_label | lower }}
-<article class="card" data-category="{{ $p.category }}" data-install="{{ $p.install_kind }}" data-hay="{{ $hay }}" data-repo="{{ if $p.repo_confirmed }}1{{ else }}0{{ end }}"{{ if $hide }} hidden{{ end }}>
+<article class="card" data-category="{{ $p.category }}" data-install="{{ $p.install_kind }}" data-host="{{ $p.dsh_host }}" data-hay="{{ $hay }}" data-repo="{{ if $p.repo_confirmed }}1{{ else }}0{{ end }}"{{ if $hide }} hidden{{ end }}>
   <div class="card-top">
     <a class="cat-badge" href="{{ "categories/" | relURL }}{{ $p.category }}/">{{ $p.category_label }}</a>
     {{/* 2026-11-29：安装形态徽章。只在「不能直接抄命令」时出现——
@@ -27,6 +27,13 @@
   <p class="card-summary">{{ $p.summary }}</p>
   <div class="card-foot">
     {{ with $p.gh }}{{ with .pushed_date }}<span class="mini-tag" data-pushed="{{ . }}">{{ . }}</span>{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}
+    {{/* 2026-11-29：宿主版本。只显示下限（≥0.2.2 这类），完整区间放 title——
+       31 条能写成区间的才显示；只有「版本对照表」的 16 条显示成「版本见备注」，
+       既不冒充区间，也不让人以为它没有要求。 */}}
+    {{ with $p.dsh_host }}
+      {{ $head := index (split . " ") 0 }}
+      <span class="mini-tag mini-tag-host" title="README 声明的宿主版本区间：DSH {{ . }}">DSH {{ replace $head ">=" "≥" }}</span>
+    {{ else }}{{ with $p.dsh_host_note }}<span class="mini-tag mini-tag-host" title="{{ . }}">DSH 版本见备注</span>{{ end }}{{ end }}
     {{ with $p.flag }}<span class="mini-tag mini-tag-warn" title="{{ . }}">{{ . }}</span>{{ end }}
   </div>
 </article>

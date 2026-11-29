@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/westanke/dsh-remote-bridge
     install: dsh plugin --profile web add dsh-remote-bridge
+    dsh_host: '>=0.2.2-rc.1 <0.3.0'
     summary: 把 DSH 内核的私有 remote 协议翻译成版本化 REST，让 dsh-companion 等受信手机客户端在离开电脑后仍能用同一套聊天、会话、文件与设备能力；桌面端在设置里提供「手机设置」面板，远程访问默认关闭、不启用时只监听回环地址。
     features:
     - 协议桥接：私有 remote 协议转版本化 REST，聊天、会话、文件、设备全程留在同一台机器，配 dsh-companion 手机端（GitHub / Gitee）使用

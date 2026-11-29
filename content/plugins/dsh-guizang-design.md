@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/op7418/dsh-guizang-design
     install: dsh plugin --profile web add dsh-guizang-design
+    dsh_host: '>=0.2.1-rc.2 <0.3.0'
     summary: 把「歸藏」的内容生产 skill 装进 DSH，提供网页 PPT、图文卡片、网页排版、去 AI 味，外加学你写作语气的语气档案，共用一套设计系统。
     features:
     - 五个 skill：网页 PPT（/guizang-ppt-skill）、图文卡片（/guizang-social-card-skill）、网页排版（/guizang-page-skill）、去 AI 味（/humanizer-zh）、语气档案（/guizang-voice）

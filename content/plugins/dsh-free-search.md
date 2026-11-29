@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/DDDMUC/dsh-free-search
     install: git clone https://github.com/DDDMUC/dsh-free-search.git && dsh plugin --profile web add ./dsh-free-search
+    dsh_host: '>=0.2.1-rc.2 <0.4.0-0'
     summary: 给 DSH 接一批免 Key 的搜索 provider，替换默认那条要走 DeepSeek 官方 Key、用第三方模型也会隐形扣费的搜索通道；多引擎可切换、失败自动回退，还顺带接管网页抓取。
     features:
     - 42 个引擎：DuckDuckGo、Bing、SearXNG、AnySearch、Exa、Tavily、Brave、智谱、秘塔、Kimi、元宝等，默认回退链覆盖 30 个

@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/Totoro-qaq/dsh-plugin-bridge
     install: dsh plugin --profile web add dsh-plugin-bridge
+    dsh_host_note: README 写的是安装准入区间而非逐版本实测：0.5.2 覆盖 0.2.2 线（含 0.2.2-rc.1），0.5.0 候选在 0.2.1-rc.2 上验收
     summary: 任务做到一半要换工具预设时，把会话状态迁移到干净的新预设——五段固定交接（目标 / 当前状态 / 关键决策与约定 / 关键文件 / 下一步）先预览、可编辑、人工确认后才执行，原会话不被改写。只搬决策、路径与现状，不带旧工具装配的调用痕迹；无法保证目标在启动前暂停时失败即关闭、不发模型请求。
     features:
     - 五段固定交接：目标、当前状态、关键决策与约定、关键文件、下一步；0.3.10 起在窄屏也能保持确认按钮可达

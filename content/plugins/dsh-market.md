@@ -19,6 +19,7 @@ params:
     status: community
     repo: https://github.com/dsh-market/dsh-market
     install: dsh plugin --profile web add dshmarket
+    dsh_host: '>=0.1.0-rc.6'
     summary: DSH 内置的插件市场应用：在「插件」页提供一个「市场」标签页，浏览、搜索、筛选、一键安装与切换版本。列表来自官方维护的 awesome-dsh-plugin 精选 Registry（4200+ 插件），支持评论、收藏、分组、备份恢复与更新。
     features:
     - 浏览 / 搜索 / 一键安装：接入官方 curated Registry，卡片带分类、星标、双语描述

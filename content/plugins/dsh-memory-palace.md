@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/lovezi0/dsh-memory-palace
     install: dsh plugin --profile web add github:lovezi0/dsh-memory-palace
+    dsh_host_note: README 标兼容 0.2.2-rc.1 与桌面版，未给区间
     summary: 把 WorkBuddy 那套「记忆就是一个你能直接编辑的 Markdown 文件」搬进 DSH：用户级偏好与项目级约定分层存、跨会话常驻注入，AI 每轮自己整理今日日志，你随时能打开文件改它。
     features:
     - 双层记忆：用户级 ~/.deepseek-harness/MEMORY.md 管跨项目偏好，项目级管项目约定，互不干扰

@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/volcengine/OpenViking
     install: dsh plugin --profile web add @openviking/dsh-memory-plugin
+    dsh_host: '>=0.1.0-rc.6 <1.0.0-0'
     summary: 火山引擎 OpenViking 官方出的 DSH 接入包：每轮按你自己说的话自动召回记忆与画像，会话过程自动采集、到阈值自动提交，并把 OpenViking 服务端的 MCP 工具与 skills 挂进 DSH；前提是有一个连得通的 OpenViking 服务。
     features:
     - 自动召回：每轮 pre-step 只用「用户自己写的话」检索，注入画像、可用记忆索引与技能目录；DSH 注入的时间/插件通知与工具结果不参与查询，纯注入批次不发请求

@@ -15,6 +15,7 @@ params:
     status: community
     repo: https://github.com/omdsh-dev/dsh-gomoku
     install: dsh plugin --profile web add github:omdsh-dev/dsh-gomoku
+    dsh_host: '>=0.2.0-rc.2'
     summary: 在 DSH 里和 AI 下五子棋，也可以让两个 AI 对局看谁棋力更强；15×15 棋盘嵌在侧边栏，每步落子来自 LLM 纯推理判断，黑/白提示词可编辑、推理过程可见。
     features:
     - 人机与双 AI 对弈：执黑/执白/双 AI 三种模式，15×15 无禁手规则

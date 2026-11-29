@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/c1overzz/dsh-bili-scroll
     install: dsh plugin --profile web add https://github.com/c1overzz/dsh-bili-scroll/releases/download/v2.0.2/dsh-bili-scroll-2.0.2.tgz
+    dsh_host: '>=0.1.7-rc.1'
     summary: 每天替你刷一轮 B 站：按关键词搜近几天的视频，逐条读字幕原文（不看摘要）判断值不值得看，写一份 Markdown 报告到 out/<日期>.md，特别值得的留一条评论 @ 你。
     features:
     - 按关键词搜（留空用内置几组），逐条读字幕原文再判断；没字幕的演示类视频先从故事板抽几帧看画面

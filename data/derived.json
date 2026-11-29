@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 22:53",
+  "generated_at": "2026-11-29 23:13",
   "generated_date": "2026-11-29",
   "stats": {
     "plugins": 151,
@@ -19,6 +19,8 @@
       "none": 7
     },
     "plain_count": 47,
+    "host_ranges": 31,
+    "host_notes": 16,
     "confusions": {
       "same_name": 8,
       "package_name": 10

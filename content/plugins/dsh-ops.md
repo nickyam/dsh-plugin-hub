@@ -15,6 +15,7 @@ params:
     status: community
     repo: https://github.com/T-Auto/dsh-ops
     install: dsh plugin --profile web add dsh-ops
+    dsh_host: '>=0.2.2-rc.1'
     summary: 以提高 token 效率为目的的底层操作工具插件，提供 ops 系列工具并隐藏 / 替换部分官方工具，减少 Token 消耗与任务耗时，低改动面、低侵入性。
     features:
     - Bash 与宿主 Shell 隐藏独立配置：Windows 可用 ops_bash 替代 pwsh，也可保留官方 Shell

@@ -16,6 +16,7 @@ params:
     status: community
     repo: https://github.com/bowenliang123/dsh-context
     install: dsh plugin --profile web add dsh-context
+    dsh_host: '>=0.2.0-rc.2'
     summary: 一站式 DeepSeek Harness 上下文可视化插件，提供 Context 面板、浏览器、侧栏与命令，透视上下文的组成、演进、压缩与多 Agent 协作。
     features:
     - 上下文洞察页面：跨会话总览的一级侧边栏面板，含 KPI 栏、活动热力图、汇总组成环形图与会话卡片

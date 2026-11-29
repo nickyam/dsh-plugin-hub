@@ -19,6 +19,7 @@ params:
     status: community
     repo: https://github.com/WhitePlusMS/dsh-git-graph
     install: dsh plugin --profile web add https://github.com/WhitePlusMS/dsh-git-graph/releases/latest/download/dsh-git-graph.tgz
+    dsh_host_note: README 要求 DSH 0.2.2-rc.1，未声明区间
     summary: DSH Web 原生右侧栏里的只读 Git 可视化：浏览提交拓扑、分支、标签、文件改动与历史版本源码，不需要 API Key，也不往会话里塞消息。刻意只读——不 stage、不 commit、不 push。
     features:
     - 提交图：拓扑、分支、标签、HEAD、搜索与历史过滤，保持节点对齐

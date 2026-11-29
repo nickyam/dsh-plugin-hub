@@ -19,6 +19,8 @@ params:
     status: community
     repo: https://github.com/omdsh-dev/DSH-better-sidebar
     install: dsh plugin --profile web add dsh-better-sidebar@latest
+    dsh_host: '>=0.2.1'
+    dsh_host_note: 插件版本要跟宿主对齐：DSH 0.2.2-rc.1+ 装 @0.30.1，0.2.1 线（含当前 latest）装 @0.28.2
     summary: 开放的侧边栏底座：在 DSH 里加一条原生右侧栏 + 自绘底部面板，把文件渲染 / 编辑、终端、侧边对话、Git、子代理等面板整合到一起，并通过 ctx.betterSidebar 服务向所有插件开放，第三方可注册新侧边栏页面。
     features:
     - 右侧栏 + 底部面板双工作台

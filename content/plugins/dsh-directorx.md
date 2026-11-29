@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/LaplaceYoung/dsh-directorx
     install: dsh plugin --profile web add .
+    dsh_host: '>=0.1.1-rc.2'
     summary: 第一个以 DSH 为内核的 Video Agent：从导演决策、剧本分镜，到图像 / 视频 / 音频生成、ffmpeg 剪辑质检与交付，在同一条可审计的生产链上完成。
     features:
     - 无限分镜画布：节点是镜头、连线是承接，DSH 浮窗绑定当前画布工作区，生成条只投递意图

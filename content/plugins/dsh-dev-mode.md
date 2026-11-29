@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/lingyingaojue/dsh-dev-mode
     install: dsh plugin --profile web add github:lingyingaojue/dsh-dev-mode
+    dsh_host: '>=0.2.2'
     summary: 给 DSH 装上开发模式：几句大白话讲需求，它走开工体检 → 写计划 → 独立评审 → 后台实现与自测 → 独立测试 → 修复 → 复测 → 交付的多阶段流水线；你说不清要什么时先给三个具体示例让你选，全程最多问一轮。
     features:
     - 七阶段流水线：体检 → 计划 → 评审 → 实现自测 → 独立测试 → 修复 → 复测交付

@@ -15,6 +15,7 @@ params:
     status: community
     repo: https://github.com/lhh010/dsh-minigames
     install: dsh plugin --profile web add '@dsh-external/dsh-minigames@github:lhh010/dsh-minigames#v0.3.27'
+    dsh_host_note: 按 DSH 版本选插件版本（README：0.1.2-alpha.1 ~ 0.2.1-alpha.1 用新版），装错会崩
     summary: DSH Web UI 浮动小游戏窗口：等待模型回复或修 bug 时的摸鱼神器；折叠态留下可拖动浮动 🎮 按钮，展开态为可拖拽吸附的面板，内置多款离线小游戏。
     features:
     - 折叠/展开窗口：隐藏后留可拖动浮动 🎮 按钮，展开为可拖拽、自动吸附、持久化位置的游戏面板

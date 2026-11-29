@@ -20,6 +20,7 @@ params:
       dsh web
 
       '
+    dsh_host_note: README 分开标 Web 0.2.2-rc.1 与 Desktop 0.2.1-rc.5
     summary: dsh-ios 是 DeepSeek Harness 的 iOS 模拟器插件，在对话中提供实时模拟器画面与通过 USB 连接的真实 iPhone 画面，并赋予 AI 代理 22 个工具来启动设备、构建运行应用、驱动 UI 与调试检查。
     features:
     - 对话内实时模拟器：把 serve-sim MJPEG 流代理到持久右侧栏面板，浏览器不直连模拟器端口

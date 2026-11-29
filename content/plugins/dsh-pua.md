@@ -21,6 +21,8 @@ params:
     status: community
     repo: https://github.com/MichengAI/dsh-pua
     install: dsh plugin --profile web add @michengai/dsh-pua@latest --registry=https://registry.npmjs.org/
+    dsh_host: '>=0.2.2-rc.1 <0.3.0-0'
+    dsh_host_note: 插件版本也分线：0.2.2-rc.1 之前装 1.0.12，0.1.x 装 0.3.28
     summary: 把原版 PUA 带到 DSH：在 Agent 反复失败、过早放弃或草率宣告完成时，提醒换方法、查原因、拿证据；支持 15 种大厂风味与角色模式、会话级开关、按验收结果继续的 Loop 循环与防作弊门。
     features:
     - 遇到困难换方法、完成前核对证据，减少「说完成了却没验证」；效果随模型与任务而定，不保证每次解决

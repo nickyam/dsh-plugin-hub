@@ -67,6 +67,69 @@
   /* 2026-11-29：只保留「安装命令就是裸包名」的条目。和分类是叠加关系，
      不是同一组互斥筛选——分类选「记忆」再勾这个，得到的是记忆类里能一键装的。 */
   var onlyPlain = document.getElementById('only-plain');
+  /* 2026-11-29：按宿主版本筛。只隐藏「README 写了区间、且区间不含这个版本」的卡片；
+     data-host 为空的（没声明，或只给了版本对照表）一律照常显示。
+     宁可多显示一条让人自己去核，也不要因为我的分类不准把能装的藏掉。 */
+  var hostInput = document.getElementById('host-ver');
+  var hostClear = document.getElementById('host-clear');
+  var hostPick = document.getElementById('host-pick');
+  var hostUnknown = 0;
+
+  /* semver 够用的部分：0.2.2-rc.1 这种带预发布段的比较。
+     预发布段按 semver 规则：有预发布 < 无预发布；段内数字比字符串小。 */
+  function parseVer(s) {
+    var m = /^v?(\d+)\.(\d+)(?:\.(\d+))?(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(String(s || '').trim());
+    if (!m) return null;
+    return {
+      nums: [+m[1], +m[2], +(m[3] || 0)],
+      pre: m[4] ? m[4].split('.') : []
+    };
+  }
+  function cmpPre(a, b) {
+    if (!a.length && !b.length) return 0;
+    if (!a.length) return 1;   // 正式版高于同号预发布
+    if (!b.length) return -1;
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      if (a[i] === undefined) return -1;
+      if (b[i] === undefined) return 1;
+      var an = /^\d+$/.test(a[i]), bn = /^\d+$/.test(b[i]);
+      if (an && bn) {
+        if (+a[i] !== +b[i]) return +a[i] < +b[i] ? -1 : 1;
+      } else if (an !== bn) {
+        return an ? -1 : 1;    // 数字标识符低于字母标识符
+      } else if (a[i] !== b[i]) {
+        return a[i] < b[i] ? -1 : 1;
+      }
+    }
+    return 0;
+  }
+  function cmpVer(x, y) {
+    for (var i = 0; i < 3; i++) {
+      if (x.nums[i] !== y.nums[i]) return x.nums[i] < y.nums[i] ? -1 : 1;
+    }
+    return cmpPre(x.pre, y.pre);
+  }
+  /* range 形如 ">=0.2.2-rc.1 <0.3.0-0"，由 build_data.py 规范化过。
+     解析失败一律判「满足」，避免把条目误藏。 */
+  function satisfies(ver, range) {
+    if (!ver || !range) return true;
+    var toks = String(range).split(/\s+/);
+    for (var i = 0; i < toks.length; i++) {
+      var m = /^(>=|<=|>|<|=)?(.+)$/.exec(toks[i]);
+      if (!m) return true;
+      var bound = parseVer(m[2]);
+      if (!bound) return true;
+      var d = cmpVer(ver, bound);
+      var op = m[1] || '>=';
+      var ok = op === '=' ? d === 0
+        : op === '>=' ? d >= 0
+        : op === '>' ? d > 0
+        : op === '<=' ? d <= 0
+        : d < 0;
+      if (!ok) return false;
+    }
+    return true;
+  }
   var pager = document.getElementById('pager');
   var pagerPages = document.getElementById('pager-pages');
   var active = 'all';
@@ -85,6 +148,7 @@
     var q = input.value.trim();
     if (q) params.set('q', q); else params.delete('q');
     if (onlyPlain && onlyPlain.checked) params.set('k', 'plain'); else params.delete('k');
+    if (hostInput && parseVer(hostInput.value)) params.set('v', hostInput.value.trim()); else params.delete('v');
     if (page > 1) params.set('p', String(page)); else params.delete('p');
     var qs = params.toString();
     var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
@@ -133,19 +197,34 @@
     if (resetPage) page = 1;
     var q = input.value.trim().toLowerCase();
     var wantPlain = !!(onlyPlain && onlyPlain.checked);
+    var ver = hostInput ? parseVer(hostInput.value) : null;
+    hostUnknown = 0;
+    if (hostPick) hostPick.classList.toggle('is-invalid', !!hostInput.value.trim() && !ver);
+    if (hostClear) hostClear.hidden = !hostInput.value.trim();
     visible = [];
     cards.forEach(function (card) {
       var okCat = active === 'all' || card.getAttribute('data-category') === active;
       var okQuery = !q || (card.getAttribute('data-hay') || '').indexOf(q) !== -1;
       var okKind = !wantPlain || card.getAttribute('data-install') === 'plain';
+      var cardHost = card.getAttribute('data-host') || '';
+      var okHost = true;
+      if (okCat && okQuery && okKind) {
+        if (!cardHost) hostUnknown++;
+        else if (ver) okHost = satisfies(ver, cardHost);
+      }
       card.hidden = true;
-      if (okCat && okQuery && okKind) visible.push(card);
+      if (okCat && okQuery && okKind && okHost) visible.push(card);
     });
     var totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
     if (page > totalPages) page = totalPages;
     var start = (page - 1) * PAGE_SIZE;
     visible.slice(start, start + PAGE_SIZE).forEach(function (card) { card.hidden = false; });
-    if (count) count.textContent = visible.length + ' 个插件' + (totalPages > 1 ? '（第 ' + page + '/' + totalPages + ' 页）' : '');
+    if (count) {
+      var label = visible.length + ' 个插件';
+      if (ver) label = hostInput.value.trim() + ' 兼容 ' + visible.length + ' 个';
+      if (ver && hostUnknown) label += '（另 ' + hostUnknown + ' 条未标版本，未隐藏）';
+      count.textContent = label + (totalPages > 1 ? '（第 ' + page + '/' + totalPages + ' 页）' : '');
+    }
     if (noResult) noResult.hidden = visible.length !== 0;
     renderPager(totalPages);
     syncUrl();
@@ -197,6 +276,22 @@
 
   if (onlyPlain) {
     onlyPlain.addEventListener('change', function () { apply(true); });
+  }
+
+  if (hostInput) {
+    /* 输入即筛，但版本号是「打到一半也能匹配」的东西（0.2 → 0.2.0），
+       所以不做防抖也不做格式拒绝：解析不了就只标红、不筛。 */
+    hostInput.addEventListener('input', function () { apply(true); });
+    hostInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { hostInput.value = ''; apply(true); }
+    });
+  }
+  if (hostClear) {
+    hostClear.addEventListener('click', function () {
+      if (hostInput) hostInput.value = '';
+      apply(true);
+      if (hostInput) hostInput.focus();
+    });
   }
 
   // 分类栏横向滚动提示：还有内容时显示渐隐 + 右箭头，滚到头自动隐藏
@@ -260,6 +355,7 @@
   var initP = parseInt(params.get('p') || '1', 10);
   if (initQ) input.value = initQ;
   if (onlyPlain && params.get('k') === 'plain') onlyPlain.checked = true;
+  if (hostInput && params.get('v')) hostInput.value = params.get('v');
   if (initC !== 'all' && filters.some(function (b) { return b.getAttribute('data-filter') === initC; })) {
     setActive(initC);
   }

@@ -22,6 +22,7 @@ params:
     status: community
     repo: https://github.com/bigbigtooth/DSH-DevOps-Plugin
     install: dsh plugin --profile web add @bigbigtooth/dsh-devops
+    dsh_host_note: README 只给实测组合：dsh-devops 0.5.0 / 0.4.x 配 DSH 0.1.5-rc.2，未声明区间
     summary: 把服务器运维搬进 DSH Web 侧栏：管理 SSH 服务器、监控硬件 / 进程 / 日志、定时做只读 AI 巡检，并把 Git 仓库部署到服务器，形成可复用的部署闭环。
     features:
     - SSH 服务器管理：添加前强制真实登录测试，首次连接核对并保存主机指纹、指纹变化即暂停；插件私有 SSH 配置与系统配置隔离，支持私钥与跳板机

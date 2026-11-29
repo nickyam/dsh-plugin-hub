@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/STARDUSTLC666/dsh-ppt
     install: dsh plugin --profile desktop add dsh-ppt
+    dsh_host: '>=0.2.2-rc.3'
     summary: DSH 的大师级演示文稿引擎与实体胶片灯箱工作台，从文档/表格/流程图/旧 PPTX 出发，一键产出离线 HTML 放映稿与 100% 原生可编辑 PPTX；内置三层「首席艺术总监」导演词与 41 种双端同构图谱，支持三模路由、企业品牌宪章锁与逆向 Office 导出。
     features:
     - 三模路由：有资料直出 / 零资料 8 域权威深研 / Mode C 本地多源融合加外源对标；零新增依赖直吞 pdf/docx/xlsx/csv/pptx/图片

@@ -15,6 +15,7 @@ params:
     status: community
     repo: https://github.com/NanmiCoder/dsh-agent-teams
     install: dsh plugin --profile web add github:NanmiCoder/dsh-agent-teams
+    dsh_host_note: README 给的是兼容矩阵，需按矩阵挑宿主版本
     summary: 把当前 DSH 会话变成队长，可组装持久化的子智能体、把目标拆成依赖感知的任务，并通过直接消息协调工作；提供团队协议、14 个协调工具、持久状态、自动共享任务调度器与实时 Web UI，无需额外工作流引擎。
     features:
     - 队长制委派：当前会话化身队长，组建团队、分配角色、汇总最终结果

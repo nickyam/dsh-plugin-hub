@@ -16,6 +16,7 @@ params:
     status: community
     repo: https://github.com/yjh051108/dsh-routing-suite
     install: dsh plugin --profile web add github:yjh051108/dsh-routing-suite
+    dsh_host: '>=0.1.0-rc.6 <0.2.0'
     summary: 注入器 × 思维模式路由 × 分级模式的套装：含运行时注入器、任务感知推理模式路由预设与分级任务协议（含红队门与审计端点）。
     features:
     - 运行时注入器：dev_* 工具全家桶（注入 / 热重载 / 侧挂转正 / 卸载 / 路由自愈）

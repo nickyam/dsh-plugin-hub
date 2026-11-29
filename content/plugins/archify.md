@@ -16,6 +16,7 @@ params:
     status: community
     repo: https://github.com/tt-a1i/archify
     install: dsh plugin --profile web add @tt-a1i/archify-dsh@1.2.0
+    dsh_host_note: 宿主按插件版本锁死：1.2.0 要 0.2.2-rc.5、1.1.0 要 0.2.1-rc.2、1.0.0 要 0.1.2-rc.1
     summary: 把想法、计划或代码库变成交互式图表的 agent skill；针对 DSH 提供社区维护的插件集成（@tt-a1i/archify-dsh），可在 DSH 对话里调用 archify 技能生成架构图、流程图、系统拓扑图。
     features:
     - 多种交互式图表：支持架构图、工作流、序列图、数据流、ERD、类图等 10 种，从文字描述或真实代码库生成可探索的独立 HTML

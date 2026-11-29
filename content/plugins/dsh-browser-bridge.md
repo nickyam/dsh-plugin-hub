@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/omdsh-dev/dsh-browser
     install: curl -fsSL https://raw.githubusercontent.com/Lum1104/dsh-browser/refs/heads/main/scripts/install.sh | bash
+    dsh_host_note: 工作区固定 DSH 0.2.2-rc.2，其他版本未声明支持
     summary: 把 DSH 接到你正在用的 Chrome / Firefox 标签页上的桥插件加 MV3 扩展：模型直接读取当前页面、点按输入、导航和管理标签页，复用已有登录态与 Cookie，侧栏即可对话；无需视觉能力即可操作浏览器。与本站已收的 dsh-browser（CJYLZS，每会话起一个隔离 Chrome 进程）是两套不同实现。
     features:
     - 连接现有标签页：不新起浏览器实例，保留登录态、会话与 Cookie；Chrome 本机免配置，Firefox 需在扩展设置里填 ~/.dsh/ext-bridge-token 的 bearer token

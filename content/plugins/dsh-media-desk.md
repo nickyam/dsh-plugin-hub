@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/woniuniuniu/dsh-media-desk
     install: dsh plugin --profile web add dsh-media-desk
+    dsh_host: '>=0.2.0 <0.3.0'
     summary: 装在 DSH 侧栏的自媒体创作工作台，一句话记灵感，一键生成口播脚本、标题、视频封面、配图和分镜，并支持排期与发布复盘。
     features:
     - 灵感墙：文字、链接、图片、视频、金句贴成卡片，无限画布或信息流视图，相关灵感按相关度自动靠拢

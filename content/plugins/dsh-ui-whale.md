@@ -16,6 +16,7 @@ params:
     status: community
     repo: https://github.com/lhh010/dsh-ui-whale
     install: dsh plugin --profile web add '@dsh-external/dsh-ui-whale@github:lhh010/dsh-ui-whale#v0.3.31'
+    dsh_host_note: 按 DSH 版本选插件版本（0.1.2-alpha.1 ~ 0.2.1-alpha.1 用新版），装错会崩
     summary: DSH Web UI 的常驻像素鲸鱼伙伴插件：在会话标题栏常驻一只手绘像素小鲸鱼，随会话快照实时反应——空闲眨眼、偶尔摆尾、思考时持续动、回合完成喷水、点击冒爱心、空闲久了睡觉，零核心改动。
     features:
     - 常驻像素鲸鱼：会话标题栏右侧一只手绘像素小鲸鱼，随会话状态实时反应

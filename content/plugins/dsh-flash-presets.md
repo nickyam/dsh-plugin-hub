@@ -20,6 +20,8 @@ params:
     status: community
     repo: https://github.com/LarryE135/dsh-flash-presets
     install: dsh plugin --profile web add dsh-flash-presets@0.3.1
+    dsh_host: '>=0.2.1-rc.5 <0.3.0'
+    dsh_host_note: README 写的适配区间是 0.2.1-rc.5 ~ 0.2.2
     summary: 专为 DeepSeek V4.1 Flash 调校的 DSH agent 预设包：更短上下文窗口 + 工具裁切 + 低频工具优化 + run_code 合并调用，并内置一份「干活规矩」（如 20 轮内完成、长结果只看末尾、检查通过就交付），在不改变模型能力上限的前提下用更低预算完成能力范围内的任务。
     features:
     - 13 条效率规矩：20 轮内完成、超长运行结果只看最后几行、检查通过即交付不再额外测试等，核心是管住「什么时候停手」

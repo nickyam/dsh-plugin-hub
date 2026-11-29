@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/Nwflower/dsh-claude-style
     install: dsh plugin --profile web add dsh-claude-style
+    dsh_host: '>=0.2.2-rc.3'
     summary: 为 DSH Web GUI 复刻 Claude Code Desktop 风格与交互的主题插件：Claude/DeepSeek 品牌切换、六套配色预设、亮暗跟随系统，并含消息回退与版本历史等交互增强，同时只启用一个主题。
     features:
     - 外观：Claude/DeepSeek 品牌切换、亮暗跟随系统，Claude/DeepSeek/羊皮纸/森林/暮色/蔷薇六套配色预设，可编辑/新建/复制/重命名/删除

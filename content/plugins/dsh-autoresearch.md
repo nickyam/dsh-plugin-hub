@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/aa2246740/dsh-autoresearch
     install: dsh plugin --profile web add github:aa2246740/dsh-autoresearch#v1.0.11
+    dsh_host_note: README 标适配 DSH 0.2.1-rc.5，未给区间
     summary: 给 DSH 加一个持久化的自动研究/实验循环：创建一个目标后 Agent 连续修改、测量、保留或回滚，会话顶部面板显示结果；开工前先建本地保护，能用 Git 就存基线、否则打私有快照，翻车自动恢复受保护文件。
     features:
     - 自动实验循环：创建目标后连续改→测→留/回滚，结果在会话顶部面板可见

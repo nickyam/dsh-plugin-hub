@@ -19,6 +19,7 @@ params:
     status: community
     repo: https://github.com/hovocope135-tech/DSH-projects
     install: dsh plugin --profile web add deepseek-harness-projects-plugin@preview
+    dsh_host: '>=0.2.0 <0.3.0'
     summary: 个人助理管理任务与项目：拆分任务、记上下文、看板验收，npm 包 deepseek-harness-projects-plugin@preview，MIT，engines.dsh >=0.2.0 <0.3.0。让人从整理上下文的杂活中解放出来，只需感知目标和完成标准。
     features:
     - 一切围绕任务本身的属性去组织context，管理多agent是伪命题，真正需要管理的只有context

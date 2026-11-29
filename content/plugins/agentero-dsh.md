@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/poco-ai/agentero-dsh-plugin
     install: dsh plugin --profile web add agentero-dsh
+    dsh_host: '>=0.2.0 <0.3.0'
     summary: 把本地优先的科研工作台 Agentero 接进 DSH，在对话旁开文献库与 PDF 阅读器，让 Agent 查论文、划词翻译、写笔记、整理结论，资料留在本机 Vault。
     features:
     - 读文献：搜索、标签、按 arXiv、DOI 或链接导入、补下载、删除到回收站，回答时引用真实本地论文

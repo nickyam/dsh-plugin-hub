@@ -126,6 +126,30 @@ def install_kind(install):
     return "manual"
 
 
+HOST_TOK = re.compile(r"^(>=|>|<=|<|=)?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
+
+
+def host_range(value):
+    """把 dsh_host 规范成「>=X <Y」形式；非法返回 None 交给调用方报错。
+
+    只接受空格分隔的比较项，以及裸版本号（按「最低版本」处理）。
+    刻意不实现 ^ / ~ / || 与「0.2.x」这类写法：
+      - README 里的写法就是 >= / < 或一句话，多一套语法只会让我猜错；
+      - 猜错的代价是把一个其实能装的插件从结果里藏掉，比不做筛选更糟。
+    转换成一句话就说不清的（版本→插件版本的对应表、Web/Desktop 两条线），
+    不写 dsh_host，只写 dsh_host_note，由前端当「未声明」处理、永不隐藏。
+    """
+    s = " ".join((value or "").split())
+    if not s:
+        return None
+    out = []
+    for tok in s.split(" "):
+        if not HOST_TOK.match(tok):
+            return None
+        out.append(tok if tok[0] in "><=" else ">=" + tok)
+    return " ".join(out)
+
+
 def main():
     sources = load("sources.yaml")
     categories = load("categories.yaml")
@@ -305,6 +329,16 @@ def main():
         p["repo_confirmed"] = bool(p.get("repo"))
         # 安装形态：卡片徽章 + 首页「只看一键装」筛选都读这个字段
         p["install_kind"] = install_kind(p.get("install"))
+        # 宿主版本约束：能写成区间的进 dsh_host（前端可算），
+        # 写不成的（版本→插件版本对照、Web/Desktop 双线）只留 dsh_host_note。
+        if p.get("dsh_host"):
+            rng = host_range(p["dsh_host"])
+            if not rng:
+                errors.append(
+                    f"插件 {p.get('id')} 的 dsh_host 写法不合法：{p['dsh_host']!r}"
+                    "（只支持 >= / > / <= / < 加空格分隔，或裸版本号）"
+                )
+            p["dsh_host"] = rng or p["dsh_host"]
 
         # GitHub 公开数据：只留展示需要的字段，别把整包元数据塞进 HTML
         slug = ""
@@ -436,6 +470,12 @@ def main():
                 k: sum(1 for p in plugins if p["install_kind"] == k) for k in INSTALL_KINDS
             },
             "plain_count": sum(1 for p in plugins if p["install_kind"] == "plain"),
+            # 宿主版本：能参与筛选的是 host_ranges（有区间），
+            # host_notes 是「README 要求了版本但写成对照表」，前端一并当未声明、不隐藏。
+            "host_ranges": sum(1 for p in plugins if p.get("dsh_host")),
+            "host_notes": sum(
+                1 for p in plugins if not p.get("dsh_host") and p.get("dsh_host_note")
+            ),
             "confusions": {
                 "same_name": len(confusions.get("same_name") or []),
                 "package_name": len(confusions.get("package_name") or []),

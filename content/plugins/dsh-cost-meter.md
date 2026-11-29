@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/Han-1413141/dsh-cost-meter
     install: dsh plugin --profile web add dsh-cost-meter
+    dsh_host: '>=0.2.0'
     summary: DSH 的统一成本账本：按会话、模型、调用与轮次追踪费用和 Token，集中查看账户余额、订阅额度与预算，并把 API 按量费用与 Plan 折算分开统计，支持多厂商价目表与峰谷提醒。
     features:
     - 会话与调用成本：输入框、顶栏与每轮显示费用，可查费率、Token、记录的输入与工具结果，含主 / 子 Agent 成本归属

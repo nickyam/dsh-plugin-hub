@@ -16,6 +16,7 @@ params:
     status: community
     repo: https://github.com/liguobao/ds-harness-remote
     install: dsh plugin --profile desktop add -w ds-harness-remote@0.6.3
+    dsh_host_note: README 标基线 dsh-v0.2.2-rc.1，未给兼容区间
     summary: ds-harness-remote 是基于 DeepSeek Harness 插件机制的远程访问方案，通过低延迟、端到端加密的 P2P / 中继网络，让你用手机、电脑或浏览器随时连回本地 DSH 工作区，无需公网端口。
     features:
     - 多端远程访问：Web、PC、移动端访问本地 Harness 实例，DSH 优先并兼容 Codex / Cursor / Antigravity 等

@@ -80,6 +80,12 @@
             {{ if ne $p.install_kind "plain" }}{{ partial "install-badge.html" (dict "kind" $p.install_kind "hint" true) }}{{ end }}
             {{ else }}<span class="muted">README 未给安装命令（清单 / 市场类条目常见）；到仓库看它的用法说明。</span>{{ end }}
           </dd></div>
+          <div><dt>宿主版本</dt><dd>
+            {{ with $p.dsh_host }}<code class="code-inline">{{ . }}</code>
+              <span class="muted">（README 声明的 DSH 版本区间，首页可按版本筛）</span>
+            {{ else }}<span class="muted">README 未声明可换算的版本区间</span>{{ end }}
+            {{ with $p.dsh_host_note }}<div class="host-note">{{ . }}</div>{{ end }}
+          </dd></div>
           <div><dt>标签</dt><dd>
             {{ range $p.tags }}
               {{ $n := 0 }}{{ with index site.Taxonomies.tags . }}{{ $n = len . }}{{ end }}

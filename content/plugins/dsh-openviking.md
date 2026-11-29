@@ -22,6 +22,7 @@ params:
     status: community
     repo: https://github.com/Rxiain/dsh-openviking
     install: dsh plugin --profile web add github:Rxiain/dsh-openviking
+    dsh_host: '>=0.1.7-rc.2'
     summary: 把火山引擎开源的 OpenViking 接进 DSH：user + agent 双空间的检索、资源管理、自动召回与会话记忆，每轮执行前可先翻一遍你的画像（如「中文、简洁」），越用越懂你；需本地跑一个 OpenViking 服务（默认 http://localhost:1933）。
     features:
     - 双空间记忆：user / agent 双空间的语义搜索（memsearch，含 deep 模式带会话上下文）、快速查找（memfind）、读取 viking:// URI（memread）与浏览文件系统（membrowse）

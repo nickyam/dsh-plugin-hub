@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/omdsh-dev/dsh-ego-browser
     install: dsh plugin --profile desktop add dsh-ego-browser
+    dsh_host: '>=0.1.2-rc.1'
     summary: 把 ego-lite（给 AI Agent 用的 Chromium）接进 DSH，并在右侧边栏开一扇实时的窗：agent 在点哪里、滚到哪、卡在哪个验证码上都看得见，你也能直接在画面上点一下把它接管过来。
     features:
     - 实时观察窗：SSE 推流 + 标签条 + 历史抽屉，画面后端可选 CDP JPEG 或 FFmpeg H.264

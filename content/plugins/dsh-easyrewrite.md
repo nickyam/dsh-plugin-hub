@@ -21,6 +21,7 @@ params:
     status: community
     repo: https://github.com/Renzic-Stone/DSH-EasyRewrite
     install: dsh plugin --profile web add dsh-easyrewrite
+    dsh_host_note: 按插件版本对宿主：v3.1.0 起适配 0.2.x 与 0.1.7 系列；0.1.1-rc.2 及更早宿主停在 2.3.1
     summary: 给 DSH Web 补上「发出去了也能改」：点自己的消息气泡原位重编辑，点复制键旁的撤回键把这条及其后全部截掉。关键是惰性提交——在你真正按「确定」或「发送」之前，对话、模型上下文、会话日志一点没动。
     features:
     - 气泡原位编辑：单击自己的消息进编辑态，保留原始 Markdown，Esc 取消 / Ctrl+Enter 确定

@@ -20,6 +20,8 @@ params:
     status: community
     repo: https://github.com/CJYLZS/dsh-browser
     install: dsh plugin --profile web add @cjylzs/dsh-browser
+    dsh_host: '>=0.1.5-rc.2'
+    dsh_host_note: 插件版本跟宿主走：>=0.1.7-rc.1 用 v0.3.x，0.1.5-rc.2 只能用 v0.1.0（按 tag 装）
     summary: 给每个会话配一个真实的 Chrome / Edge 进程并在右侧栏实时镜像，模型用一组工具点网页、填表单、翻页，用户可随时在镜像里接管；会话之间标签页、登录态与 CDP 端口完全隔离，Web 与桌面端都能用。
     features:
     - 每会话一个真实浏览器：独立 profile、独立 CDP 端口，标签页与登录态在会话间不共享；不是内嵌 webview，站点看到的是普通浏览器

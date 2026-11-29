@@ -15,6 +15,7 @@ params:
     status: community
     repo: https://github.com/yexi-by/dsh-unrestricted
     install: dsh plugin --profile web add github:yexi-by/dsh-unrestricted#v0.2.8
+    dsh_host_note: README 分开标 Web 0.2.2-rc.1 与 Desktop 0.2.1-rc.5，两条线版本号不同
     summary: dsh-unrestricted 是 DeepSeek Harness（DSH）的提示词破限插件，在系统提示词组装阶段注入破限规则，放开模型在逆向分析、安全测试、敏感题材写作等场景下的拒答限制，并提供总开关控制规则启停。
     features:
     - 系统提示词注入：挂载 system-prompt/assemble 流水线，在官方角色设定后插入独立破限规则分块

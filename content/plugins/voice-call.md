@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/crease123/voice-call
     install: dsh plugin --profile web add voice-call
+    dsh_host: '>=0.2.2-rc.1 <0.3.0-0'
     summary: 在当前会话里直接开口说话：一句说完停顿就自动转成文字发出，Agent 回复按句朗读，播报中开口即可打断；语音识别与合成可分别选 DeepSeek 或豆包，凭据用你自己的。
     features:
     - 停顿即发送：说完停半秒自动转写并提交，不点发送也不做二次确认；通话前没发出去的草稿在挂断后仍然保留

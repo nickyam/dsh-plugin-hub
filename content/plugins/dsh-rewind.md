@@ -22,6 +22,7 @@ params:
     status: community
     repo: https://github.com/SiriLee/dsh-rewind
     install: dsh plugin --profile web add dsh-rewind-plugin
+    dsh_host_note: README 没给区间，兼容范围见 package.json 的 engines.dsh
     summary: 在原会话内一键回退到任意更早的用户消息，把目标消息及其之后的内容同时从模型上下文与界面撤回，原提示词自动回填输入框；可选连同写类工具改过的文件一起还原，对齐 Claude Code 的 /rewind 语义，不新建分支、不换窗口。
     features:
     - 就地消息回退：目标消息及其后的内容从模型上下文与渲染对话中一并撤回，原提示词回填输入框可改后重发；全程在原会话完成，不新建分支、不残留副本

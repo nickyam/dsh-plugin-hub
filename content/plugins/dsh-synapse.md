@@ -16,6 +16,7 @@ params:
     status: community
     repo: https://github.com/liangmianya/dsh-synapse
     install: dsh plugin --profile desktop add dsh-synapse
+    dsh_host: '>=0.1.7-rc.2'
     summary: DSH 的可视化对话工作台，把同一工作区中的会话、追问和分支组织成一张可浏览、可拖拽、可缩放的地图，保留 DSH 原生会话作为唯一事实来源。
     features:
     - 对话地图：把连续追问、分支和不同会话放到同一张可操作的画布上

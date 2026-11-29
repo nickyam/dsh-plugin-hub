@@ -20,6 +20,8 @@ params:
     status: community
     repo: https://github.com/anweat/dsh-web-search-pro
     install: dsh plugin --profile web add dsh-web-search-pro@0.2.4
+    dsh_host: '>=0.2.0-0 <0.2.3-0'
+    dsh_host_note: 0.2.4 只支持 0.2.0 / 0.2.1 / 0.2.2 三条线的 rc 段，DSH 0.3.x 不能用
     summary: DSH 的增强型网页搜索插件：多引擎与平台来源统一成「证据包」返回，常驻上下文只有两个工具；SQLite + LRU 双层缓存让查过的东西可复用。
     features:
     - 证据包模式：给 search.run 一句任务目标，返回按需求评分后的摘录和未满足的缺口，不是一串结果列表，上下文占用更少

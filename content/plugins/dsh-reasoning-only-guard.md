@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/apex-mochen/dsh-reasoning-only-guard
     install: dsh plugin --profile web add github:apex-mochen/dsh-reasoning-only-guard
+    dsh_host: '>=0.1.0 <0.2.0'
     summary: 挡住「模型只在推理通道里答完、正文一个字没有」的那种轮次——它会在会话日志里存下一条空的 assistant 消息，而网关会以「content or tool_calls must be set」拒掉之后每一轮，整个会话从此报废。插件在落盘前补一小段文字，让这条消息永远不为空。
     features:
     - 只补空轮：本轮既没有可见文字也没有工具调用时才注入；带内容的轮次原样透传，不删不改

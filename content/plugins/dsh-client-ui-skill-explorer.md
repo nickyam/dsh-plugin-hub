@@ -20,6 +20,7 @@ params:
     status: community
     repo: https://github.com/zhu1090093659/dsh-web/tree/dev/packages/dsh-skill-explorer
     install: dsh plugin --profile web add @linxin666/dsh-client-ui-skill-explorer
+    dsh_host: '>=0.2.2-rc.3'
     summary: 在 DSH 侧栏加一行「Skill Center」，按来源分层浏览当前加载的技能，用每行开关决定某个技能给不给模型调用（改 SKILL.md 头部的 disable-model-invocation），并提供可视化编辑、导入与安全回收站。
     features:
     - 按来源分组：系统自带、项目 .dsh/skills 与 .agents/skills、自定义目录、用户级 ~/.dsh/skills 与 ~/.agents/skills、运行时注册

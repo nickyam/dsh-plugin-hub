@@ -19,6 +19,7 @@ params:
     status: community
     repo: https://github.com/MichengAI/dsh-skills-manager
     install: dsh plugin --profile web add @michengai/dsh-skills-manager@latest --registry=https://registry.npmjs.org/
+    dsh_host: '>=0.2.0-rc.1 <0.3.0-0'
     summary: 把散落在本机与项目里的 Agent 技能收拢到 DSH 统一管理：全局 / 项目 / 发现 / 回收站四视图，跨 20 多种工具与 CLI 环境读取，并从技能市场与公开仓库浏览、订阅、增量更新与备份回退。
     features:
     - 四视图集中管理：全局技能、项目技能、发现、回收站，支持搜索、状态筛选与来源折叠

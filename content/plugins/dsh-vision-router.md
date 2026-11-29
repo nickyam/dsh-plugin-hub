@@ -22,6 +22,7 @@ params:
     status: community
     repo: https://github.com/ysr666/dsh-vision-router
     install: dsh plugin --profile web add dsh-vision-router
+    dsh_host: '>=0.2.1-rc.5 <0.3.0-0'
     summary: 给纯文本 DSH 模型装上「眼睛」：内置免 Key 视觉链与十多个像素级视觉工具，看图问答、目标定位、裁剪取色、抠图、截图等都能当普通工具调用来做；需要时点输入框旁的 👁 Vision 开关，图进入会话日志、可溯源可复现。
     features:
     - 免 Key 开箱可用：内置免费视觉后端，一键安装、无需 Python、无需自己配 Key；另有匿名 cloud 兜底，默认即会把图片发给云端视觉模型（涉密内容须开 strict local-only）
