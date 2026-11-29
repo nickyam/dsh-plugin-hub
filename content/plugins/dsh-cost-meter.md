@@ -8,7 +8,7 @@ tags: &id001
 - 用量
 - 多厂商
 - 预算
-weight: 1040
+weight: 1050
 params:
   plugin:
     id: dsh-cost-meter
@@ -48,7 +48,7 @@ params:
     entry_updated: '2026-11-17'
     category_label: 模型与计费
     status_label: 社区
-    weight: 1040
+    weight: 1050
     url: /plugins/dsh-cost-meter/
   generated: true
 lastmod: '2026-11-17'

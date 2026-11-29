@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-27 15:55",
-  "generated_date": "2026-11-27",
+  "generated_at": "2026-11-29 21:56",
+  "generated_date": "2026-11-29",
   "stats": {
-    "plugins": 147,
-    "repos_confirmed": 147,
+    "plugins": 151,
+    "repos_confirmed": 151,
     "categories": 13,
-    "stars_median": 597,
-    "stars_median_label": "597",
-    "gh_synced": 146,
-    "gh_synced_at": "2026-11-27T07:33:09Z"
+    "stars_median": 548,
+    "stars_median_label": "548",
+    "gh_synced": 150,
+    "gh_synced_at": "2026-11-29T13:56:35Z"
   },
   "categories": [
     {
@@ -27,7 +27,7 @@
       "id": "tool",
       "label": "工具与能力",
       "desc": "搜索、浏览器、视觉、文件引用",
-      "count": 22
+      "count": 23
     },
     {
       "id": "workflow",
@@ -39,7 +39,7 @@
       "id": "memory",
       "label": "记忆与知识",
       "desc": "跨会话记忆、项目上下文、知识库",
-      "count": 15
+      "count": 16
     },
     {
       "id": "billing",
@@ -63,7 +63,7 @@
       "id": "fun",
       "label": "娱乐与彩蛋",
       "desc": "皮肤、桌宠、小游戏",
-      "count": 18
+      "count": 19
     },
     {
       "id": "model",
@@ -81,7 +81,7 @@
       "id": "content",
       "label": "内容创作与办公",
       "desc": "长文写作、PPT、表格与文档",
-      "count": 11
+      "count": 12
     },
     {
       "id": "remote",

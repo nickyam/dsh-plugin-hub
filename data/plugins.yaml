@@ -35,6 +35,7 @@
   - wx-aling
   - wx-wawa
   - wx-xiaolai-2026-11-16
+  - wx-akent-2026-11-09
 - id: dsh-find-plugin
   name: dsh-find-plugin
   category: market
@@ -192,6 +193,7 @@
   - wx-dabaihua
   - tree-top10
   - wx-ruanjian
+  - wx-akent-2026-11-09
 - id: dsh-desktop
   name: DSH Desktop
   aliases:
@@ -248,6 +250,7 @@
   - wx-xiaobai
   - wx-wawa
   - wx-xiaolai-2026-11-16
+  - wx-akent-2026-11-09
 - id: selection-toolbar
   name: 划词工具条
   category: ui
@@ -453,6 +456,7 @@
   refs:
   - baike-dsh
   - wx-shixiang
+  - wx-akent-2026-11-09
 - id: skill-report
   name: 技能调用报告
   category: tool
@@ -1779,6 +1783,7 @@
   - wx-shuzishanshui
   - wx-top10-30d
   - wx-xingyun
+  - wx-akent-2026-11-09
 - id: dsh-codex-ui
   name: DSH Codex UI
   aliases:
@@ -2110,7 +2115,7 @@
   name: dsh-memory-plugin（OpenViking 记忆）
   aliases:
   - OpenViking Memory
-  - "@openviking/dsh-memory-plugin"
+  - '@openviking/dsh-memory-plugin'
   - 跨会话长期记忆
   category: memory
   status: community
@@ -2135,6 +2140,7 @@
   notes: npm 包是 scoped 的 @openviking/dsh-memory-plugin（0.5.42，Apache-2.0；仓库 volcengine/OpenViking 整体 AGPL-3.0）。npm 上另有同名裸包 dsh-memory-plugin（Culeot/dsh-memory，MIT，走 ctx.storage 的本地记忆域），跟本包不是一个东西，装错就完全不是这个功能。凭据解析顺序 OPENVIKING_* 环境变量 → ~/.openviking/ovcli.conf → ~/.openviking/ov.conf；桌面版从插件页装时不会问凭据，要先自己写好 ovcli.conf。peerDependencies 是 @deepseek-ai/dsh-llm / dsh-mcp-client / dsh-skill-filesystem（>=0.1.0-rc.6 <1.0.0-0），Node ^22.19.0 || >=24（DSH 0.2.1-rc.2+ 实际要 Node >=24.9）。mcpEnabled=false 只关 MCP 工具与 skills，召回/采集/提交照旧；skipSubagentSessions 默认 false；forget 是永久删除。本站另有 dsh-openviking（Rxiain/dsh-openviking，社区侧对接层），两者不是同一项目。内容依据官方 README 与 npm 元数据整理。
   refs:
   - wx-xiaolai-2026-11-16
+  - wx-akent-2026-11-09
 - id: dsh-wechat-article
   name: dsh-wechat-article（公众号写作）
   aliases:
@@ -2552,7 +2558,7 @@
   - 插件源：内置 anthropics/claude-plugins-official 官方目录，可加遵循 Claude / Codex 市场规范的仓库（.claude-plugin/marketplace.json、.agents/plugins/marketplace.json）或含独立插件的 Git 仓库
   - 上传与导入：zip / tgz / tar.gz / 单个 SKILL.md，或本地目录与 Git URL，单次上限 22 MB
   - 本地技能扫描：默认读 ~/.agents/skills，不递归子目录，可逐个启用 / 停用（停用会从 / 菜单消失、文件原样保留）
-  - "输入框打 @ 选启用中的插件：这一轮只装载真正要用的技能、子命令与 MCP 工具，而不是全量加载"
+  - 输入框打 @ 选启用中的插件：这一轮只装载真正要用的技能、子命令与 MCP 工具，而不是全量加载
   - LSP：插件声明的语言服务器在可执行文件存在时注册，缺失会明确报出而不是静默跳过
   tags:
   - 插件市场
@@ -2741,7 +2747,7 @@
   summary: 每天替你刷一轮 B 站：按关键词搜近几天的视频，逐条读字幕原文（不看摘要）判断值不值得看，写一份 Markdown 报告到 out/<日期>.md，特别值得的留一条评论 @ 你。
   features:
   - 按关键词搜（留空用内置几组），逐条读字幕原文再判断；没字幕的演示类视频先从故事板抽几帧看画面
-  - 日报落盘：每条含「为什么值得」与它自己的一句话，段首固定写成 ### BV号，插件数今天挑了几条就数这些标题行
+  - 日报落盘：每条含「为什么值得」与它自己的一句话，段首固定写成
   - 自动评论：开着时每轮发一条评论 @ 你，默认每轮 1 条，设置页最多可到 20 条
   - 峰谷时段自动跑：挑 DeepSeek 优惠时段，省 token
   - 本地转写：可选装 Whisper 等本地转写，读不到字幕的视频也能处理（模型 538 MB 起，可在设置里换小的）
@@ -3003,7 +3009,7 @@
   category: tool
   status: community
   repo: https://github.com/omdsh-dev/dsh-browser
-  install: 'curl -fsSL https://raw.githubusercontent.com/Lum1104/dsh-browser/refs/heads/main/scripts/install.sh | bash'
+  install: curl -fsSL https://raw.githubusercontent.com/Lum1104/dsh-browser/refs/heads/main/scripts/install.sh | bash
   summary: 把 DSH 接到你正在用的 Chrome / Firefox 标签页上的桥插件加 MV3 扩展：模型直接读取当前页面、点按输入、导航和管理标签页，复用已有登录态与 Cookie，侧栏即可对话；无需视觉能力即可操作浏览器。与本站已收的 dsh-browser（CJYLZS，每会话起一个隔离 Chrome 进程）是两套不同实现。
   features:
   - 连接现有标签页：不新起浏览器实例，保留登录态、会话与 Cookie；Chrome 本机免配置，Firefox 需在扩展设置里填 ~/.dsh/ext-bridge-token 的 bearer token
@@ -3277,7 +3283,6 @@
   notes: 官方仓库 github.com/dickpy/dsh-imagegen（npm 包 @dickpy/dsh-imagegen，Apache-2.0）。文章称「VisioWork」、只给包名 dsh-imagegen 与「文生图 / 图生图 + 选图生提示词 + 自行添加生图渠道和模型」的描述；GitHub 搜不到 VisioWork 同名仓库，按包名 dsh-imagegen 与功能（提示词反推 + 可配渠道模型）对应到 dickpy/dsh-imagegen，据此收录。注意区分：站内已有 dsh-image-gen（shanliuling/dsh-image-gen，别名「生图插件 / 图像创作」）仓库与功能均不同，系另一插件，未合并；say007go/dsh-imagegen 同样是 OpenAI 风格生图插件但没有无限画布与提示词反推描述，文章所述「选图生提示词 + 画布」更贴合 dickpy 版，故取此仓库。安装需 Node.js 20+，装后重启 dsh web，到「设置 → 生图配置」添加提供方与密钥；生图 API 费用自付。
   refs:
   - wx-wawa
-
 - id: dsh-ppt
   name: dsh-ppt（演示文稿引擎）
   aliases:
@@ -3430,7 +3435,6 @@
   notes: npm 包 latest 1.0.0-preview.1（对应图中旧界面），preview.3 对应文中所示新界面。安装需要 npm install -g @deepseek-ai/dsh，Node 24 以上和模型 API key。首次打开跟着「捏一个你的助理」选样子和性格、起名字、定呼出快捷键，默认叫 Tacit。电脑活动记录需要在「助理设置」的「活动与设备」里开启，开启后可问「用一张图展现我今天做了什么」。不替你拍板、不替你验收，也不以你名义发消息，飞书只读。插件是在你电脑上跑的第三方代码，装之前可翻翻源码，或让 AI 帮你审一遍。安装命令：dsh plugin --profile web add deepseek-harness-projects-plugin@preview；启动后在浏览器打开它给的地址。回滚用的旧版本号、发版说明里每页条数、导出上限这些数字还未写死，需要逐条确认。
   refs:
   - wx-projects-2026-11-23
-
 - id: dsh-backup
   name: dsh-backup（数据备份）
   category: tool
@@ -3449,7 +3453,6 @@
   flag: npm 包在路上；GitHub 仓库 xiaoyuyu6420/dsh-backup；优先使用 Git 仓库 spec  install；pnpm minimumReleaseAge 策略备注
   refs:
   - wx-backup-2026-11-26
-
 - id: dsh-config-manager
   name: dsh-config-manager（配置管理器）
   category: tool
@@ -3470,7 +3473,6 @@
   flag: npm install -g dsh-config-manager@latest --omit=peer；pnpm minimumReleaseAge 策略；@latest 可能装到旧版；profile 本身不随备份迁移
   refs:
   - wx-backup-2026-11-26
-
 - id: dsh-sync-backup
   name: dsh-sync-backup（加密备份同步）
   category: tool
@@ -3491,7 +3493,6 @@
   flag: uploadOnSchedule + dryRun 必须同时开才上传；GIT_ASKPASS 凭据注入；Basic 口令明文 HTTP 等于交出去；非本机 http 拒绝；只能 loopback 127.0.0.1/[::1]
   refs:
   - wx-backup-2026-11-26
-
 - id: voice-call
   name: voice-call（语音通话）
   aliases:
@@ -3519,3 +3520,106 @@
   notes: 官方仓库 crease123/voice-call，npm 包 voice-call（latest 0.3.10，2026-11-19 发布），MIT。要求 DSH 0.2.2-rc.1 及以上的 0.2.x，engines.dsh >=0.2.2-rc.1 <0.3.0-0，所以 0.3.x 宿主装了也用不了；Node >=24.9。浏览器端靠 AudioWorklet，必须在 https 或 localhost 这类安全上下文里跑，换个地方起不来。语音按整句处理——一段话说完才把完整音频（16 kHz 单声道 PCM16，编码成 base64）上传识别，不做逐字实时字幕。打断只能取消请求，已经执行完的外部操作（写文件、发请求、改配置）不会回滚；挂断只关语音连接，Agent 那个回合还在跑，要停得用会话自己的停止。凭据存 DSH 凭据库，插件不含作者额度，语音服务费用由自己的服务商账号承担。写条目时仓库 4 星，属小项目但 README 与教学视频齐全。
   refs:
   - wx-voicecall-2026-11-23
+- id: dsh-web-search-pro
+  name: dsh-web-search-pro
+  aliases:
+  - 网页搜索增强
+  - Web Search Pro
+  category: tool
+  status: community
+  repo: https://github.com/anweat/dsh-web-search-pro
+  install: dsh plugin --profile web add dsh-web-search-pro@0.2.4
+  summary: DSH 的增强型网页搜索插件：多引擎与平台来源统一成「证据包」返回，常驻上下文只有两个工具；SQLite + LRU 双层缓存让查过的东西可复用。
+  features:
+  - 证据包模式：给 search.run 一句任务目标，返回按需求评分后的摘录和未满足的缺口，不是一串结果列表，上下文占用更少
+  - 多引擎 + 平台：ddg / bing / Exa / Jina 加 GitHub、B站、YouTube、小红书、知乎、Reddit、X、RSS，统一探测、冷却与回退
+  - 两个常驻工具：web_index（目录）→ web_call（执行），27 个动作按需披露，约 800 字符常驻
+  - 持久化：SQLite + 内存 LRU 双层缓存、查询历史、可再导入的站点提取规则
+  - 可视化设置卡片管搜索顺序、Key、自定义 CLI 与评分模型；agent 的改动以覆盖层出现，可一键采纳或撤销
+  - 需要登录的平台走 opencli 复用日常 Chrome 登录态，插件本身不弹登录窗、不读 Cookie
+  tags:
+  - 搜索
+  - 证据包
+  - 缓存
+  - 多引擎
+  flag: 宿主版本要求窄：0.2.4 只支持 0.2.0/0.2.1/0.2.2 三条线的 rc 段（到 0.2.3-0 之前）；DSH 0.3.x 不能用。需要浏览器渲染页时要连同 @anweat/dsh-browser@0.2.3 一起装，两者都必须是 profile 的直接依赖
+  notes: 官方仓库 github.com/anweat/dsh-web-search-pro（默认分支 master），npm 包 dsh-web-search-pro latest 0.2.4。README 的安装时间是 0.2.4；文章作者装的是 0.2.3 并被 DSH 版本护栏拦下、用 allow-version 显式豁免——这是作者实机口径，按「以 README 为准」本条安装命令写 0.2.4，不照抄豁免。ddg / bing 免 Key 开箱可用；DeepSeek 搜索按请求计费，不想用就在 sources.disabled 里写 deepseek。
+  refs:
+  - wx-akent-2026-11-09
+- id: dsh-okf
+  name: dsh-okf
+  aliases:
+  - OKF 知识库
+  - 科研 PDF 精读
+  category: memory
+  status: community
+  repo: https://github.com/1-CellBio/dsh-okf
+  install: dsh plugin --profile web add github:1-CellBio/dsh-okf
+  summary: 把科研 PDF / docx 等文档编进本地 OKF Markdown 知识库，在会话里做检索、证据链、覆盖度分析与综述写作；以 Claim 为引用原子，Agent 走编好的类型图而不是整篇读 PDF。
+  features:
+  - 文档收录：okf_ingest 接受文件或目录递归；PDF 走文本层 + pdfjs 兜底，扫描件栅格化交多模态模型；docx / pptx / xlsx / epub 直接转 Markdown
+  - 全文分段编译：按约 12k 字符切段 map-reduce，后半部分不会被丢掉；Gene / Pathway 默认不抽，需显式打开
+  - 可引用的 Markdown 文库：论文、主题、方法、实体、数据集、基因、通路、论断、笔记、问题、综述交叉链接，存在工作区 OKF/ 下
+  - 检索与图谱：okf_search（IDF/标题加权，可选向量融合）、okf_evidence、okf_compare、okf_backlinks、okf_neighbors、okf_graph 多跳邻居
+  - 覆盖度与校对：主题 × 年份热力图、方法 / 数据集 / 基因 / 通路缺口；近义枢纽双栏对照与 AI 合并建议
+  - 综述与导出：起草 → okf_cite_check 校验引用 id → okf_save_survey；okf_bib / okf_export / okf_pack / okf_merge 输出 BibTeX、Pandoc markdown、LaTeX
+  tags:
+  - 知识库
+  - 论文精读
+  - 证据链
+  - 综述
+  flag: 不是装完即用：README 要求先 git clone 本地 checkout、pnpm install 构建 lib/，再 dsh plugin add ./dsh-okf；模型与 API key 全部由 Harness 管，插件自己不配模型
+  notes: 官方仓库 github.com/1-CellBio/dsh-okf，npm 包 dsh-okf latest 0.1.0（MIT，Node >=20），package.json 带 postinstall（link-host-packages）。README 给的三条安装路径是本地目录 add ./dsh-okf、按 commit 固定 add github:1-CellBio/dsh-okf#<commit>、以及先 pnpm install 构建；本条安装命令取「按仓库装」的写法，不带 commit 是因为没有固定版本需求。文章作者把本插件当作 dsh-session-library 的「备选款」用来长文精读，并说 postinstall 报错、跳过构建脚本后装成功——这是作者实机口径；按官方 README，Huakira/dsh-session-library 实为会话管理插件、与长文精读无关，故本站只收本条、不收 session-library。
+  refs:
+  - wx-akent-2026-11-09
+- id: dsh-directorx
+  name: DirectorX（视频 Agent）
+  aliases:
+  - DirectorX
+  - dsh-directorx
+  - 视频 Agent
+  category: content
+  status: community
+  repo: https://github.com/LaplaceYoung/dsh-directorx
+  install: dsh plugin --profile web add .
+  summary: 第一个以 DSH 为内核的 Video Agent：从导演决策、剧本分镜，到图像 / 视频 / 音频生成、ffmpeg 剪辑质检与交付，在同一条可审计的生产链上完成。
+  features:
+  - 无限分镜画布：节点是镜头、连线是承接，DSH 浮窗绑定当前画布工作区，生成条只投递意图
+  - 四个能力各自开关：Vision / Image / Video / Audio，按阶段产物走 brief → … → deliver 的 directorx_stage
+  - 知识与技能检索：directorx_knowledge_search / read 与 directorx_skill_search / read 读全文，不把配方塞进提示词
+  - 确定性 ffmpeg 质检：镜头拆解、粗剪、批处理与交付都在工具箱里，分镜画布可重渲染
+  - 设置挂在命名空间 directorx，浏览器半侧读 settingsScope 镜像；复杂分叉走 DSH 标准提问而不是正文编号菜单
+  tags:
+  - 视频
+  - 分镜画布
+  - Agent
+  - ffmpeg
+  flag: README 要求 DSH 0.1.1-rc.2+ 的 Web 配置（npm i -g @deepseek-ai/dsh@next，当时未打 @latest）与 Node.js 22.19+；npm registry 上查不到 dsh-directorx 包，只能从仓库本地目录装，别按 npm 包去 add
+  notes: 官方仓库 github.com/LaplaceYoung/dsh-directorx，package.json 名 dsh-directorx 0.2.0（Apache-2.0，engines.node >=22.19）。README「快速开始」给的命令是在插件目录里执行 dsh plugin --profile web add .，本条按 README 原样写；没有可复制的 npm 包名，所以安装前得先拿到仓库代码。写条目时 README 已经要求 Node 22.19+，比文章发布时更新的宿主版本口径以 README 为准。
+  refs:
+  - wx-akent-2026-11-09
+- id: dsh-pet-indesktop
+  name: dsh-pet-indesktop（大肥鱼桌宠）
+  aliases:
+  - 大肥鱼
+  - Big Fat Fish
+  - dsh-pet-indesktop
+  category: fun
+  status: community
+  repo: https://github.com/Gjs9178U/dsh-pet-indesktop
+  install: dsh plugin --profile web add github:Gjs9178U/dsh-pet-indesktop
+  summary: 在 DSH 网页界面右下角放一只手绘「大肥鱼」桌宠：蓝头发、鳍状耳朵、鲸鱼尾巴，会呼吸浮动、可拖动、点一下说一句中英双语，八种配色皮肤随时切换。
+  features:
+  - 八种配色皮肤：深海蓝 / 樱花粉 / 薄荷绿 / 暮光紫 / 焦糖金 / 雪白银 / 墨黑 / 余烬红，在侧边栏按钮弹出的面板里点色块切换并记住选择
+  - 交互：上下浮动、左右摇摆、缓慢呼吸；鼠标与触摸都能拖动，松开记住位置；点一下说一句中英双语台词后自行消失
+  - 自包含资源：八张 PNG 随插件分发，由宿主半边 /dsh-pet-indesktop/assets/skins/<id>.png 提供，动效是外层 CSS，没有任何第三方请求
+  - 开关与状态：侧边栏底部「桌宠 开 / 关」随时隐藏或叫回；状态存 $DSH_HOME/pet-indesktop/state.json，可查 /status.json 存活探针
+  tags:
+  - 桌宠
+  - 大肥鱼
+  - 皮肤
+  - 彩蛋
+  flag: 与已收录的 dsh-pet（PC2005-cloud/dsh-pet，100+ 段透明动画、可多开可独立运行）不是同一项目；也不同于 MerZlin/dsh-pet-indesktop 那个基于 PySide6 的独立桌面宠物。本条按文章特征（网页右下角、蓝头发鲸鱼尾、八色皮肤）锁定 Gjs9178U 这份
+  notes: 官方仓库 github.com/Gjs9178U/dsh-pet-indesktop，package.json 名 dsh-pet-indesktop 0.5.0（BSD-3-Clause），与文章写的 0.5.0 一致。安装后必须重启 DSH 服务并 Ctrl+Shift+R 强刷，否则看到的界面仍没有桌宠——README 把这两步列为「必须」。画面带画师 OleapCrow 标记，由仓库所有者提供、非本项目原创也非 DeepSeek 官方素材，授权见仓库 LICENSE。README 自述未在真实 DSH 宿主上实装验证，按收录规则不要求本机实装，这条前提留在 notes 供判断。
+  refs:
+  - wx-akent-2026-11-09

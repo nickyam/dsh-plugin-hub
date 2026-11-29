@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T07:33:09Z",
+ "generated_at": "2026-11-29T13:56:35Z",
  "source": "GitHub REST API（匿名）",
  "repos": {
   "00080000/dsh-project-memory": {
@@ -31,6 +31,21 @@
    "description": "DeepSeek Harness (DSH) ecosystem: curated plugins, tools, and infrastructure from dsh-external/hub and the public dsh-plugin topic.",
    "html_url": "https://github.com/0xsline/awesome-deepseek-harness",
    "fetched_at": "2026-11-26T22:28:49Z"
+  },
+  "1-CellBio/dsh-okf": {
+   "full_name": "1-CellBio/dsh-okf",
+   "stars": 6,
+   "forks": 2,
+   "issues": 1,
+   "watchers": 0,
+   "language": "TypeScript",
+   "license": null,
+   "pushed_at": "2026-08-21T13:55:27Z",
+   "created_at": "2026-08-19T01:32:11Z",
+   "archived": false,
+   "description": "DeepSeek Harness plugin: turn research PDFs into a citable OKF markdown library, with full-text & semantic search, knowledge graph, and survey writing.",
+   "html_url": "https://github.com/1-CellBio/dsh-okf",
+   "fetched_at": "2026-11-29T13:56:30Z"
   },
   "133563825as-ai/dsh-api-dashboard": {
    "full_name": "133563825as-ai/dsh-api-dashboard",
@@ -257,6 +272,21 @@
    "html_url": "https://github.com/Fei-Craft/DS-Bot",
    "fetched_at": "2026-11-27T00:28:36Z"
   },
+  "Gjs9178U/dsh-pet-indesktop": {
+   "full_name": "Gjs9178U/dsh-pet-indesktop",
+   "stars": 7,
+   "forks": 0,
+   "issues": 2,
+   "watchers": 0,
+   "language": "JavaScript",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-10-20T05:43:17Z",
+   "created_at": "2026-10-16T02:13:03Z",
+   "archived": false,
+   "description": "A desktop pet for the DSH web GUI: an inline-SVG whale that bobs, blinks and sways, can be dragged anywhere and remembers where it was.",
+   "html_url": "https://github.com/Gjs9178U/dsh-pet-indesktop",
+   "fetched_at": "2026-11-29T13:56:35Z"
+  },
   "Han-1413141/dsh-cost-meter": {
    "full_name": "Han-1413141/dsh-cost-meter",
    "stars": 757,
@@ -301,6 +331,21 @@
    "description": "用多彩的人类世界，训练 DSH 的人格：默认积累信笺反思于专用 human-world.md；允许通过 DSH 与外部插件接驳。历史、收藏、点赞与投币独立默认关闭；本项目不提供评论接口。",
    "html_url": "https://github.com/InariNGT-Ofiicial/dsh-bili-humanism",
    "fetched_at": "2026-11-26T22:38:45Z"
+  },
+  "LaplaceYoung/dsh-directorx": {
+   "full_name": "LaplaceYoung/dsh-directorx",
+   "stars": 52,
+   "forks": 15,
+   "issues": 4,
+   "watchers": 0,
+   "language": "JavaScript",
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-09T21:49:15Z",
+   "created_at": "2026-08-15T12:12:41Z",
+   "archived": false,
+   "description": "DirectorX as a DeepSeek Harness plugin: AI video/image/audio skills, knowledge corpus, and configurable vision/image/video/audio model tools.",
+   "html_url": "https://github.com/LaplaceYoung/dsh-directorx",
+   "fetched_at": "2026-11-29T13:56:33Z"
   },
   "LaplaceYoung/dsh-qq2006": {
    "full_name": "LaplaceYoung/dsh-qq2006",
@@ -931,6 +976,21 @@
    "description": "一个DeepSeek Harness的公众号运营插件，选题 → 写稿 → 排版 → 配图 → 发布",
    "html_url": "https://github.com/aiworkskills/dsh-wechat-article",
    "fetched_at": "2026-11-26T22:34:48Z"
+  },
+  "anweat/dsh-web-search-pro": {
+   "full_name": "anweat/dsh-web-search-pro",
+   "stars": 92,
+   "forks": 8,
+   "issues": 4,
+   "watchers": 0,
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-11-25T11:59:53Z",
+   "created_at": "2026-08-13T16:29:22Z",
+   "archived": false,
+   "description": "Enhanced, persistent web search plugin for DeepSeek Harness (multi-engine search, SQLite+LRU cache, platform backends, Playwright rendering)",
+   "html_url": "https://github.com/anweat/dsh-web-search-pro",
+   "fetched_at": "2026-11-29T13:56:27Z"
   },
   "anywhere-labs/dsh-desktop": {
    "full_name": "anywhere-labs/dsh-desktop",

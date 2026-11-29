@@ -8,7 +8,7 @@ tags: &id001
 - 长期记忆
 - 自动召回
 - MCP
-weight: 1010
+weight: 1020
 params:
   plugin:
     id: dsh-memory-plugin
@@ -51,7 +51,7 @@ params:
     entry_updated: '2026-11-26'
     category_label: 记忆与知识
     status_label: 社区
-    weight: 1010
+    weight: 1020
     url: /plugins/dsh-memory-plugin/
   generated: true
 lastmod: '2026-11-26'

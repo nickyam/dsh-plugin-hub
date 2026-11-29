@@ -6,7 +6,7 @@ categories:
 tags: &id001
 - '@文件'
 - 指令
-weight: 1020
+weight: 1030
 params:
   plugin:
     id: dsh-at-file
@@ -40,7 +40,7 @@ params:
     entry_updated: '2026-11-27'
     category_label: 工具与能力
     status_label: 社区
-    weight: 1020
+    weight: 1030
     url: /plugins/dsh-at-file/
   generated: true
 lastmod: '2026-11-27'

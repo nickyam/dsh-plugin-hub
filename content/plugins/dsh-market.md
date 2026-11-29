@@ -7,7 +7,7 @@ tags: &id001
 - 必装
 - 一键安装
 - 入口
-weight: 1150
+weight: 1160
 params:
   plugin:
     id: dsh-market
@@ -45,7 +45,7 @@ params:
     entry_updated: '2026-11-06'
     category_label: 插件市场与发现
     status_label: 社区
-    weight: 1150
+    weight: 1160
     url: /plugins/dsh-market/
   generated: true
 lastmod: '2026-11-06'
