@@ -51,13 +51,13 @@ params:
       forks_label: '16'
       pushed_date: '2026-11-12'
       stale: false
-    entry_updated: '2026-11-19'
+    entry_updated: '2026-11-29'
     category_label: 界面与体验
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-easyrewrite/
   generated: true
-lastmod: '2026-11-19'
+lastmod: '2026-11-29'
 ---
 
 给 DSH Web 补上「发出去了也能改」：点自己的消息气泡原位重编辑，点复制键旁的撤回键把这条及其后全部截掉。关键是惰性提交——在你真正按「确定」或「发送」之前，对话、模型上下文、会话日志一点没动。

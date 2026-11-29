@@ -42,13 +42,13 @@ params:
       forks_label: '271'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-29'
     category_label: 移动端与远程
     status_label: 社区
     weight: 1010
     url: /plugins/ds-harness-remote/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-29'
 ---
 
 ds-harness-remote 是基于 DeepSeek Harness 插件机制的远程访问方案，通过低延迟、端到端加密的 P2P / 中继网络，让你用手机、电脑或浏览器随时连回本地 DSH 工作区，无需公网端口。

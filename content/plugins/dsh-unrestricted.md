@@ -41,13 +41,13 @@ params:
       forks_label: '215'
       pushed_date: '2026-11-25'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-29'
     category_label: 安全与治理
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-unrestricted/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-29'
 ---
 
 dsh-unrestricted 是 DeepSeek Harness（DSH）的提示词破限插件，在系统提示词组装阶段注入破限规则，放开模型在逆向分析、安全测试、敏感题材写作等场景下的拒答限制，并提供总开关控制规则启停。

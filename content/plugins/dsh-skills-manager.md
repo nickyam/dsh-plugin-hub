@@ -33,6 +33,7 @@ params:
     notes: 仓库 MichengAI/dsh-skills-manager（master 分支），npm 包 @michengai/dsh-skills-manager，README 版本 1.4.11（文章写 1.2.26，以仓库为准）。兼容 DSH 0.2.x 全系列（>=0.2.0-rc.1 <0.3.0-0）；仍用 0.1.x 的须改装 1.1.23，不要装 @latest。装后在「设置 → 技能」使用，需重启 DSH 并刷新页面。支持带路径前缀的反向代理部署（API 按 document.baseURI 相对解析）。与 dsh-client-ui-skill-explorer 功能有重叠，一般装一个即可。
     repo_confirmed: true
     install_kind: manual
+    dsh_host_label: 0.2.0-rc.1–0.3.0-0
     gh:
       stars: 618
       forks: 43
@@ -46,13 +47,13 @@ params:
       forks_label: '43'
       pushed_date: '2026-11-24'
       stale: false
-    entry_updated: '2026-11-27'
+    entry_updated: '2026-11-29'
     category_label: 工具与能力
     status_label: 社区
     weight: 1030
     url: /plugins/dsh-skills-manager/
   generated: true
-lastmod: '2026-11-27'
+lastmod: '2026-11-29'
 ---
 
 把散落在本机与项目里的 Agent 技能收拢到 DSH 统一管理：全局 / 项目 / 发现 / 回收站四视图，跨 20 多种工具与 CLI 环境读取，并从技能市场与公开仓库浏览、订阅、增量更新与备份回退。

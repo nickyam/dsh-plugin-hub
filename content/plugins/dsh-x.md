@@ -15,7 +15,7 @@ params:
     category: ui
     status: community
     repo: https://github.com/yyh-001/DSH-X
-    install: ''
+    install: 从 GitHub Releases 下载对应平台安装包（Windows / macOS / Linux；无桌面环境可 npx dsh-x-core）
     summary: DSH 的第三方桌面启动器：启动项与多实例，版本、插件、整合包、MCP 和技能管理；只负责版本安装、启动和插件管理，不修改 DSH 网页界面。社区开源项目，非 DeepSeek 官方产品。
     features:
     - 启动项与多实例：按项选择用户目录、profile、版本和端口，支持并行启动、运行中追加
@@ -27,7 +27,7 @@ params:
     flag: 社区项目，非官方
     notes: DSH-X 启动的是 DSH 官方原版 Web 页面，只做版本安装 / 启动 / 插件管理，不修改 DSH 网页界面；与 DSH Desktop（anywhere-labs / dataelement / Tauri 版）是不同项目，注意区分。安装包从 Releases 下载，非 dsh plugin add 路径。
     repo_confirmed: true
-    install_kind: none
+    install_kind: manual
     gh:
       stars: 789
       forks: 26
@@ -41,13 +41,13 @@ params:
       forks_label: '26'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-30'
     category_label: 界面与体验
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-x/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-30'
 ---
 
 DSH 的第三方桌面启动器：启动项与多实例，版本、插件、整合包、MCP 和技能管理；只负责版本安装、启动和插件管理，不修改 DSH 网页界面。社区开源项目，非 DeepSeek 官方产品。

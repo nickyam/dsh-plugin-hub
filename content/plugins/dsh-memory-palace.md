@@ -49,13 +49,13 @@ params:
       forks_label: '3'
       pushed_date: '2026-11-17'
       stale: false
-    entry_updated: '2026-11-19'
+    entry_updated: '2026-11-29'
     category_label: 记忆与知识
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-memory-palace/
   generated: true
-lastmod: '2026-11-19'
+lastmod: '2026-11-29'
 ---
 
 把 WorkBuddy 那套「记忆就是一个你能直接编辑的 Markdown 文件」搬进 DSH：用户级偏好与项目级约定分层存、跨会话常驻注入，AI 每轮自己整理今日日志，你随时能打开文件改它。

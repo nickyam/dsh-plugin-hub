@@ -35,6 +35,7 @@ params:
     notes: 仓库 ysr666/dsh-vision-router（GitHub 搜索同名项目很多，本条取 README 详实、带 dsh-recommend 认证与 DeepGuard 审计标记、★ 数遥遥领先的 ysr666 主仓）。文章把它在视频里的叫法写作 deepstare，插件包名是 dsh-vision-router。README 有专门的「Data flow and strict local-only use」小节说明数据外发。
     repo_confirmed: true
     install_kind: plain
+    dsh_host_label: 0.2.1-rc.5–0.3.0-0
     gh:
       stars: 1305
       forks: 64
@@ -48,13 +49,13 @@ params:
       forks_label: '64'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-17'
+    entry_updated: '2026-11-29'
     category_label: 视觉与设计
     status_label: 社区
     weight: 1040
     url: /plugins/dsh-vision-router/
   generated: true
-lastmod: '2026-11-17'
+lastmod: '2026-11-29'
 ---
 
 给纯文本 DSH 模型装上「眼睛」：内置免 Key 视觉链与十多个像素级视觉工具，看图问答、目标定位、裁剪取色、抠图、截图等都能当普通工具调用来做；需要时点输入框旁的 👁 Vision 开关，图进入会话日志、可溯源可复现。

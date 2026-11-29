@@ -34,6 +34,7 @@ params:
     notes: 官方仓库 github.com/LaplaceYoung/dsh-directorx，package.json 名 dsh-directorx 0.2.0（Apache-2.0，engines.node >=22.19）。README「快速开始」给的命令是在插件目录里执行 dsh plugin --profile web add .，本条按 README 原样写；没有可复制的 npm 包名，所以安装前得先拿到仓库代码。写条目时 README 已经要求 Node 22.19+，比文章发布时更新的宿主版本口径以 README 为准。
     repo_confirmed: true
     install_kind: local
+    dsh_host_label: ≥0.1.1-rc.2
     gh:
       stars: 52
       forks: 15

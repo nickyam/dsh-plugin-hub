@@ -32,6 +32,7 @@ params:
     notes: 仓库 westanke/dsh-remote-bridge（main 分支），npm 包 dsh-remote-bridge，README 版本 v2.11.1。由 dsh-workspace 在 2.0.4 改名而来；REST 前缀 /dsh-workspace-api 与状态目录 dsh-workspace 为兼容旧 App 刻意保留，属预期行为。务必用 >= v2.0.4。环境要求 DSH 内核 >=0.2.2-rc.1 <0.3.0、Node.js ^22.19.0 或 >=24、默认端口 3090 可用。它是文章（wx-top10-30d）第 9 名已弃用的 dsh-remote-web-ui（@linxin666）的接替者；本站只收接替者，不收弃用包。
     repo_confirmed: true
     install_kind: plain
+    dsh_host_label: 0.2.2-rc.1–0.3.0
     gh:
       stars: 6
       forks: 0
@@ -45,13 +46,13 @@ params:
       forks_label: '0'
       pushed_date: '2026-11-18'
       stale: false
-    entry_updated: '2026-11-17'
+    entry_updated: '2026-11-29'
     category_label: 移动端与远程
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-remote-bridge/
   generated: true
-lastmod: '2026-11-17'
+lastmod: '2026-11-29'
 ---
 
 把 DSH 内核的私有 remote 协议翻译成版本化 REST，让 dsh-companion 等受信手机客户端在离开电脑后仍能用同一套聊天、会话、文件与设备能力；桌面端在设置里提供「手机设置」面板，远程访问默认关闭、不启用时只监听回环地址。

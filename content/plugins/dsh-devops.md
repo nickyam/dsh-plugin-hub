@@ -48,13 +48,13 @@ params:
       forks_label: '0'
       pushed_date: '2026-09-27'
       stale: false
-    entry_updated: '2026-11-08'
+    entry_updated: '2026-11-29'
     category_label: 协作与工作流
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-devops/
   generated: true
-lastmod: '2026-11-08'
+lastmod: '2026-11-29'
 ---
 
 把服务器运维搬进 DSH Web 侧栏：管理 SSH 服务器、监控硬件 / 进程 / 日志、定时做只读 AI 巡检，并把 Git 仓库部署到服务器，形成可复用的部署闭环。

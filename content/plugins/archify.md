@@ -42,13 +42,13 @@ params:
       forks_label: '6882'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-24'
+    entry_updated: '2026-11-29'
     category_label: 视觉与设计
     status_label: 社区
     weight: 1030
     url: /plugins/archify/
   generated: true
-lastmod: '2026-11-24'
+lastmod: '2026-11-29'
 ---
 
 把想法、计划或代码库变成交互式图表的 agent skill；针对 DSH 提供社区维护的插件集成（@tt-a1i/archify-dsh），可在 DSH 对话里调用 archify 技能生成架构图、流程图、系统拓扑图。

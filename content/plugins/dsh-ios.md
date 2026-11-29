@@ -45,13 +45,13 @@ params:
       forks_label: '43'
       pushed_date: '2026-11-10'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-29'
     category_label: 移动端与远程
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-ios/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-29'
 ---
 
 dsh-ios 是 DeepSeek Harness 的 iOS 模拟器插件，在对话中提供实时模拟器画面与通过 USB 连接的真实 iPhone 画面，并赋予 AI 代理 22 个工具来启动设备、构建运行应用、驱动 UI 与调试检查。

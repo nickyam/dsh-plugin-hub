@@ -36,6 +36,7 @@ params:
     notes: 需要 DSH ≥ 0.1.2-rc.1、Node ≥ 22。侧栏优先注册进 DSH 0.2.1 起的原生右侧边栏；宿主没有原生侧栏时回退到 dsh-better-sidebar（≥ 0.12.2，推荐 ≥ 0.17.1），两个都没有就只留工具、不显示面板。Windows 上 Chrome / Edge ≥ 127 的 profile 复制路径会读到 0 条 cookie（ABE 绑定原始路径），必须走扩展桥接。README 徽章写 MIT，但 GitHub 识别的许可证是 NOASSERTION（自定义条款），要商用或再分发先自己读一眼 LICENSE。
     repo_confirmed: true
     install_kind: plain
+    dsh_host_label: ≥0.1.2-rc.1
     gh:
       stars: 586
       forks: 59
@@ -49,13 +50,13 @@ params:
       forks_label: '59'
       pushed_date: '2026-11-23'
       stale: false
-    entry_updated: '2026-11-27'
+    entry_updated: '2026-11-29'
     category_label: 工具与能力
     status_label: 社区
     weight: 1030
     url: /plugins/dsh-ego-browser/
   generated: true
-lastmod: '2026-11-27'
+lastmod: '2026-11-29'
 ---
 
 把 ego-lite（给 AI Agent 用的 Chromium）接进 DSH，并在右侧边栏开一扇实时的窗：agent 在点哪里、滚到哪、卡在哪个验证码上都看得见，你也能直接在画面上点一下把它接管过来。

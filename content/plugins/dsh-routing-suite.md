@@ -28,6 +28,7 @@ params:
     notes: DSH Target：>=0.1.0-rc.6 <0.2.0（已跟进 rc.8 / 0.1.1-rc.2 等）。
     repo_confirmed: true
     install_kind: git
+    dsh_host_label: 0.1.0-rc.6–0.2.0
     gh:
       stars: 7029
       forks: 198
@@ -41,13 +42,13 @@ params:
       forks_label: '198'
       pushed_date: '2026-09-18'
       stale: false
-    entry_updated: '2026-11-08'
+    entry_updated: '2026-11-29'
     category_label: 协作与工作流
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-routing-suite/
   generated: true
-lastmod: '2026-11-08'
+lastmod: '2026-11-29'
 ---
 
 注入器 × 思维模式路由 × 分级模式的套装：含运行时注入器、任务感知推理模式路由预设与分级任务协议（含红队门与审计端点）。

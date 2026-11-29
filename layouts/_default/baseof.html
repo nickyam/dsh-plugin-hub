@@ -27,6 +27,17 @@
   {{- if eq .Type "tags" -}}
     {{- if or (eq .Kind "taxonomy") (lt (len .Pages) 3) -}}<meta name="robots" content="noindex,follow">{{- end -}}
   {{- end -}}
+  {{/* 插件库分页页（/plugins/page/N/，N≥2）noindex：内容与第 1 页重复，自写 sitemap 已排除，
+       这里再补一层保险，避免被独立收录。follow 保留，让爬虫仍能顺卡片链接抓详情页。
+       用嵌套 if 而非 and：Go template 的 and 会先求值全部参数，在未分页页面访问
+       .Paginator 会报「pagination not supported for this page」（详情页 / 404 都中招）。 */}}
+  {{- if eq .Kind "section" -}}
+    {{- if eq .Section "plugins" -}}
+      {{- if gt .Paginator.PageNumber 1 -}}
+    <meta name="robots" content="noindex,follow">
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 
   {{/* Open Graph / Twitter：以前一个都没有，分享出去是无图纯文字卡片 */}}
   <meta property="og:type" content="{{ if eq .Type "plugins" }}article{{ else }}website{{ end }}">

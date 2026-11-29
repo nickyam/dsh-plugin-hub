@@ -14,6 +14,7 @@ content/plugins/*.md、content/sources/*.md、static/search.json、data/derived.
 公众号与社区文章仅作为「发现来源 / 参考」（refs），不渲染原文、不作为正文。
 只收能核实到官方仓库的插件：缺 repo 直接报错，不留「待确认」占位条目。
 """
+import html
 import json
 import re
 import sys
@@ -148,6 +149,29 @@ def host_range(value):
             return None
         out.append(tok if tok[0] in "><=" else ">=" + tok)
     return " ".join(out)
+
+
+def host_label(rng):
+    """卡片徽章的短标签：只有下限就「≥0.2.2」，有上限就「0.1.0–0.2.0」。
+
+    完整区间仍留在 dsh_host（详情页展示、卡片 title 属性也用），
+    这里只生成「一眼看懂」的短版：有上限时不再只显示下限，
+    避免把「>=0.1.0 <0.2.0」误读成「0.1.0 以上都能用」。
+    """
+    toks = rng.split(" ")
+
+    def strip_ver(tok):
+        for pre in (">=", "<="):
+            if tok.startswith(pre):
+                return tok[len(pre):]
+        if tok[:1] in (">", "<"):
+            return tok[1:]
+        return tok
+
+    lo = strip_ver(toks[0])
+    if len(toks) > 1 and toks[1].startswith("<"):
+        return f"{lo}–{strip_ver(toks[1])}"
+    return "≥" + lo
 
 
 def main():
@@ -339,6 +363,7 @@ def main():
                     "（只支持 >= / > / <= / < 加空格分隔，或裸版本号）"
                 )
             p["dsh_host"] = rng or p["dsh_host"]
+            p["dsh_host_label"] = host_label(p["dsh_host"])
 
         # GitHub 公开数据：只留展示需要的字段，别把整包元数据塞进 HTML
         slug = ""
@@ -410,7 +435,10 @@ def main():
         # 爬虫那边就等于每次都说「全站刚更新」，信号彻底失真。
         if p.get("entry_updated"):
             front["lastmod"] = p["entry_updated"]
-        write_front_matter(pdir / f"{p['id']}.md", front, p["summary"])
+        # 正文就是 summary 原文。goldmark 的 renderer.unsafe=true 会原样执行 raw HTML，
+        # 若某条 summary 混进 <script> 会直接执行（近乎自 XSS）。这里转义一次：
+        # 纯文本摘要显示不变，标签会变成字面文本而不是被浏览器解析。
+        write_front_matter(pdir / f"{p['id']}.md", front, html.escape(p["summary"]))
 
     # ── 搜索索引 ────────────────────────────────────────────────
     # 2026-11-21：这份索引过去生成了却没人读（首页搜索走 DOM 的 data-hay）。

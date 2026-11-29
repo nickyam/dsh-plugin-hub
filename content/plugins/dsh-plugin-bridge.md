@@ -47,13 +47,13 @@ params:
       forks_label: '11'
       pushed_date: '2026-11-06'
       stale: false
-    entry_updated: '2026-11-25'
+    entry_updated: '2026-11-29'
     category_label: 集成与迁移
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-plugin-bridge/
   generated: true
-lastmod: '2026-11-25'
+lastmod: '2026-11-29'
 ---
 
 任务做到一半要换工具预设时，把会话状态迁移到干净的新预设——五段固定交接（目标 / 当前状态 / 关键决策与约定 / 关键文件 / 下一步）先预览、可编辑、人工确认后才执行，原会话不被改写。只搬决策、路径与现状，不带旧工具装配的调用痕迹；无法保证目标在启动前暂停时失败即关闭、不发模型请求。

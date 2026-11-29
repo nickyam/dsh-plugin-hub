@@ -7,6 +7,13 @@ baseURL = "https://ai.limzero.com/dsh/"
 locale = "zh-CN"
 title = "DSH 插件图谱"
 enableRobotsTXT = true
+# 不输出 <meta name="generator" content="Hugo x.y.z">：既泄露构建器版本，又无 SEO 价值。
+disableHugoGeneratorInject = true
+# lastmod 写的是「条目最后整理日期」（本地日期、不带时区）。本地凌晨（GMT+8 的 0–8 点，
+# UTC 仍停在昨天）时，Hugo 会把「今天」解析成 UTC 明天、误判为 future 而跳过渲染，
+# 导致当天改过的条目整页丢失。本站没有定时发布内容，date/lastmod 永远 ≤ 今天，
+# 故放行 future，只求不丢页面。
+buildFuture = true
 # sitemap 的 lastmod：优先用 front matter 里的 lastmod（= 这一条内容最后被改动的日期，
 # 由 build_data.py 从 data/entry_updated.json 写入），没有才退回 git 提交时间。
 # 2026-11-26 之前只靠 enableGitInfo：每次部署都会重写全部 content/plugins/*.md，

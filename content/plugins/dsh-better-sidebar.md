@@ -32,6 +32,7 @@ params:
     notes: 安装前硬刷新浏览器（Cmd/Ctrl+Shift+R）。注意版本匹配：DSH 0.2.2-rc.1+ 用 @0.30.1；0.2.1 线（含当前 latest）需钉 @0.28.2；更老的 host 见 README 版本对照表——装错版本会触发版本拒绝错误。
     repo_confirmed: true
     install_kind: named
+    dsh_host_label: ≥0.2.1
     gh:
       stars: 5351
       forks: 529
@@ -45,13 +46,13 @@ params:
       forks_label: '529'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-29'
     category_label: 界面与体验
     status_label: 社区
     weight: 1100
     url: /plugins/dsh-better-sidebar/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-29'
 ---
 
 开放的侧边栏底座：在 DSH 里加一条原生右侧栏 + 自绘底部面板，把文件渲染 / 编辑、终端、侧边对话、Git、子代理等面板整合到一起，并通过 ctx.betterSidebar 服务向所有插件开放，第三方可注册新侧边栏页面。

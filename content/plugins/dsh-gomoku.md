@@ -28,6 +28,7 @@ params:
     notes: README 提示：需 Web profile（如内置 web profile），适配 dsh 0.2.0-rc.2；使用新版 dsh.client 声明与 dsh-client-ui-renderer 插槽，升级 dsh 后应重新做兼容性检查。
     repo_confirmed: true
     install_kind: git
+    dsh_host_label: ≥0.2.0-rc.2
     gh:
       stars: 31
       forks: 2
@@ -41,13 +42,13 @@ params:
       forks_label: '2'
       pushed_date: '2026-10-03'
       stale: false
-    entry_updated: '2026-11-27'
+    entry_updated: '2026-11-29'
     category_label: 娱乐与彩蛋
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-gomoku/
   generated: true
-lastmod: '2026-11-27'
+lastmod: '2026-11-29'
 ---
 
 在 DSH 里和 AI 下五子棋，也可以让两个 AI 对局看谁棋力更强；15×15 棋盘嵌在侧边栏，每步落子来自 LLM 纯推理判断，黑/白提示词可编辑、推理过程可见。

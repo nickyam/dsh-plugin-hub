@@ -31,6 +31,7 @@ params:
     notes: dsh 0.2.1+ 市场是「插件」页的一个标签页；旧版在「设置 → 插件市场」打开，需 dsh web 0.1.0-rc.6+。注意：在装了 DSH Desktop 的机器上用命令行 add 可能装进 profiles/web 而非 Desktop 实际使用的 profile，桌面端请在应用内 Settings → Plugins 安装。
     repo_confirmed: true
     install_kind: plain
+    dsh_host_label: ≥0.1.0-rc.6
     gh:
       stars: 13579
       forks: 520
@@ -44,13 +45,13 @@ params:
       forks_label: '520'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-29'
     category_label: 插件市场与发现
     status_label: 社区
     weight: 1160
     url: /plugins/dsh-market/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-29'
 ---
 
 DSH 内置的插件市场应用：在「插件」页提供一个「市场」标签页，浏览、搜索、筛选、一键安装与切换版本。列表来自官方维护的 awesome-dsh-plugin 精选 Registry（4200+ 插件），支持评论、收藏、分组、备份恢复与更新。

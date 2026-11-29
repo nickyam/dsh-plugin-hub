@@ -89,8 +89,22 @@ def main() -> None:
                 updated[pid] = date
         prev = cur
 
+    # ── 把「工作区尚未提交的改动」也计入日期 ──
+    # 2026-11-30 修：此前只读已提交历史。若在同一次提交里既改 data/plugins.yaml
+    # 又重跑 build（git log 看不到本次改动），日期就会比真实改动晚一拍，
+    # 「重复构建零改动」的判据也随之失效（干净跑一次 build 就漂移 46 个文件）。
+    # 现在把工作区当前文件当成一个「今天」的版本参与对比：改过的条目记到今天。
+    # 于是收工前先跑 entry_updated.py 再 build，工作区改动就能落到正确日期；
+    # 没改的条目指纹与最后提交一致，日期保持原样，产物不会无谓变脏。
+    worktree_text = (ROOT / YAML_PATH).read_text(encoding="utf-8")
+    worktree = {pid: fingerprint(body) for pid, body in split_blocks(worktree_text).items()}
+    today = datetime.now().astimezone().strftime("%Y-%m-%d")
+    for pid, fp in worktree.items():
+        if prev.get(pid) != fp:
+            updated[pid] = today
+
     # 只保留当前仍存在的条目；历史上删掉的不写进产物
-    current = split_blocks((ROOT / YAML_PATH).read_text(encoding="utf-8"))
+    current = split_blocks(worktree_text)
     missing = [pid for pid in current if pid not in updated]
     if missing:
         fallback = commits[-1][1][:10]

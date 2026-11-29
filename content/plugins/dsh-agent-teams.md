@@ -41,13 +41,13 @@ params:
       forks_label: '253'
       pushed_date: '2026-11-18'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-29'
     category_label: 协作与工作流
     status_label: 社区
     weight: 1060
     url: /plugins/dsh-agent-teams/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-29'
 ---
 
 把当前 DSH 会话变成队长，可组装持久化的子智能体、把目标拆成依赖感知的任务，并通过直接消息协调工作；提供团队协议、14 个协调工具、持久状态、自动共享任务调度器与实时 Web UI，无需额外工作流引擎。

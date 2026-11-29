@@ -28,6 +28,7 @@ params:
     notes: 需 @deepseek-ai/dsh 0.2.0-rc.2 及以上（各版本支持见 docs/compatibility.md）；数值采用 dsh 自身 Token 计量投影，与内置计量器一致。UI 支持简中 / 英 / 日等多语言（切换需 dsh 0.2.2+）。
     repo_confirmed: true
     install_kind: plain
+    dsh_host_label: ≥0.2.0-rc.2
     gh:
       stars: 5536
       forks: 250
@@ -41,13 +42,13 @@ params:
       forks_label: '250'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-29'
     category_label: 协作与工作流
     status_label: 社区
     weight: 1090
     url: /plugins/dsh-context/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-29'
 ---
 
 一站式 DeepSeek Harness 上下文可视化插件，提供 Context 面板、浏览器、侧栏与命令，透视上下文的组成、演进、压缩与多 Agent 协作。

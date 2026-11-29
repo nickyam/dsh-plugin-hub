@@ -35,6 +35,7 @@ params:
     notes: 官方仓库 github.com/anweat/dsh-web-search-pro（默认分支 master），npm 包 dsh-web-search-pro latest 0.2.4。README 的安装时间是 0.2.4；文章作者装的是 0.2.3 并被 DSH 版本护栏拦下、用 allow-version 显式豁免——这是作者实机口径，按「以 README 为准」本条安装命令写 0.2.4，不照抄豁免。ddg / bing 免 Key 开箱可用；DeepSeek 搜索按请求计费，不想用就在 sources.disabled 里写 deepseek。
     repo_confirmed: true
     install_kind: named
+    dsh_host_label: 0.2.0-0–0.2.3-0
     gh:
       stars: 92
       forks: 8

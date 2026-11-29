@@ -14,6 +14,7 @@ params:
     id: dsh-mobile
     name: dsh-mobile
     category: remote
+    os: Android, iOS
     status: community
     repo: https://github.com/Clarklevis1995/dsh-mobile
     install: dsh plugin --profile web add dsh-plugin-mobile-gateway@latest
@@ -41,13 +42,13 @@ params:
       forks_label: '92'
       pushed_date: '2026-11-25'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-30'
     category_label: 移动端与远程
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-mobile/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-30'
 ---
 
 Whaleness（dsh-mobile）是 DeepSeek Harness 的第三方原生移动客户端，Android 与 iOS 通过 Kotlin Multiplatform 共享核心逻辑，经宿主端的 dsh-plugin-mobile-gateway 以 WebSocket 把工作区、会话、实时回复与 Agent 轨迹带到手机。

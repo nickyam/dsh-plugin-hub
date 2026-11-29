@@ -14,7 +14,7 @@ params:
     category: ui
     status: community
     repo: https://github.com/dataelement/dsh-desktop
-    install: ''
+    install: 前往官网 dshdesktop.com 下载桌面客户端（Windows / macOS / Linux 安装包）
     summary: DSH Desktop by Dataelem（DSH 客户端）是 Dataelem 团队基于 DeepSeek Harness 框架打造的桌面 Agent 应用，增强主流模型适配、Office 模板、启动恢复与工作台，提供开箱即用的桌面体验。
     features:
     - 主流模型适配：优化模型提供方配置与首次接入，改善第三方模型兼容性
@@ -25,7 +25,7 @@ params:
     tags: *id001
     flag: 与 anywhere-labs 版是两个项目
     repo_confirmed: true
-    install_kind: none
+    install_kind: manual
     gh:
       stars: 20061
       forks: 696
@@ -39,13 +39,13 @@ params:
       forks_label: '696'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-06'
+    entry_updated: '2026-11-30'
     category_label: 界面与体验
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-desktop-dataelement/
   generated: true
-lastmod: '2026-11-06'
+lastmod: '2026-11-30'
 ---
 
 DSH Desktop by Dataelem（DSH 客户端）是 Dataelem 团队基于 DeepSeek Harness 框架打造的桌面 Agent 应用，增强主流模型适配、Office 模板、启动恢复与工作台，提供开箱即用的桌面体验。

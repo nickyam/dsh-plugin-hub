@@ -18,6 +18,7 @@ params:
     - Windows 电脑操控
     - 桌面控制
     category: tool
+    os: Windows
     status: community
     repo: https://github.com/Yu-tao-Li/dsh-computer-use-win
     install: dsh plugin --profile desktop add dsh-computer-use-win
@@ -48,13 +49,13 @@ params:
       forks_label: '26'
       pushed_date: '2026-11-25'
       stale: false
-    entry_updated: '2026-11-26'
+    entry_updated: '2026-11-30'
     category_label: 工具与能力
     status_label: 社区
     weight: 1020
     url: /plugins/dsh-computer-use-win/
   generated: true
-lastmod: '2026-11-26'
+lastmod: '2026-11-30'
 ---
 
 让 DSH 看懂并操作真实的 Windows 桌面：找到按钮与输入框、读出屏幕文字、点击打字、切换管理窗口；网页默认在 DSH 自己的浏览器后台完成、不动你的鼠标，用到鼠标键盘时有明显提示、按 Esc 随时停止。

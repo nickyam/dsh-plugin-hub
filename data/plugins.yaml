@@ -79,30 +79,6 @@
   refs:
   - wx-quanjing
   - wx-aling
-- id: dsh-web
-  name: dsh-web（创意工坊）
-  category: market
-  status: community
-  repo: https://github.com/zhu1090093659/dsh-web
-  install: dsh plugin --profile web add @linxin666/dsh-web-all@latest
-  summary: 面向 DSH Web GUI 的模块化插件聚合生态与 AI 智能体开发工作台：一键装齐全家桶功能（任务看板、Git 图谱、桌面宠物、移动端远程、SSH 运维、模型能力、用量统计、会话归档、皮肤中心、社区插件），并通过「创意工坊」（dsh-market.com）分发皮肤、宠物与插件。
-  features:
-  - 任务看板：企业级长程执行引擎与多 Agent 自动化流水线，支持定时调度
-  - 梁神模式：极简 Persona 与 PTC 运行时，将工具收敛为 run_code 降低上下文开销
-  - 智能体小队：可复用小队与成员定义，整队 Agent Teams 协同运行与实时状态投影
-  - 实时浏览器视图：右侧栏 CDP 实时投屏，提供 browser_* 受控交互工具与高保真截图
-  - 创意工坊与皮肤中心：dsh-market.com 一站式分发主题、宠物、插件，支持即时试穿与一键安装
-  tags:
-  - Web
-  - 创意工坊
-  - 分发
-  - 全家桶
-  flag: 与 dsh-web-all 为同一官方聚合仓（zhu1090093659/dsh-web）；本卡按 README 整理，二者可合并
-  notes: 仓库即「Web 全家桶」单体仓，npm 聚合包发布在 @linxin666/dsh-web-all 名下；「创意工坊」(dsh-market.com) 是其组件之一。也可从仓库直接装：dsh plugin --profile web add github:zhu1090093659/dsh-web。
-  refs:
-  - wx-quanjing
-  - wx-huxiaomo2
-  - wx-xiaobai
 - id: dsh-plugin-radar
   name: dsh-plugin-radar
   category: market
@@ -172,29 +148,35 @@
   - dsh-web-ui-all
   - '@linxin666/dsh-web-all'
   - dsh-web full suite
+  - dsh-web
   category: ui
   status: community
   repo: https://github.com/zhu1090093659/dsh-web
   install: dsh plugin --profile web add @linxin666/dsh-web-all@latest
-  summary: DSH Web 的官方聚合包，一条命令装齐家族全部功能插件：任务看板、Git 图谱、桌面宠物、移动端远程、SSH 运维、模型能力、用量统计、会话归档、皮肤中心、设置区与社区插件，外加右侧面板 dsh-better-sidebar。每项可在「设置 → 插件 → 插件管理」里单独开关。
+  summary: DSH Web 的官方聚合包，一条命令装齐家族全部功能插件：任务看板、Git 图谱、桌面宠物、移动端远程、SSH 运维、模型能力、用量统计、会话归档、皮肤中心、设置区与社区插件，外加右侧面板 dsh-better-sidebar；并通过「创意工坊」dsh-market.com 一站式分发皮肤、宠物与插件。每项可在「设置 → 插件 → 插件管理」里单独开关。
   features:
   - 任务看板：多列跟踪与定时调度
   - 移动端远程：二维码配对、跨设备同步、触控手势
   - SSH 运维：Web 终端、SFTP 传输、隧道与集群命令
   - 用量统计、会话归档、皮肤中心、社区插件源
+  - 创意工坊与皮肤中心：dsh-market.com 一站式分发主题、宠物、插件，支持即时试穿与一键安装
   - 右侧面板 dsh-better-sidebar（文件渲染 / 编辑、终端、Git、对话、子代理）
   tags:
   - 全家桶
   - 看板
   - 远程
   - SSH
+  - 创意工坊
   flag: 包名 @linxin666/dsh-web-all，仓库是 zhu1090093659/dsh-web 单体仓
-  notes: 官方仓库是 zhu1090093659/dsh-web 单体仓，npm 包发布在 @linxin666 名下；安装后需重启 dsh web 才出现侧栏图标。也可直接 `dsh plugin --profile web add github:zhu1090093659/dsh-web` 从仓库装。子插件独立发包，只想用部分功能可单独安装对应 @linxin666/dsh-* 包。
+  notes: 官方仓库是 zhu1090093659/dsh-web 单体仓，npm 包发布在 @linxin666 名下；安装后需重启 dsh web 才出现侧栏图标。也可直接 `dsh plugin --profile web add github:zhu1090093659/dsh-web` 从仓库装。「创意工坊」(dsh-market.com) 是其组件之一，用于一站式分发皮肤、宠物与插件。子插件独立发包，只想用部分功能可单独安装对应 @linxin666/dsh-* 包。
   refs:
   - wx-dabaihua
   - tree-top10
   - wx-ruanjian
   - wx-akent-2026-11-09
+  - wx-quanjing
+  - wx-huxiaomo2
+  - wx-xiaobai
 - id: dsh-desktop
   name: DSH Desktop
   aliases:
@@ -278,7 +260,7 @@
   category: ui
   status: community
   repo: https://github.com/dataelement/dsh-desktop
-  install: ''
+  install: 前往官网 dshdesktop.com 下载桌面客户端（Windows / macOS / Linux 安装包）
   summary: DSH Desktop by Dataelem（DSH 客户端）是 Dataelem 团队基于 DeepSeek Harness 框架打造的桌面 Agent 应用，增强主流模型适配、Office 模板、启动恢复与工作台，提供开箱即用的桌面体验。
   features:
   - 主流模型适配：优化模型提供方配置与首次接入，改善第三方模型兼容性
@@ -380,7 +362,7 @@
   category: ui
   status: community
   repo: https://github.com/yyh-001/DSH-X
-  install: ''
+  install: 从 GitHub Releases 下载对应平台安装包（Windows / macOS / Linux；无桌面环境可 npx dsh-x-core）
   summary: DSH 的第三方桌面启动器：启动项与多实例，版本、插件、整合包、MCP 和技能管理；只负责版本安装、启动和插件管理，不修改 DSH 网页界面。社区开源项目，非 DeepSeek 官方产品。
   features:
   - 启动项与多实例：按项选择用户目录、profile、版本和端口，支持并行启动、运行中追加
@@ -1216,7 +1198,7 @@
   category: security
   status: community
   repo: https://github.com/Unclecheng-li/DeepSec
-  install: ''
+  install: pip install -e .
   summary: DeepSec（前 VibeGuard）是 AI 安全攻防一体平台，将 Shield（AI 生成代码安全审计）与 Spear（授权渗透测试引擎）统一到一套 CLI、TUI 与 IDE 插件中；并提供了包装该 CLI 的 DSH 插件封装。
   features:
   - Shield 代码审计：实时审计 AI 生成代码中的幻觉包、缺失防护与模式错误（L1 / L2 / L3 SAST）
@@ -1229,7 +1211,7 @@
   - 渗透测试
   - 安全
   flag: 渗透测试须在授权范围内使用
-  notes: README 同时提供 dsh-deepsec-shield 与 dsh-deepsec-spear 两个 DSH 插件封装（位于 dsh-plugins/，包装 DeepSec CLI 为 Agent 工具），但本 README 未给出对应的 dsh plugin add 命令，故 install 留空；核心安装为 pip install -e .，另有 Rust TUI 与 IDE 插件。Spear 渗透以授权白名单为闸门，私有 / 回环地址默认拒绝。
+  notes: README 同时提供 dsh-deepsec-shield 与 dsh-deepsec-spear 两个 DSH 插件封装（位于 dsh-plugins/，包装 DeepSec CLI 为 Agent 工具），但本 README 未给出对应的 dsh plugin add 命令，下方 install 列的是核心 CLI 的安装方式（pip install -e .）；DSH 插件封装需在 dsh-plugins/ 下自行包装。另有 Rust TUI 与 IDE 插件。Spear 渗透以授权白名单为闸门，私有 / 回环地址默认拒绝。
   refs:
   - wx-quanjing
 - id: dsh-plugin-claude-bridge
@@ -1341,6 +1323,7 @@
 - id: dsh-mobile
   name: dsh-mobile
   category: remote
+  os: Android, iOS
   status: community
   repo: https://github.com/Clarklevis1995/dsh-mobile
   install: dsh plugin --profile web add dsh-plugin-mobile-gateway@latest
@@ -1389,7 +1372,8 @@
   category: content
   status: community
   repo: https://github.com/lingfengQAQ/webnovel-writer
-  install: ''
+  install: dsh plugin add @linfengqaqtat/dsh-scriptor-full@8.4.2
+  dsh_host: '>=0.2.2-rc.1 <0.3.0-0'
   summary: Webnovel Writer 是一套面向长篇连载的网文辅助创作系统，用结构化的章节管理、角色 / 设定记忆与一致性审查，缓解 AI 写作中的遗忘与前后矛盾，支持 200 万字量级连载。
   features:
   - 深度初始化与卷纲规划：分阶段搭骨架、设定集与总纲，再拆卷拆章补时间线
@@ -1401,7 +1385,7 @@
   - 网文
   - 长篇
   - 角色记忆
-  notes: 本仓库 master 分支为 Claude Code 版（v6），其 README 给出的安装命令是 Claude Code 插件；DSH 版（v8 写作工作台）在 README 中被引用但未在此 README 给出安装命令，需前往其产品主页获取，故 install 留空。
+  notes: 本仓库 master 分支为 Claude Code 版（v6），其 README 给出的安装命令是 Claude Code 插件；DSH 版（v8 写作工作台，产品名 DSH Scriptor）的安装包名为 @linfengqaqtat/dsh-scriptor-full@8.4.2（主包 @linfengqaqtat/dsh-scriptor，另有 retrieval / companion 依赖包），DSH 兼容范围 >=0.2.2-rc.1 <0.3.0-0，详见其产品主页安装指南。
   refs:
   - wx-quanjing
 - id: oh-story-dsh
@@ -2322,6 +2306,7 @@
   - Windows 电脑操控
   - 桌面控制
   category: tool
+  os: Windows
   status: community
   repo: https://github.com/Yu-tao-Li/dsh-computer-use-win
   install: dsh plugin --profile desktop add dsh-computer-use-win
@@ -2612,6 +2597,7 @@
   - 安卓客户端
   - 手机 DSH
   category: remote
+  os: Android
   status: community
   repo: https://github.com/ccch1mneyyy/dsh-Go
   install: 从 GitHub Releases 或 go.dshtui.com/download 下载对应架构的 APK 侧载（没有 npm 包，也不是 dsh plugin add）
@@ -2862,6 +2848,7 @@
   - 电脑操作
   - 桌面自动化
   category: tool
+  os: Windows
   status: community
   repo: https://github.com/helloHub1212/dsh-windows-mcp
   install: dsh plugin --profile web add github:helloHub1212/dsh-windows-mcp

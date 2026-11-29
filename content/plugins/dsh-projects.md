@@ -32,6 +32,7 @@ params:
     notes: npm 包 latest 1.0.0-preview.1（对应图中旧界面），preview.3 对应文中所示新界面。安装需要 npm install -g @deepseek-ai/dsh，Node 24 以上和模型 API key。首次打开跟着「捏一个你的助理」选样子和性格、起名字、定呼出快捷键，默认叫 Tacit。电脑活动记录需要在「助理设置」的「活动与设备」里开启，开启后可问「用一张图展现我今天做了什么」。不替你拍板、不替你验收，也不以你名义发消息，飞书只读。插件是在你电脑上跑的第三方代码，装之前可翻翻源码，或让 AI 帮你审一遍。安装命令：dsh plugin --profile web add deepseek-harness-projects-plugin@preview；启动后在浏览器打开它给的地址。回滚用的旧版本号、发版说明里每页条数、导出上限这些数字还未写死，需要逐条确认。
     repo_confirmed: true
     install_kind: named
+    dsh_host_label: 0.2.0–0.3.0
     gh:
       stars: 502
       forks: 12
@@ -45,13 +46,13 @@ params:
       forks_label: '12'
       pushed_date: '2026-11-23'
       stale: false
-    entry_updated: '2026-11-26'
+    entry_updated: '2026-11-29'
     category_label: 工具与能力
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-projects/
   generated: true
-lastmod: '2026-11-26'
+lastmod: '2026-11-29'
 ---
 
-个人助理管理任务与项目：拆分任务、记上下文、看板验收，npm 包 deepseek-harness-projects-plugin@preview，MIT，engines.dsh >=0.2.0 <0.3.0。让人从整理上下文的杂活中解放出来，只需感知目标和完成标准。
+个人助理管理任务与项目：拆分任务、记上下文、看板验收，npm 包 deepseek-harness-projects-plugin@preview，MIT，engines.dsh &gt;=0.2.0 &lt;0.3.0。让人从整理上下文的杂活中解放出来，只需感知目标和完成标准。

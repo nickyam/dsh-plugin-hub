@@ -23,7 +23,7 @@
       "description" $p.summary
       "url" .Permalink
       "applicationCategory" "DeveloperApplication"
-      "operatingSystem" "macOS, Windows, Linux"
+      "operatingSystem" (or $p.os "macOS, Windows, Linux")
       "inLanguage" "zh-CN" -}}
   {{- with $p.repo }}{{ $app = merge $app (dict "codeRepository" .) }}{{ end -}}
   {{- with $p.install }}{{ $app = merge $app (dict "softwareHelp" (dict "@type" "CreativeWork" "text" .)) }}{{ end -}}

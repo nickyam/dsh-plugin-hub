@@ -34,6 +34,7 @@ params:
     notes: 仓库 Han-1413141/dsh-cost-meter（master 分支），npm 包 dsh-cost-meter，README 版本 1.9.70（文章写 1.9.47，以仓库为准）。环境要求 Node.js >= 20、DSH 0.2.0+ 且宿主可用 pnpm；装完需重启 dsh web。桌面端用其内置 CLI 与 desktop profile。文章（wx-top10-30d）称其「内置 170+ 模型价目表、可查十二家 Coding Plan 额度」，README 印证支持多厂商 Plan 与自定义余额源，具体家数以仓库为准。
     repo_confirmed: true
     install_kind: plain
+    dsh_host_label: ≥0.2.0
     gh:
       stars: 757
       forks: 68
@@ -47,13 +48,13 @@ params:
       forks_label: '68'
       pushed_date: '2026-11-26'
       stale: false
-    entry_updated: '2026-11-17'
+    entry_updated: '2026-11-29'
     category_label: 模型与计费
     status_label: 社区
     weight: 1050
     url: /plugins/dsh-cost-meter/
   generated: true
-lastmod: '2026-11-17'
+lastmod: '2026-11-29'
 ---
 
 DSH 的统一成本账本：按会话、模型、调用与轮次追踪费用和 Token，集中查看账户余额、订阅额度与预算，并把 API 按量费用与 Plan 折算分开统计，支持多厂商价目表与峰谷提醒。

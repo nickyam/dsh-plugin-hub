@@ -47,13 +47,13 @@ params:
       forks_label: '0'
       pushed_date: '2026-11-15'
       stale: false
-    entry_updated: '2026-11-19'
+    entry_updated: '2026-11-29'
     category_label: 工具与能力
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-git-graph-readonly/
   generated: true
-lastmod: '2026-11-19'
+lastmod: '2026-11-29'
 ---
 
 DSH Web 原生右侧栏里的只读 Git 可视化：浏览提交拓扑、分支、标签、文件改动与历史版本源码，不需要 API Key，也不往会话里塞消息。刻意只读——不 stage、不 commit、不 push。

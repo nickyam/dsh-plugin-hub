@@ -48,13 +48,13 @@ params:
       forks_label: '24'
       pushed_date: '2026-11-24'
       stale: false
-    entry_updated: '2026-11-17'
+    entry_updated: '2026-11-29'
     category_label: 协作与工作流
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-rewind/
   generated: true
-lastmod: '2026-11-17'
+lastmod: '2026-11-29'
 ---
 
 在原会话内一键回退到任意更早的用户消息，把目标消息及其之后的内容同时从模型上下文与界面撤回，原提示词自动回填输入框；可选连同写类工具改过的文件一起还原，对齐 Claude Code 的 /rewind 语义，不新建分支、不换窗口。

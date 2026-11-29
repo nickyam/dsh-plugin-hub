@@ -27,12 +27,12 @@
   <p class="card-summary">{{ $p.summary }}</p>
   <div class="card-foot">
     {{ with $p.gh }}{{ with .pushed_date }}<span class="mini-tag" data-pushed="{{ . }}">{{ . }}</span>{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}
-    {{/* 2026-11-29：宿主版本。只显示下限（≥0.2.2 这类），完整区间放 title——
+    {{/* 2026-11-29：宿主版本。短标签由 build_data.py 的 host_label() 算好——
+       只有下限就「≥0.2.2」，有上限就「0.1.0–0.2.0」，完整区间放 title。
        31 条能写成区间的才显示；只有「版本对照表」的 16 条显示成「版本见备注」，
        既不冒充区间，也不让人以为它没有要求。 */}}
     {{ with $p.dsh_host }}
-      {{ $head := index (split . " ") 0 }}
-      <span class="mini-tag mini-tag-host" title="README 声明的宿主版本区间：DSH {{ . }}">DSH {{ replace $head ">=" "≥" }}</span>
+      <span class="mini-tag mini-tag-host" title="README 声明的宿主版本区间：DSH {{ . }}">DSH {{ $p.dsh_host_label }}</span>
     {{ else }}{{ with $p.dsh_host_note }}<span class="mini-tag mini-tag-host" title="{{ . }}">DSH 版本见备注</span>{{ end }}{{ end }}
     {{ with $p.flag }}<span class="mini-tag mini-tag-warn" title="{{ . }}">{{ . }}</span>{{ end }}
   </div>
