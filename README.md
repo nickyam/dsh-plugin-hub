@@ -8,7 +8,7 @@
 
 > 非官方站点，与 DeepSeek 及各插件作者无隶属关系。**未对任何插件做安装实测**。**只收需要额外安装、且能核实到官方仓库的插件**，官方开箱即用的内置能力不展示。
 
-**视觉**：用 hallmark 的 **Almanac** 主题（石板蓝纸底、蓝黑墨字、方形直角、双线规、DeepSeek 鲸鱼蓝、等宽数字）做全量 redesign，自建零依赖浅色主题，全站纯静态、无后端无统计。
+**视觉**（2026-11-30 换肤）：DeepSeek 官网取向——纯白底、蓝白渐变柔光、圆角、多层柔和阴影、一套无衬线到底。主色沿用 **#3C5DFF**（DeepSeek 鲸鱼蓝，AGENTS 铁律 4 锁定），IBM Plex Mono 只留给版本号 / 命令 / 数字作工具感点缀；色板骨架参考 hallmark **Cobalt**（near-white + cobalt），已不再用早期的 **Almanac** 档案风（石板蓝纸底 / 方角 / 双线规 / 衬线正文）。仍是自建零依赖浅色主题，CSS 全在 `assets/css/main.css`，全站纯静态、无后端无统计。
 
 ## 快速开始
 
@@ -43,9 +43,12 @@ data/
 tools/build_data.py     校验 / 去重 / 算仓库确认数 / 生成页面与索引
 tools/fetch_repo_stats.py  GitHub API 抓取仓库数据 → repo_stats.json（增量、带缓存）
 tools/entry_updated.py   git 历史 → entry_updated.json（详情页「条目更新于」的数据源）
+scripts/
+  og-template.html     OG 封面图模板（1200×630，白底 + 蓝渐变 + 圆角统计卡）
+  gen_og_image.sh      【仅 macOS 手工跑】数字实时读 derived.json → static/og-cover.png
 deploy/deploy.sh        部署到 ECS 的 index/dsh/
 content/
-  plugins/*.md          【脚本生成】140 个插件详情页
+  plugins/*.md          【脚本生成】150 个插件详情页
   about.md privacy.md guide.md _index.md   手写页面
   confusions.md         手写页面（正文只有导语，清单由 layouts/confusions/single.html 从 confusions.yaml 渲染）
 layouts/                 自建零依赖主题（不拉 submodule）
@@ -53,8 +56,9 @@ layouts/                 自建零依赖主题（不拉 submodule）
 assets/
   css/main.css js/site.js js/search.js   【Hugo 资源】构建时压缩 + 内容指纹，URL 带 hash
 static/
-  fonts/*.woff2         自托管 latin 子集（Hanken / Newsreader / Plex Mono），替代 Google Fonts
-  favicon.svg og-cover.png apple-touch-icon.png
+  fonts/*.woff2         自托管 latin 子集（Hanken Grotesk + IBM Plex Mono），替代 Google Fonts
+  favicon.svg apple-touch-icon.png
+  og-cover.png          【脚本生成】跑 scripts/gen_og_image.sh，别手改 PNG
   search.json           【脚本生成】全站搜索浮层的数据源（含 features / notes / install）
   ads.txt               AdSense 发布商声明（副本，要放到主站根目录才有效）
 public/                  hugo 构建产物（不入库）

@@ -11,12 +11,27 @@
       </div>
       <p class="hero-note">DeepSeek Harness（DSH）是 DeepSeek 开源的 Agent 运行框架，主打「一切皆插件」。本站只做资料整理，不是插件市场，也不是官方目录。</p>
     </div>
-    <aside class="hero-file" aria-hidden="true">
-      <div class="file-head"><span>plugin</span><span>dsh-market</span></div>
-      <div class="file-row"><span class="k">repo</span><span>dsh-market/dsh-market</span></div>
-      <div class="file-row"><span class="k">install</span><span>dsh plugin add …</span></div>
-      <div class="quote"><span class="q-tag">README</span> 给设置面板加一个「插件市场」入口，浏览、搜索、一键安装 DSH 插件。</div>
-      <p class="file-foot">内容以官方仓库 README 为准</p>
+    {{/* 2026-11-30：换肤后 hero 从「档案卡」改成官网取向的圆角搜索面板。
+        只示意本站真正做的那件事——按名字确认是不是同一个插件；不画假浏览器窗口，
+        不放编造的命令或数字。aria-hidden：纯装饰，正文已把信息说完。 */}}
+    <aside class="hero-panel" aria-hidden="true">
+      <div class="hero-panel-bar"><span>按名字找插件</span><kbd>⌘K</kbd></div>
+      <div class="hero-panel-body">
+        <div class="hero-panel-search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>dsh-git-graph</span>
+        </div>
+        <div class="hero-panel-caps">
+          <span class="hero-panel-cap hero-panel-cap--on">同名消解</span>
+          <span class="hero-panel-cap">宿主版本</span>
+          <span class="hero-panel-cap">易错包名</span>
+        </div>
+        <div class="hero-panel-result">
+          <span class="hero-panel-row-k">dsh-git-graph / dsh-git-graph-readonly</span>
+          <span class="hero-panel-row-v">名字只差一个词，却是两个完全不同的项目</span>
+        </div>
+        <p class="hero-panel-foot">内容以官方仓库 README 为准</p>
+      </div>
     </aside>
   </div>
   <div class="wrap">
