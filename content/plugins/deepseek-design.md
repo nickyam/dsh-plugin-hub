@@ -27,6 +27,7 @@ params:
     tags: *id001
     notes: 实际以 deepseek-idesign、deepseek-ippt、deepseek-ivideo 三个包同时安装；若已装 dsh 命令，可将 npx @deepseek-ai/dsh 替换为 dsh。Web 界面默认 http://127.0.0.1:3080。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 2088
       forks: 118

@@ -26,6 +26,7 @@ params:
     tags: *id001
     flag: uploadOnSchedule + dryRun 必须同时开才上传；GIT_ASKPASS 凭据注入；Basic 口令明文 HTTP 等于交出去；非本机 http 拒绝；只能 loopback 127.0.0.1/[::1]
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 19
       forks: 3

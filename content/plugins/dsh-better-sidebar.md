@@ -29,6 +29,7 @@ params:
     flag: 需按 DSH 版本选对应插件版本
     notes: 安装前硬刷新浏览器（Cmd/Ctrl+Shift+R）。注意版本匹配：DSH 0.2.2-rc.1+ 用 @0.30.1；0.2.1 线（含当前 latest）需钉 @0.28.2；更老的 host 见 README 版本对照表——装错版本会触发版本拒绝错误。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 5351
       forks: 529

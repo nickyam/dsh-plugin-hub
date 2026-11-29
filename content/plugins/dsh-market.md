@@ -29,6 +29,7 @@ params:
     flag: 安装写法有多种，以仓库 README 为准
     notes: dsh 0.2.1+ 市场是「插件」页的一个标签页；旧版在「设置 → 插件市场」打开，需 dsh web 0.1.0-rc.6+。注意：在装了 DSH Desktop 的机器上用命令行 add 可能装进 profiles/web 而非 Desktop 实际使用的 profile，桌面端请在应用内 Settings → Plugins 安装。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 13579
       forks: 520

@@ -30,6 +30,7 @@ params:
     flag: 同类同名项目很多（Hericaneeeeee、wuhe888、bin-r00t 等），本站取 npm 正式包 dsh-voice-mode 对应的 qishuilalala 主仓
     notes: 官方仓库 qishuilalala/dsh-voice-mode，npm 包 dsh-voice-mode，安装后按实际部署方式重启宿主。GitHub 上另有 dsh-voice-mode-custom、dsh-voice-mode-plus、dsh-voice-mode-headless、dsh-voice-mode-desktop 等多个非官方分支或同名实现，包名与 README 特征（流式识别入草稿 + 按句朗读 + 开口打断 + 本地识别免 Key）锁定 qishuilalala 主仓。朗读效果取决于模型、设备、回声消除与网络，README 不承诺全平台可用。文章只强调语音输入省时间，实际插件功能远不止输入。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 37
       forks: 12

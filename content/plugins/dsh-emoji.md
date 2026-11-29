@@ -25,6 +25,7 @@ params:
     flag: 社区项目，非官方
     notes: 社区插件，MIT 许可；仅影响回复展示层，不改模型逻辑。安装前请核对仓库与许可证。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 56
       forks: 1

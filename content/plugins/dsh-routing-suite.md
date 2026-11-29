@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: DSH Target：>=0.1.0-rc.6 <0.2.0（已跟进 rc.8 / 0.1.1-rc.2 等）。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 7029
       forks: 198

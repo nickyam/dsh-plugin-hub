@@ -28,6 +28,7 @@ params:
     flag: 视觉能力打包自上游 agent-vision-toolkit
     notes: README 注明其视觉能力来自打包固定的上游项目 agent-vision-toolkit，本仓库负责 DSH 原生集成。另提供 headless / desktop profile 的同形安装命令。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 951
       forks: 49

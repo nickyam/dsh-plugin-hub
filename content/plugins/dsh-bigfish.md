@@ -33,6 +33,7 @@ params:
     flag: 与 dsh-pet 是两个项目，别装重了
     notes: 和本站已收的 dsh-pet（PC2005-cloud）不是一回事：dsh-pet 明确说「不轮询、不插桩、不感知任何东西」，只负责陪；dsh-bigfish 主打跟着任务状态演出，两只要一起装就得接受右下角有俩。Node 要 ^22.19.0 || >=24.0.0，只用 Web 界面。稳定版 0.6.0，另有 0.7 Web 预览版（散步与回家、互动玩具、三套小窝）。发布首日装到旧版是 pnpm 11 的 24 小时发布冷却，不是装错。作者在 macOS Apple Silicon + Node 24.19.0 上跑过 151 项单测、34 项 Chromium 回归与 DSH 0.2.0-rc.2 的 15 组隔离原生流程。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 31
       forks: 3

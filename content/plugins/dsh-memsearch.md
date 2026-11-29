@@ -31,6 +31,7 @@ params:
     flag: npm 包名是 dsh-memsearch，文章写的 MemSearch-dsh 返回 404；跨平台记忆是 memsearch 生态能力，本插件只负责 DSH 侧的写与召回
     notes: 官方仓库 clouwer/dsh-memsearch，npm 包 dsh-memsearch；文章包名 MemSearch-dsh 在 npm 查无此包（404），按 README 用 dsh-memsearch。文中「记忆在 Claude Code、Codex、DSH、OpenClaw、OpenCode 之间自由流动、同一台机器同一项目文件夹下通用」描述的是 memsearch 本体生态，本插件 README 只声明「对齐官方 Codex/Claude Code memsearch 插件的自动写入与召回」，不承诺跨平台，卡片按 README 写。安装后还需在 cordis.patch.yml 用 insert 列表追加配置才能启用自动捕获，不是装完即生效。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 1
       forks: 0

@@ -30,6 +30,7 @@ params:
     flag: 社区项目；README 仅给出本地路径与 pnpm 开发安装示例，未提供已发布 npm 包名，本站 install 按官方仓库的 git 形式写
     notes: 仓库 aiworkskills/dsh-wechat-article（README 标题写 aws-wechat-article），npm 上 dsh-wechat-article 与 aws-wechat-article 均查不到已发布包，README 安装的 "$HOME/code/aiworkskills/dsh-plugin" 是作者本地路径，故本站按 git 仓库形式写 install。GitHub 另有 alitrack/dsh-wechat-article 等同名项目，本条取 README 完整、★ 数最高的 aiworkskills 主仓。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 14
       forks: 5

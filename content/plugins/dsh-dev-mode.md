@@ -29,6 +29,7 @@ params:
     flag: 社区项目；要求 DSH 0.2.2+、Windows 10/11；会在工作目录改文件跑命令，建议在空目录或独立项目目录使用
     notes: 仓库 lingyingaojue/dsh-dev-mode——文章在装机章节明确给出 github:lingyingaojue/dsh-dev-mode，与 GitHub 搜索精确命中一致。README 标注 DSH 0.2.2+、平台 Windows 10/11（npm 未发布，按 git 安装）。GitHub 另有 OugeX/dsh-web-dev-mode 等不同项目，本条取文章点名仓库。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 4
       forks: 0

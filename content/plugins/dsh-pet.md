@@ -23,6 +23,7 @@ params:
     - 交互与物理手感：点击回应、拖拽甩抛、双击弹弓、宠物互撞，同一套物理与 Q 弹挤压手感，参数可调
     tags: *id001
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 6758
       forks: 620

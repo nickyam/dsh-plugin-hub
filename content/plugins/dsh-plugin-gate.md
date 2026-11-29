@@ -25,6 +25,7 @@ params:
     tags: *id001
     notes: 网关只读、绝不执行被扫代码、绝不写文件；它是启发式签名扫描，可能漏检新型恶意代码或误报无辜代码，BLOCK/WARN 需自行复核。仅作安装前与危险命令前的额外护栏。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 1
       forks: 2

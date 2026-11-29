@@ -31,6 +31,7 @@ params:
     flag: 通道凭证与回传白名单要先配好再开
     notes: 作者在 README 顶上挂了「正在进行大规模重构，近期更新可能推迟」。装法是 dsh plugin add dsh-notifier@latest --profile <名>，装完重启一次 DSH 让 Host 插件与 client.js 加载。它和几个近名包不是一回事：xzk-abao/dsh-notify-im 是钉钉 / 企微 / 飞书 webhook 的三事件通知，YanYunCY/dsh-gateway-notify 是移植自 magpie 的多通道推送，c-ling/dsh-plugin-notify 又是另一套；要「推 + 回」这个组合，认 THEWOLFWALKER 这份。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 64
       forks: 15

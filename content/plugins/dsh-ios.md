@@ -30,6 +30,7 @@ params:
     tags: *id001
     notes: README 标注适配 DSH Web 0.2.2-rc.1 与 Desktop 0.2.1-rc.5；需宿主端启用移动网关或模拟器 / 真机环境。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 485
       forks: 43

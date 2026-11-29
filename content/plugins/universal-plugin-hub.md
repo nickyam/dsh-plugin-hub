@@ -34,6 +34,7 @@ params:
     flag: 装 Claude / Codex 插件前先看清它声明了什么权限
     notes: 支持 DSH Desktop 与 CLI web profile；桌面端在 Settings → Plugins → Add plugin 里填包名或仓库 URL。同一插件同时带 Claude 与 Codex 描述符时以 Claude 为准。数据落在 ~/.dsh/agent-skills/universal-plugin-hub/（installed/ 装好的插件、market/ 源缓存、state.json 源登记），运行时补丁走 profiles/<profile>/cordis.patch.yml；卸载插件时它带进来的技能、MCP、Hooks、LSP 注册会一并移除。星标只有十几个，不能当「用的人多」的证据，但功能边界写得很清楚。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 15
       forks: 1

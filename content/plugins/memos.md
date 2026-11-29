@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: DSH 支持本地（memos-local-plugin，curl 安装脚本）与云端（@memtensor/memos-cloud-dsh-plugin）两种插件；README 另注 token 节省等数字，本站不引用具体数值。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 12520
       forks: 1132

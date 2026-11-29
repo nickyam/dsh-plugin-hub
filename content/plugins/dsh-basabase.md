@@ -24,6 +24,7 @@ params:
     tags: *id001
     notes: 原列表写作 @basabase/dsh-plugin，实际 npm 包 / 仓库为 busabase（busabase/busabase-dsh-plugin、@busabase/dsh-plugin），已按官方名称修正。Local 模式零配置默认，Cloud 模式走浏览器 OAuth。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 11
       forks: 0

@@ -33,6 +33,7 @@ params:
     flag: 官方仓库已从 GitHub 迁至 gitcode（原 GitHub 账号封禁），npm 包 dsh-dream-skin 已正式发布；与独立桌面软件 xxloocee/Dream-Skin 不是同一项目
     notes: 官方仓库 gitcode.com/LLLAAAAA/dsh-dream-skin（npm 包 dsh-dream-skin，latest 11.16.0）。仓库在 GitCode 而非 GitHub，本站 repo 字段如实填 GitCode 地址；GitHub 数据抓取只覆盖 github.com 仓库，此条无星标数据属正常。安装官方唯一命令 dsh plugin --profile web add dsh-dream-skin，报错补 -w；刚发版 24h 内 README 建议写死版本号。文章只给包名「dsh-dream-skin」与「多套主题 + 强调色 + 壁纸 + 上传自己图片做壁纸」描述，与仓库 README 吻合，据此收录；文章未给仓库地址，仓库由包名检索核实。注意区分：xxloocee/Dream-Skin 是需下载 dmg/exe 的独立桌面换肤软件、非 DSH 插件，DamonYanglong/dsh-dream-skin 虽同名但无 8 套主题与主题包系统，二者均未收。
     repo_confirmed: true
+    install_kind: plain
     gh: null
     entry_updated: '2026-11-21'
     category_label: 娱乐与彩蛋

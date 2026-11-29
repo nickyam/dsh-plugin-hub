@@ -15,6 +15,7 @@ content/plugins/*.md、content/sources/*.md、static/search.json、data/derived.
 只收能核实到官方仓库的插件：缺 repo 直接报错，不留「待确认」占位条目。
 """
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -86,6 +87,45 @@ def write_front_matter(path, front, body):
     write_if_changed(path, "---\n" + dump_yaml(front) + "---\n\n" + body.strip() + "\n")
 
 
+INSTALL_KINDS = ("plain", "named", "git", "release", "local", "manual", "none")
+
+
+def install_kind(install):
+    """把安装命令归成 7 类，给卡片徽章与「只看一键装」筛选。
+
+    只按命令文本判断，不推测可行性：
+      plain   —— 裸包名，一条 add 就能装
+      named   —— 包名带作用域或版本，漏一个字符就装不上
+      git     —— 从 Git 仓库装
+      release —— 用 GitHub Release 的 tgz
+      local   —— 本地目录构建后安装
+      manual  —— 有前置步骤 / 管道 / 多步操作
+      none    —— README 没给命令
+    """
+    s = (install or "").strip()
+    if not s:
+        return "none"
+    if any(x in s for x in ("先", "&&", "|", "；", ";")):
+        return "manual"
+    if "github:" in s:
+        return "git"
+    if ".tgz" in s or ".tar.gz" in s or "releases/download" in s or "/archive/" in s:
+        return "release"
+    if s.endswith(" add .") or " add ./" in s:
+        return "local"
+    m = re.search(r"\badd\s+(\S+)\s*$", s)
+    if m:
+        pkg = m.group(1)
+        # 直接给仓库地址（含 git+ 协议）的，本质是从仓库取代码，不是 npm 包，
+        # 不能算「一键装」——离线或 GitHub 不通就直接失败。
+        if pkg.startswith(("http://", "https://", "git+", "git@", "ssh://")):
+            return "git"
+        if "@" in pkg:
+            return "named"
+        return "plain"
+    return "manual"
+
+
 def main():
     sources = load("sources.yaml")
     categories = load("categories.yaml")
@@ -146,6 +186,29 @@ def main():
             if k in names and names[k] != p["id"]:
                 warnings.append(f"别名「{key}」同时出现在 {names[k]} 与 {p['id']}")
             names[k] = p["id"]
+
+    # ── 易混台账校验（data/confusions.yaml）──────────────────────
+    # 内容由人工按各条 notes 整理，脚本只校验引用的插件 id 都真实存在，
+    # 避免易混页链到不存在的条目。文件不存在就跳过（不是必需文件）。
+    confusions = {}
+    conf_path = DATA / "confusions.yaml"
+    if conf_path.exists():
+        with conf_path.open(encoding="utf-8") as f:
+            confusions = yaml.safe_load(f) or {}
+    pid_set = set(plugin_ids)
+    for g in confusions.get("same_name") or []:
+        if not g.get("key"):
+            errors.append("confusions.yaml: same_name 有一组缺 key")
+        for it in g.get("items") or []:
+            if it.get("id") not in pid_set:
+                errors.append(
+                    f"confusions.yaml: 「{g.get('key')}」引用了不存在的插件 id：{it.get('id')}"
+                )
+    for g in confusions.get("package_name") or []:
+        if g.get("id") not in pid_set:
+            errors.append(
+                f"confusions.yaml: package_name 引用了不存在的插件 id：{g.get('id')}"
+            )
 
     if errors:
         print("数据校验未通过：", file=sys.stderr)
@@ -240,6 +303,8 @@ def main():
 
         p["source_count"] = len(seen)
         p["repo_confirmed"] = bool(p.get("repo"))
+        # 安装形态：卡片徽章 + 首页「只看一键装」筛选都读这个字段
+        p["install_kind"] = install_kind(p.get("install"))
 
         # GitHub 公开数据：只留展示需要的字段，别把整包元数据塞进 HTML
         slug = ""
@@ -366,6 +431,15 @@ def main():
             ),
             "gh_synced": sum(1 for p in plugins if p["gh"]),
             "gh_synced_at": repo_stats_at,
+            # 安装形态分布：首页「只看一键装」用它显示真实条数，不写死
+            "install_kinds": {
+                k: sum(1 for p in plugins if p["install_kind"] == k) for k in INSTALL_KINDS
+            },
+            "plain_count": sum(1 for p in plugins if p["install_kind"] == "plain"),
+            "confusions": {
+                "same_name": len(confusions.get("same_name") or []),
+                "package_name": len(confusions.get("package_name") or []),
+            },
         },
         "categories": [
             {

@@ -25,6 +25,7 @@ params:
     tags: *id001
     notes: 本条目对应仓库 dsh-echocat-skill-panel（依 README 整理；原文章仅以「技能调用报告」中文名提及）。README 提醒装完需重启 DSH Desktop Beta——host 半端在 boot 时快照进内存。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 8
       forks: 0

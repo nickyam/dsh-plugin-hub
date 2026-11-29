@@ -27,6 +27,7 @@ params:
     tags: *id001
     notes: 移动端 App 需配合宿主端的 dsh-plugin-mobile-gateway（0.11.2+）使用；iOS 走 TestFlight、Android 走 GitHub Releases APK（独立的第三方客户端，与 DeepSeek 无隶属关系）。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 845
       forks: 92

@@ -25,6 +25,7 @@ params:
     tags: *id001
     notes: 社区同名实现不止一个（另有 piaobo123/dsh-memory-evolve 等），本条目以 csyangwen 版为准；装后需在设置里按需开启各项能力。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 908
       forks: 92

@@ -32,6 +32,7 @@ params:
     flag: 装之前要改 pnpm 构建白名单，否则 add 会中途退出
     notes: '安装有个前置动作最容易漏——esbuild、onnxruntime-node、protobufjs 这几个依赖要在安装期构建，pnpm 10 默认拒绝执行，dsh plugin add 会在登记 bundle 之前就退出。要先把 allowBuilds 合进该 profile 已有的 pnpm-workspace.yaml（别重复加第二个 allowBuilds: 键，YAML 会坏），再重跑一次 add，第二次会接着把 bundle 登记完。Node 要求 ^22.19.0 || >=24.0.0。默认本地 embedding 模型是 onnx-community/Qwen3-Embedding-0.6B-ONNX，约 585 MB、1024 维，跑在带版本 IPC 的独立子进程里，崩溃或超时只重建子进程、不用重启 DSH。OCR 推理也在单独子进程里，挂了只会让这份文档导入失败、不会带走 DSH。同类同名包不少（lemoncat7、XZX888、slder 等的 dsh-knowledge / dsh-knowledge-base / local-knowledge-base），认 Soren-ABT 这一份。'
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 115
       forks: 18

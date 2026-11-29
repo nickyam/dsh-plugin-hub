@@ -26,6 +26,7 @@ params:
     tags: *id001
     flag: npm install -g dsh-config-manager@latest --omit=peer；pnpm minimumReleaseAge 策略；@latest 可能装到旧版；profile 本身不随备份迁移
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 387
       forks: 21

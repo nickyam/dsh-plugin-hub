@@ -30,6 +30,7 @@ params:
     flag: 文章描述的「大肥鱼说欢迎回家、界面里走动工作休息」README 未证实，本站按 README 只记视频背景+有声开机动画
     notes: 官方仓库 Something11235/dsh-video-skin，npm 包 dsh-video-skin（latest 0.1.6），安装栏按 README 钉 0.1.6（不带版本号则跟随 latest）。卸载用 `dsh plugin --profile <profile> remove dsh-video-skin` 或仓库的 scripts/uninstall.ps1。文中把开机动画内容具象成「大肥鱼说欢迎回家」及界面内走动/工作/休息的桌宠动画，README 并无此描述，属文章口径不采信。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 139
       forks: 12

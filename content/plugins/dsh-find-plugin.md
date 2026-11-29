@@ -25,6 +25,7 @@ params:
     tags: *id001
     notes: 官方唯一的发现机制是 GitHub topic dsh-plugin，第三方目录站均非官方。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 241
       forks: 14

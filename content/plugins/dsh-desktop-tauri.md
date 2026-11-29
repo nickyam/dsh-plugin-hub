@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: License 为 MIT 附加非商用条款；本地运行不等于完全离线（模型服务、插件安装、更新与桌宠预设素材仍可能联网）。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 3752
       forks: 244

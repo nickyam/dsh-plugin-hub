@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 21:56",
+  "generated_at": "2026-11-29 22:53",
   "generated_date": "2026-11-29",
   "stats": {
     "plugins": 151,
@@ -8,7 +8,21 @@
     "stars_median": 548,
     "stars_median_label": "548",
     "gh_synced": 150,
-    "gh_synced_at": "2026-11-29T13:56:35Z"
+    "gh_synced_at": "2026-11-29T13:56:35Z",
+    "install_kinds": {
+      "plain": 47,
+      "named": 36,
+      "git": 35,
+      "release": 4,
+      "local": 1,
+      "manual": 21,
+      "none": 7
+    },
+    "plain_count": 47,
+    "confusions": {
+      "same_name": 8,
+      "package_name": 10
+    }
   },
   "categories": [
     {

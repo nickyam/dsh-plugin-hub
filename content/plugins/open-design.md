@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: 接入 DSH 原生运行时：先装官方 dsh CLI，再运行 `od agent setup deepseek-harness` 安装 / 修复 OD 连接组件；也可用 `od mcp install deepseek-harness` 一键装 MCP。macOS 桌面版因系统 od 命令冲突，建议从 App 内 Settings → MCP server 复制路径。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 109668
       forks: 12378

@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: 深度绑定 DSH 客户端与宿主 API，只能在 DSH 里运行；未开放余额接口的平台如实显示「未开放」，不伪造数字。安装或维护前建议先读仓库 AGENTS.md。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 27
       forks: 4

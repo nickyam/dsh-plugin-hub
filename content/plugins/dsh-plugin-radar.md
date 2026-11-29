@@ -27,6 +27,7 @@ params:
     flag: 数据 / 目录类项目，非可安装插件
     notes: 雷达站点数据在构建期打包；公开 JSON 暂时不可用通常不影响已部署的浏览。生产运行级测试引擎未开源。项目声明为社区项目，与 DeepSeek 官方无隶属关系。
     repo_confirmed: true
+    install_kind: none
     gh:
       stars: 1509
       forks: 208

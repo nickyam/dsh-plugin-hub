@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: 宠物为社区提交的粉丝作品，版权归提交者所有；Petdex 不主张任何底层 IP。源码 MIT，宠物素材按提交者声明许可。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 4380
       forks: 217

@@ -26,6 +26,7 @@ params:
     flag: 社区项目，非官方（PerryLink 维护，Apache-2.0）
     notes: README 声明：社区插件，与 DeepSeek 官方无关；唯一仓库为 github.com/PerryLink/dsh-claude-move（Gitee 为镜像）。导入仅读取源目录、不改动 Claude 源数据。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 36
       forks: 3

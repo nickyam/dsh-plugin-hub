@@ -34,6 +34,7 @@ params:
     flag: 素材是 CC BY-NC 4.0，商用要另谈
     notes: 表情作者是 B 站「可以叫我云大人/雾雪」（kiriyuki.com），代码 Apache-2.0、素材 CC BY-NC 4.0——非商用可以，商用得另谈授权。322 张是仓库徽章上的数，会随资源更新变。它同时提供 MCP server 形态，所以不用 DSH 也能接到别的地方。dsh 0.2 也可以在网页侧栏「插件 → 添加插件」里填包名安装。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 211
       forks: 3

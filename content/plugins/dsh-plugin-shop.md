@@ -27,6 +27,7 @@ params:
     flag: 与 dsh-market、dsh-plugin-radar 同类不同实现，本站不合并
     notes: README 标注当前版本 0.9.2，安装命令钉该版本；若用 npx 前置则写作 npx -y @deepseek-ai/dsh plugin --profile web add dsh-plugin-shop@0.9.2。安装后需重启 dsh 以加载插件。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 665
       forks: 4

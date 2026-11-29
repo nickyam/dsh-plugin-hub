@@ -28,9 +28,9 @@ python3 tools/check_repos.py                # 巡检仓库是否改名/删除，
 
 | 文件 | 规则 |
 | --- | --- |
-| `data/plugins.yaml` / `categories.yaml` / `sources.yaml` | **唯一内容源**，手写 |
+| `data/plugins.yaml` / `categories.yaml` / `sources.yaml` / `confusions.yaml` | **唯一内容源**，手写。`confusions.yaml` 只放同名消解与易错包名，引用的 id 必须已存在（构建会校验） |
 | `content/plugins/*.md`、`static/search.json`、`data/derived.json`、`data/entry_updated.json`、`data/repo_stats.json` | 脚本产物：**要提交进 git，但绝不许手改**，下次 `build.sh` 全覆盖 |
-| `assets/**`、`layouts/**`、`content/{about,privacy,guide,_index}.md`、`hugo.toml`、`build.sh`、`deploy/**` | 手写源 |
+| `assets/**`、`layouts/**`、`content/{about,privacy,guide,confusions,_index}.md`、`hugo.toml`、`build.sh`、`deploy/**` | 手写源 |
 | `public/` | 不入库，不要 `git add` |
 
 ## 铁律
@@ -53,7 +53,8 @@ python3 tools/check_repos.py                # 巡检仓库是否改名/删除，
 | 主站部署时 `/dsh/` 整个消失 | 主站 `deploy.sh` 的 rsync 带 `--delete --delete-excluded`，必须给 `--filter='P dsh/'` |
 | 薄标签页进 sitemap 拖累收录 | `layouts/sitemap.xml` 是自写的：`count<3` 的标签不建索引、页面 `noindex,follow`，别改回 Hugo 默认 |
 | 390px 下整页右侧被裁掉、还滚不动 | `html,body{overflow-x:clip}` 只兜底不治病：卡片里 `flag` 之类长文案必须允许换行 |
-| 嘴上「390px 通过」，一量发现 `innerWidth=500` | macOS 的 Chrome `--headless --window-size=390,844` 会被钳到 500；真 390 只能走 CDP `Emulation.setDeviceMetricsOverride(390×844, mobile)`，否则测的是 500 宽布局 |
+| 嘴上「390px 通过」，一量发现 `innerWidth=500` | macOS 的 Chrome `--headless --window-size=390,844` 会被钳到 500；真 390 只能走 CDP `Emulation.setDeviceMetricsOverride(390×844, mobile)`，否则测的是 500 宽布局。**免装依赖的替代**：起本地服务后做一个 `probe.html`，里面放一个 `width:390px` 的同源 `<iframe>` 指目标页，截图那个 iframe 区域就是真 390 布局；同一份还在 `contentDocument` 里量 `scrollWidth`，能顺带报出所有 `right > innerWidth` 的元素 |
+| 四列数据表在 390px 下变成一堆竖条碎片 | 表格 `table-layout:auto` + `overflow-wrap:anywhere` 会把代码列压到 40px 以内，`dsh-codex-ui` 被拆成三行。窄屏必须放弃表格：`/confusions/` 的做法是 `display:block` + `td::before{content:attr(data-label)}` 改成竖排小卡 |
 | 改了 CSS 但测出来样式没变 | `ln -sfn 目标 已存在的目录` 会在这个目录里再建一层同名链接，预览服务指到旧 `public/`；换干净目录名再挂 |
 | 每次构建 git 里都有几十个 md「改了」，其实一个字没动 | 产物里曾经写入「今天 / 2 天前有提交」这种**相对当前时钟**的文案，只要某个仓库的提交时刻一过，标签就翻页。2026-11-27 已改成：产物只存绝对 `pushed_date`，相对天数由 `assets/js/site.js` 按 `data-pushed` 现算。新加任何随「现在」变的字段前先想清楚这一点 |
 | `write_if_changed()` 明明写了却不生效 | 上层先把产物 `unlink()` 再重建，`path.exists()` 恒为 False，比对形同虚设。`build_data.py` 现在只删「没有对应条目」的孤儿 md，其余交给比对；写这类「没变就不落盘」的函数，先看调用方有没有先删文件 |
@@ -63,7 +64,7 @@ python3 tools/check_repos.py                # 巡检仓库是否改名/删除，
 
 ```bash
 ./build.sh 2>&1 | grep -E "ERROR|校验通过|条目 "          # 构建无 Error、条目数对得上
-grep -o "<loc>" public/sitemap.xml | wc -l               # 当前 196（147 plugins + 13 categories + 31 tags + 静态页）；暴涨=薄标签页又进索引
+grep -o "<loc>" public/sitemap.xml | wc -l               # 当前 203（151 plugins + 13 categories + 31 tags + 8 静态页）；暴涨=薄标签页又进索引
 grep -o 'css/main\.min\.[a-f0-9]*\.css' public/index.html | head -1   # 指纹文件名（每次构建只变 hash 不变格式）
 git status --short                                      # 未改数据时重复构建应当「零新增改动」，有漂移说明产物带了随「现在」变的东西
 ```

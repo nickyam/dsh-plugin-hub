@@ -24,6 +24,7 @@ params:
     tags: *id001
     flag: npm 包在路上；GitHub 仓库 xiaoyuyu6420/dsh-backup；优先使用 Git 仓库 spec  install；pnpm minimumReleaseAge 策略备注
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 49
       forks: 11

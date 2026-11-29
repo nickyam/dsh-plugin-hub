@@ -32,6 +32,7 @@ params:
     flag: 安装脚本来自 Lum1104 旧仓（GitHub 已 301 到 omdsh-dev），与已收的 CJYLZS/dsh-browser 不是同一个项目，别装重了
     notes: 仓库 github.com/Lum1104/dsh-browser 在 GitHub API 里 full_name 已返回 omdsh-dev/dsh-browser（重定向），README 的安装脚本仍写 Lum1104 路径，故 install 按 README 原文保留。npm 上无 scope 的 dsh-browser 属另一个项目（即本站已收的 @cjylzs/dsh-browser），本仓库没发 npm 包，只能走安装器。前置 Node.js>=24.9.0、Corepack/pnpm、Chrome 125+ 或 Firefox 140+；工作区固定 DSH 0.2.2-rc.2，其他版本未声明支持。安装器打开 chrome://extensions 后需手动加载或重新加载扩展，dsh 正在运行要重启。README 附 2026-08-18 的 60 次配对评测（扩展 30/30 成功、平均 5.32s，对比 Playwright 6.67s）属作者口径，本站不采信为独立结论。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 1147
       forks: 92

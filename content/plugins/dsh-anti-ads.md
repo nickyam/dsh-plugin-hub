@@ -25,6 +25,7 @@ params:
     flag: 社区项目，非官方；仅针对 dsh-ads，需与 dsh-ads 配合才有意义
     notes: README 提示：L4 广播的「本次关闭」是 dsh-ads 刻意做成不可撤销的，若已广播过，广告层要刷新页面才会回来；拦截器只清理 dsh-ads 自身设置的广告位。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 10
       forks: 0

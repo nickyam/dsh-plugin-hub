@@ -25,6 +25,7 @@ params:
     tags: *id001
     notes: 需 DSH 0.2.2-rc.1 及以上（0.5 系列不再支持 0.2.0 / 0.2.1）；桌面端须用桌面应用自带 CLI。README 曾提示 0.5.0 存在缓存膨胀 bug，安装前请确认已修复到最新版。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 6027
       forks: 218

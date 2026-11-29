@@ -27,6 +27,7 @@ params:
     flag: 社区集成，非 DeepSeek 官方产品；实际 DSH 包名 @tt-a1i/archify-dsh
     notes: README 声明该 DSH 集成是 Community integration，无遥测，需 Node ^22.19.0 || >=24.0.0。移除命令：dsh plugin --profile web remove @tt-a1i/archify-dsh。安装命令按官方 README 精确锁定版本：2026-11-23 核查时 wx-xingyun 文章写 1.1.0（绑定 Archify Skill 3.2.0、宿主 0.2.1-rc.2），但 npm latest 与官方集成 README 已升到 1.2.0（绑定 Archify Skill 3.3.0、精确宿主 0.2.2-rc.5），按本站『安装命令以 README 为准』更新为 1.2.0。每个用到 Archify 的 profile 都要单独跑这条精确版本命令；升级宿主或主仓库不会自动更新已装插件。旧版本 1.0.0（2026-10-04，宿主 0.1.2-rc.1）、1.1.0 仍留在各自 release tag 供旧宿主使用。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 100539
       forks: 6882

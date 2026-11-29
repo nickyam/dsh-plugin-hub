@@ -34,6 +34,7 @@ params:
     flag: 文章安装写 @0.10.1，README 与 npm latest 是 0.10.5，本站按 README 用新版
     notes: 官方仓库 topmindspace/dsh-super-kanban，npm 包 dsh-super-kanban（latest 0.10.5，MIT）。安装三途：插件市场加索引源 https://topmindspace.github.io/dsh-super-kanban/index.json、插件页输包名、或 Git/本地目录；命令行安装前需完全退出 DSH，桌面端用 --profile desktop。装后启用插件并刷新 DSH。文章给的 0.10.1 是旧版，README 当前示例 0.10.5，按 README 取新。默认扫描最近 30 天活动会话，需要更久要自己调活跃周期或手动翻历史。封面图是功能示意、非实际界面。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 142
       forks: 14

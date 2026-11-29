@@ -34,6 +34,7 @@ data/
   sources.yaml          线索台账：一篇文章一条，只用于内部去重与 refs 完整性校验，不上站
   plugins.yaml          插件主档：一个插件一条，内容以官方仓库 README 为准
   categories.yaml       分类表
+  confusions.yaml       易混台账：同名多项目 / 易错包名，渲染成 /confusions/（手写）
   derived.json          【脚本生成】统计 + 各种映射
   repo_stats.json       【脚本生成】GitHub 星标 / Fork / 最近提交快照（fetch_repo_stats.py 写入）
   entry_updated.json    【脚本生成】每个条目最后更新日期（entry_updated.py 从 git 历史推导）
@@ -44,6 +45,7 @@ deploy/deploy.sh        部署到 ECS 的 index/dsh/
 content/
   plugins/*.md          【脚本生成】140 个插件详情页
   about.md privacy.md guide.md _index.md   手写页面
+  confusions.md         手写页面（正文只有导语，清单由 layouts/confusions/single.html 从 confusions.yaml 渲染）
 layouts/                 自建零依赖主题（不拉 submodule）
   sitemap.xml           自写：剔除「挂不满 3 个插件」的标签页 + 输出 lastmod
 assets/
@@ -85,6 +87,19 @@ GitHub 星标 / Fork 是快照，不是实时值。想刷新就跑 `python3 tool
 | 详情页加复制安装命令、GitHub 按钮、相关条目（按共享标签）、整理时间 | 最有用的动作原来都埋在表格里 |
 
 广告（关掉 Auto Ads 的依据，保留备查）：AdSense 的 Anchor / Vignette / In-Form 格式**只能在 AdSense 后台关**（代码关不掉），窄屏实测顶部锚定广告会盖住 sticky header。所以本站代码层不开 Auto Ads，改用可控的固定位手动广告（见下方「谷歌广告」）。若主站仍开着这些格式，需在后台页内格式设置里处理。
+
+## 两个只有人工能做的判断（2026-11-29 新增）
+
+聚合类目录能按天抓几万条，但抓不出这两件事；它们现在被当成站点差异点来经营，改动前先理解意图。
+
+**一、安装命令的「形态」**（`tools/build_data.py: install_kind()`）
+把每条 `install` 归成 7 类，写进产物 `params.plugin.install_kind`：`plain` / `named`（带 scope 或版本）/ `git`（`github:`、仓库 URL、`git+`）/ `release`（发布包 tgz / tar.gz）/ `local`（先构建再装）/ `manual`（多步、管道、带额外参数）/ `none`（README 没给命令）。当前 47 条 `plain`，其余 104 条不能直接抄命令。
+- 卡片上**只在非 `plain` 时**显示徽章（`layouts/partials/install-badge.html`）；详情页始终显示，并在安装命令下方补一句这类装法的具体坑。
+- 首页结果条有「只看一键装」开关，与分类筛选叠加，状态写进 `?k=plain`。
+- 判断只看命令文本，不猜可行性；拿不准就落到 `manual`（保守，不会误报成能一键装）。
+
+**二、同名 / 近名消解**（`data/confusions.yaml` → `/confusions/`）
+分两组：`same_name`（一个名字对应多个真实项目，各自列仓库与一句话区别）和 `package_name`（项目没错、是包名错，左列「别照这个敲」右列「要装这个」）。内容全部来自各条 `notes`/`flag`，**不新增判断、不编造**；`build_data.py` 只校验引用的 id 都存在。加一组就改这个 yaml，构建会自动进导航、首页侧栏计数与 sitemap。
 
 ## 收录范围（硬规则）
 

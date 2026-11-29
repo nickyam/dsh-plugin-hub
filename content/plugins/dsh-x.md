@@ -27,6 +27,7 @@ params:
     flag: 社区项目，非官方
     notes: DSH-X 启动的是 DSH 官方原版 Web 页面，只做版本安装 / 启动 / 插件管理，不修改 DSH 网页界面；与 DSH Desktop（anywhere-labs / dataelement / Tauri 版）是不同项目，注意区分。安装包从 Releases 下载，非 dsh plugin add 路径。
     repo_confirmed: true
+    install_kind: none
     gh:
       stars: 789
       forks: 26

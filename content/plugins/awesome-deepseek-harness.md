@@ -27,6 +27,7 @@ params:
     flag: 清单类项目，不是插件
     notes: 本站按独立条目收录，不混进插件市场。列表本身无需安装。
     repo_confirmed: true
+    install_kind: none
     gh:
       stars: 1402
       forks: 553

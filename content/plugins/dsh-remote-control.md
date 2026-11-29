@@ -31,6 +31,7 @@ params:
     flag: 明文 ws:// 加 token，必须套加密隧道
     notes: README 把安全话说在前头：bridge 用明文 ws:// 加 bearer token，只该跑在 Tailscale、SSH 端口转发、WireGuard 这类加密隧道里；token 等价于被控端 Harness 的完整控制权，别分享别截图，怀疑泄露立刻轮换。限制也写明了：只支持 ws://、没有 WSS/TLS，不支持远程上传文件，字节 RPC 结果 64 MB 上限、普通下载走 256 KB 分块。下载权限只管下载，预览仍可能通过 RPC 读到别的文件，所以只授权最窄的目录。Host 侧代码只在 DSH 启动时加载，换插件必须完全退出再启动。另有一个同名实现 icrefin/dsh-remote-control 走 relay 中转、配对令牌一次性，思路不同，装之前先认清是哪一个。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 2
       forks: 0

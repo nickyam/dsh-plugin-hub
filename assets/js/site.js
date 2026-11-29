@@ -64,6 +64,9 @@
   var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
   var count = document.getElementById('result-count');
   var noResult = document.getElementById('no-result');
+  /* 2026-11-29：只保留「安装命令就是裸包名」的条目。和分类是叠加关系，
+     不是同一组互斥筛选——分类选「记忆」再勾这个，得到的是记忆类里能一键装的。 */
+  var onlyPlain = document.getElementById('only-plain');
   var pager = document.getElementById('pager');
   var pagerPages = document.getElementById('pager-pages');
   var active = 'all';
@@ -81,6 +84,7 @@
     if (active === 'all') params.delete('c'); else params.set('c', active);
     var q = input.value.trim();
     if (q) params.set('q', q); else params.delete('q');
+    if (onlyPlain && onlyPlain.checked) params.set('k', 'plain'); else params.delete('k');
     if (page > 1) params.set('p', String(page)); else params.delete('p');
     var qs = params.toString();
     var url = location.pathname + (qs ? '?' + qs : '') + location.hash;
@@ -128,12 +132,14 @@
   function apply(resetPage) {
     if (resetPage) page = 1;
     var q = input.value.trim().toLowerCase();
+    var wantPlain = !!(onlyPlain && onlyPlain.checked);
     visible = [];
     cards.forEach(function (card) {
       var okCat = active === 'all' || card.getAttribute('data-category') === active;
       var okQuery = !q || (card.getAttribute('data-hay') || '').indexOf(q) !== -1;
+      var okKind = !wantPlain || card.getAttribute('data-install') === 'plain';
       card.hidden = true;
-      if (okCat && okQuery) visible.push(card);
+      if (okCat && okQuery && okKind) visible.push(card);
     });
     var totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
     if (page > totalPages) page = totalPages;
@@ -188,6 +194,10 @@
   });
 
   input.addEventListener('input', function () { apply(true); });
+
+  if (onlyPlain) {
+    onlyPlain.addEventListener('change', function () { apply(true); });
+  }
 
   // 分类栏横向滚动提示：还有内容时显示渐隐 + 右箭头，滚到头自动隐藏
   var filtersTrack = document.querySelector('.filters');
@@ -249,6 +259,7 @@
   var initC = params.get('c') || 'all';
   var initP = parseInt(params.get('p') || '1', 10);
   if (initQ) input.value = initQ;
+  if (onlyPlain && params.get('k') === 'plain') onlyPlain.checked = true;
   if (initC !== 'all' && filters.some(function (b) { return b.getAttribute('data-filter') === initC; })) {
     setActive(initC);
   }

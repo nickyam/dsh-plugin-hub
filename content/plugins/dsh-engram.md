@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: 嵌入模型离线推理，失败时自动降级纯关键词检索并显式标记；零外部服务、零 API Key、零 Docker。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 78
       forks: 10

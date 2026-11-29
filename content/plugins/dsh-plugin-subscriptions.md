@@ -27,6 +27,7 @@ params:
     flag: 第三方接入，使用前先看清各服务条款
     notes: 从 GitHub 源码安装写作 dsh plugin --profile web add github:V1ki/dsh-plugin-subscriptions。Claude 若本地有 Claude Code 会话可直接导入凭证，否则走浏览器 OAuth。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 642
       forks: 118

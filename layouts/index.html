@@ -59,7 +59,19 @@
   <div class="columns">
     <div class="col-main">
       <h2 class="visually-hidden">插件列表</h2>
-      <div class="result-bar"><span id="result-count">{{ $stats.plugins }} 个插件</span><span class="muted">全部已确认官方仓库</span></div>
+      <div class="result-bar">
+        <span id="result-count">{{ $stats.plugins }} 个插件</span>
+        <span class="result-tools">
+          <span class="muted">全部已确认官方仓库</span>
+          {{/* 2026-11-29：一键装筛选。{{ $stats.plain_count }} 条安装命令就是裸包名，
+             其余 {{ sub $stats.plugins $stats.plain_count }} 条要带 scope / 从 Git / 下 tgz / 先构建。 */}}
+          <label class="only-plain" title="只留下「安装命令就是一个包名、复制就能装」的条目">
+            <input type="checkbox" id="only-plain">
+            <span>只看一键装</span>
+            <span class="only-plain-num">{{ $stats.plain_count }}</span>
+          </label>
+        </span>
+      </div>
       <div class="cards" id="cards">
         {{/* 第 24 张之后先输出成 hidden：首帧只画一页，不再先铺满 133 张再收起来 */}}
         {{ range $i, $e := sort (where site.RegularPages "Section" "plugins") "Weight" "desc" }}
@@ -84,8 +96,14 @@
           <li><span class="mini-tag">3 天前有提交</span> 仓库最近一次提交</li>
           <li><span class="badge badge-ghost">久未更新</span> 半年以上没提交了</li>
           <li><span class="badge badge-green">官方发布</span> 官方团队维护</li>
+          <li><span class="badge badge-orange">从 Git 装</span> 不能直接抄命令，得按说明来（装法分 {{ $stats.install_kinds.named }} 条精确包名 / {{ $stats.install_kinds.git }} 条 Git / {{ $stats.install_kinds.manual }} 条多步等）</li>
           <li><span class="mini-tag mini-tag-warn">提示</span> 名称 / 版本 / 兼容性需留意</li>
         </ul>
+      </section>
+      <section class="side-box side-box-alert">
+        <h2>同名插件，别装错</h2>
+        <p class="side-note">一个名字被几个人分别用过，装完才发现不是你要的那个——这事在 DSH 里很常见。已把核对过的同名与易错包名整理成一页：</p>
+        <p class="side-note"><a href="{{ "confusions/" | relURL }}">→ 看易混名单（{{ hugo.Data.derived.stats.confusions.same_name }} 组同名 / {{ hugo.Data.derived.stats.confusions.package_name }} 个易错包名）</a></p>
       </section>
       <section class="side-box">
         <h2>收录说明</h2>

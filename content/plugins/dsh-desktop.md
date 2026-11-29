@@ -28,6 +28,7 @@ params:
     flag: 独立社区项目，与 DeepSeek 无隶属关系
     notes: 独立的社区开源项目，与 DeepSeek 不存在隶属、合作、授权或背书关系（README 明确声明）。另有 dataelement、Tauri 两个独立桌面构建，本站单独立项，不合并。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 36907
       forks: 1667

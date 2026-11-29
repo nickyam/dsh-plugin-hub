@@ -36,6 +36,7 @@ params:
     flag: 靠归档 + 同名新会话实现，会话列表会多出归档项
     notes: '只用官方扩展点（keyed 槽覆盖、官方 fork RPC、官方组件与设计令牌），不改 DSH 源码，卸载即还原、不留配置残留。一条硬限制来自宿主：DSH 只能在已闭合的轮次边界上 fork，正在流式输出的那一轮里的消息要等回复结束才能撤回。npm 包名 dsh-easyrewrite，也可 github: 装。v3.1.0 起适配 dsh 0.2.x 与 0.1.7 系列；0.1.1-rc.2 及更早宿主请停在 2.3.1（那条线的最终版，功能完整、不再加新功能）。'
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 135
       forks: 16

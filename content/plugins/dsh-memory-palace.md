@@ -34,6 +34,7 @@ params:
     flag: 写的是你自己的文件，改之前先备份
     notes: 'CLI 推荐直接 github: 装（lib/ 构建产物随仓库分发，装即用）；锁版本加 #v1.8.6 这类 tag，改源码则 clone 后 npm run build 再本地 add。日志由子代理维护、永不过期不删，当证据层留着。兼容 DSH 0.2.2-rc.1 与桌面版。如果你本来就在用 WorkBuddy 的记忆目录，它会优先写那一份——等于两边共享同一套 MEMORY.md。'
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 31
       forks: 3

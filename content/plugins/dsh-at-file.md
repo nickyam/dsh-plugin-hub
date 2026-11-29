@@ -24,6 +24,7 @@ params:
     tags: *id001
     notes: README 提醒：官方 DSH 新版已内置 @file / @session 引用，新装建议优先用官方实现；本插件保留给已有环境，偶发维护。安装后重启 dsh web 使 Host 与客户端加载新版本。
     repo_confirmed: true
+    install_kind: release
     gh:
       stars: 575
       forks: 37

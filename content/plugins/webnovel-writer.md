@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: 本仓库 master 分支为 Claude Code 版（v6），其 README 给出的安装命令是 Claude Code 插件；DSH 版（v8 写作工作台）在 README 中被引用但未在此 README 给出安装命令，需前往其产品主页获取，故 install 留空。
     repo_confirmed: true
+    install_kind: none
     gh:
       stars: 8087
       forks: 1303

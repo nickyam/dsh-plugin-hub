@@ -32,6 +32,7 @@ params:
     flag: 宿主版本要求窄：0.2.4 只支持 0.2.0/0.2.1/0.2.2 三条线的 rc 段（到 0.2.3-0 之前）；DSH 0.3.x 不能用。需要浏览器渲染页时要连同 @anweat/dsh-browser@0.2.3 一起装，两者都必须是 profile 的直接依赖
     notes: 官方仓库 github.com/anweat/dsh-web-search-pro（默认分支 master），npm 包 dsh-web-search-pro latest 0.2.4。README 的安装时间是 0.2.4；文章作者装的是 0.2.3 并被 DSH 版本护栏拦下、用 allow-version 显式豁免——这是作者实机口径，按「以 README 为准」本条安装命令写 0.2.4，不照抄豁免。ddg / bing 免 Key 开箱可用；DeepSeek 搜索按请求计费，不想用就在 sources.disabled 里写 deepseek。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 92
       forks: 8
@@ -45,13 +46,13 @@ params:
       forks_label: '8'
       pushed_date: '2026-11-25'
       stale: false
-    entry_updated: '2026-11-27'
+    entry_updated: '2026-11-29'
     category_label: 工具与能力
     status_label: 社区
     weight: 1010
     url: /plugins/dsh-web-search-pro/
   generated: true
-lastmod: '2026-11-27'
+lastmod: '2026-11-29'
 ---
 
 DSH 的增强型网页搜索插件：多引擎与平台来源统一成「证据包」返回，常驻上下文只有两个工具；SQLite + LRU 双层缓存让查过的东西可复用。

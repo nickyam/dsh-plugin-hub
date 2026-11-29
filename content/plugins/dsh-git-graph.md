@@ -33,6 +33,7 @@ params:
     flag: 会真的改动仓库，不是只读看板
     notes: 与 WhitePlusMS 的同名项目不是同一个插件——npm 上的 dsh-git-graph（现 0.1.9）归属 enoughpower，可暂存、提交、推送；WhitePlusMS 那份是只读的 Git 图，从 GitHub Release 安装。装之前先认准来源，别把 A 的截图和 B 的安装命令拼一起。顺手提醒：dsh-better-sidebar 已内置只读提交图，只想看历史的话不必再加。所有 /git 操作限定在请求的 path 目录内，走 execFile 参数数组不引 shell，diff 截断 2 MiB。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 7
       forks: 3

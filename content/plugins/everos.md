@@ -27,6 +27,7 @@ params:
     tags: *id001
     notes: 官方 DeepSeek Harness 集成插件维护在独立仓库 EverMind-AI/plugins（dsh 分支），本仓库为 EverOS 核心记忆运行时（pip 安装），DSH 插件不在本仓库根目录。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 14012
       forks: 984

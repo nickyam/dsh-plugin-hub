@@ -32,6 +32,7 @@ params:
     flag: 美术资源 CC BY-NC-SA 4.0 禁止商业使用；与 dsh-web-all 自带皮肤中心的适配版不能叠装
     notes: 官方仓库 Small-tailqwq/dsh-deep-whale 的 orca-link 子目录，npm 包 @smalltailqwq/dsh-client-ui-skin-orca-link（另见 maid-atelier 与 skin-manager 条目）。README 明确：已装 @linxin666/dsh-web-all 的用户请在 dsh-web 自带皮肤中心装适配版，不能与 standalone 版同 profile 叠装。同时装多套皮肤必须装并保持 skin-manager 启用。侧栏入口注入要求详见子包 README，装了第三方插件发现入口消失时先查这一条。代码 MIT、美术 CC BY-NC-SA 4.0 禁商用。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 3152
       forks: 103

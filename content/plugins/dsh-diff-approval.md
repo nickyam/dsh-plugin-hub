@@ -27,6 +27,7 @@ params:
     tags: *id001
     notes: 纯前端审查，不修改你的文件；待处理状态存于 <dshHome>/diff-approval/workspaces/ 并跨重启保留。从 GitHub 源码安装可能需按提示配置 allowBuilds 构建授权。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 17
       forks: 3

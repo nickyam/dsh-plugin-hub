@@ -28,6 +28,7 @@ params:
     tags: *id001
     notes: 由腾讯维护的社区项目（与 DeepSeek 无隶属关系）；安装前需先装 bsk CLI 与浏览器扩展，并让 bsk 在 DSH 启用的 PATH 上可用。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 10758
       forks: 789

@@ -25,6 +25,7 @@ params:
     - 自动修正错误：草稿出错时 CLI 返回行号、组件名与正确示例，代理通常一次修复
     tags: *id001
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 6689
       forks: 459

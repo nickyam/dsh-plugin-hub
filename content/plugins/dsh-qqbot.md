@@ -31,6 +31,7 @@ params:
     flag: 腾讯官方出品，不是 DeepSeek 官方；示例里装到独立的 qqbot profile（换成你自己已有的 profile 名即可，别和日常 web 环境混装）
     notes: npm 包全名是 @tencent-connect/dsh-qqbot，漏掉作用域装不上。README 建议升到 0.4.0 以上再扫码——更早版本的终端二维码可能渲染错位。手动装要自备 QQBOT_APPID 与 QQBOT_SECRET。别和其他同名的社区 dsh-qqbot（zaofan-make、Oblivious0214、wang-22-code 等都叫这个名字）搞混，认 tencent-connect 这个组织。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 632
       forks: 78

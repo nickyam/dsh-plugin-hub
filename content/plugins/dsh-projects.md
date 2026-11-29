@@ -30,6 +30,7 @@ params:
     flag: npm 包 deepseek-harness-projects-plugin@preview（MIT，engines.dsh >=0.2.0 <0.3.0）；Node 24 以上；安装前建确保本机装有 Screenpipe 以获取上下文记录。首次打开需要捏助理（起名、定快捷键），此后一句目标即建项目、拆任务。文章版本 1.0.0-preview.1 对应 npm latest，preview.3 对应图中这一版。常用命令：/助理 启动、/项目 新建、/任务 拆分、/验 收、/下线 交代三件事。插件源码 github.com/hovocope135-tech/DSH-projects，装之前可自行审阅；不替你拍板、不替你验收、不以你名义发消息，飞书只读。
     notes: npm 包 latest 1.0.0-preview.1（对应图中旧界面），preview.3 对应文中所示新界面。安装需要 npm install -g @deepseek-ai/dsh，Node 24 以上和模型 API key。首次打开跟着「捏一个你的助理」选样子和性格、起名字、定呼出快捷键，默认叫 Tacit。电脑活动记录需要在「助理设置」的「活动与设备」里开启，开启后可问「用一张图展现我今天做了什么」。不替你拍板、不替你验收，也不以你名义发消息，飞书只读。插件是在你电脑上跑的第三方代码，装之前可翻翻源码，或让 AI 帮你审一遍。安装命令：dsh plugin --profile web add deepseek-harness-projects-plugin@preview；启动后在浏览器打开它给的地址。回滚用的旧版本号、发版说明里每页条数、导出上限这些数字还未写死，需要逐条确认。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 502
       forks: 12

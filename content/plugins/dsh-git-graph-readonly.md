@@ -32,6 +32,7 @@ params:
     flag: 与 npm 上的 dsh-git-graph 是两个不同项目
     notes: 安装走 GitHub Release 的 tgz，不走 npm——npm 上那个 dsh-git-graph 属于另一位作者（enoughpower），是可写版本。要求 DSH 0.2.2-rc.1、Node.js 24.9+、宿主装 git 与 pnpm；0.6.1 起还对表过 0.2.1-rc.5 + Cordis 4.0.5，版本跨度大，装前先看 release 说明。默认搜索有 2000 提交的预算，超出会在界面上标注。
     repo_confirmed: true
+    install_kind: release
     gh:
       stars: 7
       forks: 0

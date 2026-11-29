@@ -30,6 +30,7 @@ params:
     flag: 只能预防，修不好已经写坏的会话
     notes: '是预防不是修复——已经落进 session.v3.jsonl.zstd 的空消息它管不了，那种只能手工解包改内容再打包（DSH discussion #6520 记了这个唯一的绕法）。作者自己写得很坦白：对着「按规则报错的桩」跑通了端到端，但真实 DeepSeek 网关是否也把 content: "" 当未设置拒掉，目前仍只是社区反馈。根因其实在 llm-deepseek 的 serialize.ts，DSH 目前不收外部 PR，插件只能算一个够得着的补丁位。要求 DSH 0.1.x（peer @deepseek-ai/cordis ^4.0.1）、Node 20+，装完重启 profile，验证命令 dsh --profile web --dump-config | grep reasoning-only-guard。'
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 8
       forks: 0

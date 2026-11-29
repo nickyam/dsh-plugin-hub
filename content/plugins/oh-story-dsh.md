@@ -32,6 +32,7 @@ params:
     tags: *id001
     notes: README 示例安装固定 @oh-story/dsh@0.1.23 与 dsh@0.2.1-rc.5；社区插件，与 DeepSeek 无隶属关系。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 837
       forks: 119

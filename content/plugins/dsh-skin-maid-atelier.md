@@ -31,6 +31,7 @@ params:
     flag: 美术资源 CC BY-NC-SA 4.0 禁止商业使用；与 dsh-web-all 自带皮肤中心的适配版不能叠装
     notes: 官方仓库 Small-tailqwq/dsh-deep-whale 的 maid-atelier 子目录，npm 包 @smalltailqwq/dsh-client-ui-skin-maid-atelier（另两套皮肤 orca-link 与管理器 skin-manager 分开建条目）。README 明确：已装 @linxin666/dsh-web-all 的用户请在 dsh-web 自带皮肤中心装适配版，standalone 版与皮肤中心版样式契约不同，不能同 profile 叠装。同时装多套皮肤必须装并保持 skin-manager 启用，否则界面错乱；首次装完重启一次 DSH 再切。素材署名链为一创上善（鲸鱼娘原作）、二创 ZipZipPipe（DeepSeek 元素女仆鲸鱼娘）、三创作者本人，代码 MIT、美术禁商用。文中「3.1k 星」属文章口径，本站以 GitHub API 为准。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 3152
       forks: 103

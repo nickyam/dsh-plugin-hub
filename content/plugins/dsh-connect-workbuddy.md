@@ -32,6 +32,7 @@ params:
     flag: 依赖 WorkBuddy 客户端接口（非官方开放 API），上游收紧时可能失效，README 明确提示账号风险
     notes: 官方仓库 github.com/dingminhua/dsh-connect-workbuddy（npm 包 dsh-connect-workbuddy，MIT）。文章只给包名「dsh-connect-workbuddy」与「把已登录 WorkBuddy 的模型放进 DSH 模型选择器」一句描述，与 README 核心定位吻合，据此收录；仓库由包名检索核实。功能细节（双供应商、倍率、账号池、生图/生视频工具等）均按官方 README 整理，不照抄文章。README 反复声明只复用本机登录态、不共享凭据、不绕过计费，且提醒上游可能限制非官方客户端；倍率、模型名、价格均为上游实时给出，本站不写死具体数字。另有 jojoman2024/dsh-workbuddy-connect、sixzjd/dsh-workbuddy-connect 等多个同类插件，功能相近但非同一仓库，未混收。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 2049
       forks: 207

@@ -32,6 +32,7 @@ params:
     flag: 本机扫到的 Skill 不等于当前会话已加载
     notes: 两件事得分清：本机发现的 Skill 只是「存在」，不等于这个会话加载了它；接 MCP 之前要看它的启动命令和权限，因为插件以当前 DSH 进程的权限运行，安装动作会真的去跑 npx / uvx / docker。从 GitHub 装要过 pnpm 的构建白名单，会提示 allowBuilds，按打印出的键名补进 profile 的 pnpm-workspace.yaml 再重试，最好锁 commit。市场页会访问外部服务、受各源配额限制，没配 GitHub token 时预算较低；填进面板的 token 只对 GitHub 主机生效。星标很少，属于「功能写得很全但还没被广泛用」的那类，装前看源码。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 28
       forks: 3

@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: 默认 posture 为 allow（与 DSH 一致）；审计日志只记工具名/agent/工作区/决定/理由/结果，不含参数内容。计量或持久化失败不阻塞 agent。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 0
       forks: 2

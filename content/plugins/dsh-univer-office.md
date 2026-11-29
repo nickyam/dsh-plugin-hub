@@ -31,6 +31,7 @@ params:
     tags: *id001
     notes: Dream Num 出品的 Univer 办公套件 DSH 插件；支持 Sheets / Docs / Slides / Bases / Boards 统一于 .univer 文件。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 762
       forks: 64

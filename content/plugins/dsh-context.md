@@ -26,6 +26,7 @@ params:
     tags: *id001
     notes: 需 @deepseek-ai/dsh 0.2.0-rc.2 及以上（各版本支持见 docs/compatibility.md）；数值采用 dsh 自身 Token 计量投影，与内置计量器一致。UI 支持简中 / 英 / 日等多语言（切换需 dsh 0.2.2+）。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 5536
       forks: 250

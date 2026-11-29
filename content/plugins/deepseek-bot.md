@@ -34,6 +34,7 @@ params:
     tags: *id001
     notes: 仓库已由 DeepSeek-Bot 更名为 DS Bot，作者账号也从 Fei2411 迁到 Fei-Craft（当前地址 Fei-Craft/DS-Bot），旧地址靠 301 仍能跳到同一项目；DSH 插件包名为 ds-bot。与 dsh-agent-teams 是同类不同定位：后者偏任务分工，前者偏 Bot 的持久性与社交性（群聊）。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 9009
       forks: 913

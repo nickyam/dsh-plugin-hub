@@ -25,6 +25,7 @@ params:
     tags: *id001
     flag: 与 anywhere-labs 版是两个项目
     repo_confirmed: true
+    install_kind: none
     gh:
       stars: 20061
       forks: 696

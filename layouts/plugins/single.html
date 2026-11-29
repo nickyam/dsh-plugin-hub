@@ -34,6 +34,7 @@
       <header class="detail-head">
         <div class="badge-row">
           <span class="cat-badge">{{ $p.category_label }}</span>
+          {{ partial "install-badge.html" (dict "kind" $p.install_kind) }}
           <span class="badge badge-ghost">{{ $p.status_label }}</span>
           {{ if $p.repo_confirmed }}<span class="badge badge-green">官方仓库已确认</span>{{ else }}<span class="badge badge-ghost">仓库待确认</span>{{ end }}
           {{ with $p.gh }}{{ if .stale }}<span class="badge badge-ghost">久未更新</span>{{ end }}{{ end }}
@@ -76,6 +77,7 @@
               <code class="code-block">{{ . }}</code>
               <button class="copy-btn" type="button" data-copy="{{ . }}">复制命令</button>
             </span>
+            {{ if ne $p.install_kind "plain" }}{{ partial "install-badge.html" (dict "kind" $p.install_kind "hint" true) }}{{ end }}
             {{ else }}<span class="muted">README 未给安装命令（清单 / 市场类条目常见）；到仓库看它的用法说明。</span>{{ end }}
           </dd></div>
           <div><dt>标签</dt><dd>

@@ -26,6 +26,7 @@ params:
     flag: 涉及绕过模型安全策略，本站不评价
     notes: README 标注兼容 DSH Web 0.2.2-rc.1 与 Desktop 0.2.1-rc.5；开关状态存于当前 profile 的 cordis.patch.yml，不改写 DSH 文件沙箱与命令审批机制。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 1417
       forks: 215

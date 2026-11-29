@@ -24,6 +24,7 @@ params:
     - 完全私有：SQLite、配置、画像与缓存都留在本机，数据不出本机
     tags: *id001
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 3814
       forks: 210

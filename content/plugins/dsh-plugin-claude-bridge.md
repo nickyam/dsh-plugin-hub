@@ -26,6 +26,7 @@ params:
     flag: 社区项目，非官方
     notes: 桥接只读取 Claude Code 文件、不回写；需先在 Claude Code 中生成过 memory/skills/CLAUDE.md 才能生效。仓库 README 注明 MIT 许可。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 8
       forks: 3

@@ -27,6 +27,7 @@ params:
     tags: *id001
     notes: DSH 插件包为 @agentscope-ai/reme-dsh-plugin；核心记忆服务通过 `pip install reme-ai` 安装后 `reme start` 启动（默认 127.0.0.1:2333）。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 3849
       forks: 358

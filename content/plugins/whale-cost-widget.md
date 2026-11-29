@@ -30,6 +30,7 @@ params:
     tags: *id001
     notes: 基础记账功能无需配置令牌即可用；泡泡/音效/交互均可自定义。npm 包名为 dsh-whale-widget，也可从桌面端 plugin_manager 安装。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 7480
       forks: 250

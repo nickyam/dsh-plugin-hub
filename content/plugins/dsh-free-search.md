@@ -34,6 +34,7 @@ params:
     flag: 有 free 字样不代表每个后端都永久免费
     notes: 装的是宿主版本区间不是「越新越好」——engines.dsh 写死 >=0.2.1-rc.2 <0.4.0-0，0.1.x 与 0.4+ 会被插件管理器拒绝。README 只给 git clone 的本地路径装法（npm 上也有 dsh-free-search，现 0.9.70，作者 dddmuc）。它会自动接管 web.searchProvider 与 web.fetchProvider，可能把 provider 选择写进 profile，停用或卸载前要按文档把搜索与抓取配置恢复，否则配置仍指向已不存在的 provider。同时装多个搜索 / 抓取插件会互斥，设置页诊断会给警告。
     repo_confirmed: true
+    install_kind: manual
     gh:
       stars: 1734
       forks: 79

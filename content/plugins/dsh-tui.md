@@ -25,6 +25,7 @@ params:
     tags: *id001
     notes: 安装即启用，卸载不留补丁；README 提及其正从挂载插件演进为带独立入口的 app，需匹配当前验证线版本的 DSH。
     repo_confirmed: true
+    install_kind: named
     gh:
       stars: 8314
       forks: 392

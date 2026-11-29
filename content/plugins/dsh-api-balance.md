@@ -26,6 +26,7 @@ params:
     flag: 存在多个同名社区实现，本条目以 Muzi1015 版（npm 包 dsh-api-balance-plugin）为准
     notes: 另有 Kihara777/dsh-api-balance（仅 GitHub 源码安装、无 npm 包，作者说明因视力障碍暂未发布 npm）等同类轻量实现；本条目以 Muzi1015 版为准。
     repo_confirmed: true
+    install_kind: plain
     gh:
       stars: 0
       forks: 0

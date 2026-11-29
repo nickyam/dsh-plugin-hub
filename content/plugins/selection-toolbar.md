@@ -25,6 +25,7 @@ params:
     tags: *id001
     notes: 本插件只经 git 分发，不发布到 npm；桌面端请在应用内「插件 → 添加插件」填同一地址。装完后刷新页面即可（仅改动 host 半端时才需重启 dsh web / 桌面应用）。
     repo_confirmed: true
+    install_kind: git
     gh:
       stars: 6
       forks: 0
