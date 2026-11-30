@@ -425,7 +425,11 @@ button, input, select, textarea { font: inherit; }
 /* ── Footer ─────────────────────────────────────────── */
 .site-footer { background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); margin-top: var(--space-2xl); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr; gap: var(--space-2xl); padding-top: var(--space-2xl); padding-bottom: var(--space-xl); }
-.footer-grid h3 { font-size: var(--text-sm); margin: 0 0 var(--space-md); color: var(--color-ink); font-family: var(--font-display); }
+/* 第一列是品牌徽章（.brand-mark 34px 高），其余三列是 14px 的 h3（17.5px 高）。
+   若 h3 保持自然高度，四列正文起点会差 16.5px——「浏览/本站/一句话免责」比
+   第一列说明文字高一截，看起来不齐。把 h3 撑到与徽章同高并垂直居中，四列
+   正文起点与标题中心全部对齐。 */
+.footer-grid h3 { min-height: 34px; display: flex; align-items: center; font-size: var(--text-sm); margin: 0 0 var(--space-md); color: var(--color-ink); font-family: var(--font-display); }
 .footer-grid a { display: block; font-size: var(--text-sm); color: var(--color-ink-2); margin-bottom: var(--space-sm); text-decoration: none; }
 .footer-grid a:hover { color: var(--color-accent-text); text-decoration: underline; }
 .footer-grid p { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-sm); line-height: 1.6; }
