@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-11-30 00:29",
+  "generated_at": "2026-11-30 12:29",
   "generated_date": "2026-11-30",
   "stats": {
-    "plugins": 150,
-    "repos_confirmed": 150,
+    "plugins": 151,
+    "repos_confirmed": 151,
     "categories": 13,
-    "stars_median": 520,
-    "stars_median_label": "520",
-    "gh_synced": 149,
-    "gh_synced_at": "2026-11-29T13:56:35Z",
+    "stars_median": 511,
+    "stars_median_label": "511",
+    "gh_synced": 150,
+    "gh_synced_at": "2026-11-30T04:29:24Z",
     "install_kinds": {
       "plain": 47,
       "named": 36,
-      "git": 35,
+      "git": 36,
       "release": 4,
       "local": 1,
       "manual": 24,
       "none": 3
     },
     "plain_count": 47,
-    "host_ranges": 32,
+    "host_ranges": 33,
     "host_notes": 16,
     "confusions": {
       "same_name": 8,
@@ -67,7 +67,7 @@
       "id": "security",
       "label": "安全与治理",
       "desc": "安装前扫描、权限策略",
-      "count": 7
+      "count": 8
     },
     {
       "id": "integration",

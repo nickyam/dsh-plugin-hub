@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30 00:29",
+  "generated": "2026-11-30 12:29",
   "entries": {
     "agentero-dsh": "2026-11-29",
     "answer-me-with-html": "2026-11-06",
@@ -103,6 +103,7 @@
     "dsh-project-memory": "2026-11-06",
     "dsh-projects": "2026-11-29",
     "dsh-pua": "2026-11-29",
+    "dsh-purge": "2026-11-30",
     "dsh-qq2006": "2026-11-06",
     "dsh-qqbot": "2026-11-27",
     "dsh-reasoning-only-guard": "2026-11-29",

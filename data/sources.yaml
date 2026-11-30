@@ -398,3 +398,14 @@
   - 插件清单
   - 实测
   - 版本护栏
+- id: wx-purge-2026-11-27
+  title: 强推一个DeepSeek Harness 网络安全红队工具（dsh-purge-optimized）
+  kind: wechat
+  publisher: HACK之道（作者 lzzzz666888）
+  url: https://mp.weixin.qq.com/s/yjv-gDTTdJgh0yXTEIa84Q
+  date_note: 2026-11-27 10:02（重庆）
+  note: 第三十四篇。单插件深度介绍，主角 dsh-purge（DeepSeek Harness 本地红队评测插件）。文章给的是衍生分支 lzzzz666888/dsh-purge-optimized，本轮按官方 README 核实：该仓库是 HunYiSage/dsh-purge 1.1.90 的衍生分支（非上游、fork=False、Apache-2.0），恢复了 23 个技能库、POC/EXP 知识库与本地靶场白名单；上游 HunYiSage/dsh-purge 至今 404，故第二十二篇凭当时 404 未收，本次按可访问的衍生分支新建条目。文章三条与 README 一致并写进条目：只针对用户本机已装的官方 DSH、只在 Web 与桌面端各自安装与应用、开源构建只放行本机与 RFC1918 私网且域名先解析后按 IP 判定。文章写的 1.1.91-opt.1 不支持 DSH 0.2.1-rc.3+ 与 README 吻合，但 master 的 package.json 已是 1.1.91-opt.3，版本口径不写死进卡片。安装命令按 README 取 codeload tarball 直链（不要走插件市场、npm 上无 dsh-purge 包）。文章的安全评估叙事与「强推」口吻不采信为独立结论。
+  tags:
+  - 公众号
+  - 单插件
+  - 安全
