@@ -95,6 +95,42 @@
     el.textContent = label;
   });
 
+  /* ── 卡片摘要：按每张卡的实际剩余高度决定显示几行（2026-11-30 v3） ──
+     CSS 写死行数会留白（短卡）或切出半行字（长卡）。这里让摘要 flex 占满剩余空间，
+     再用「实测像素高 ÷ 行高取整」写 inline -webkit-line-clamp：
+     空间多就多显示几行，空间少就少显示几行，省略号永远落在完整的末行。
+     测量必须避开 hidden 卡片（高度为 0），字体加载与窗口 resize 后都要重算。 */
+  function fitSummaries() {
+    var cards = document.querySelectorAll('.card');
+    cards.forEach(function (card) {
+      var sm = card.querySelector('.card-summary');
+      if (!sm || !card.offsetParent) return;   // hidden 卡片跳过
+      var lh = parseFloat(getComputedStyle(sm).lineHeight);
+      if (!lh || lh <= 0) return;
+      /* 先清掉上次的 max-height 再量：否则 resize 变大后量到的还是旧值。
+         必须把高度钉成「行数 × 行高」的整数倍——flex 分配的剩余高度常带零头，
+         只写 line-clamp 的话，多出的零头会让浏览器把下一行上半截画出来（半行字）。 */
+      sm.style.maxHeight = '';
+      var h = sm.getBoundingClientRect().height;
+      var lines = Math.max(1, Math.floor(h / lh));
+      sm.style.maxHeight = (lines * lh) + 'px';
+      sm.style.webkitLineClamp = String(lines);
+    });
+  }
+  fitSummaries();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSummaries);
+  window.addEventListener('resize', fitSummaries, { passive: true });
+  /* 翻页/筛选把 hidden 卡片放出来时，offsetParent 从无到有，补算一次。
+     用 ResizeObserver 盯卡片区，尺寸一变就重算，比挂在 apply 里更可靠。 */
+  var cardsWrap = document.getElementById('cards');
+  if (cardsWrap && window.ResizeObserver) {
+    var fitRaf = 0;
+    new ResizeObserver(function () {
+      cancelAnimationFrame(fitRaf);
+      fitRaf = requestAnimationFrame(fitSummaries);
+    }).observe(cardsWrap);
+  }
+
   var input = document.getElementById('q');
   if (!input) return;
 
@@ -266,6 +302,8 @@
     if (noResult) noResult.hidden = visible.length !== 0;
     renderPager(totalPages);
     syncUrl();
+    /* 翻页/筛选后新放出来的卡片要重算摘要行数（hidden 时测不到高度） */
+    fitSummaries();
   }
 
   // 翻页后回到卡片区顶部，并让开头避开吸顶的 header + 分类栏

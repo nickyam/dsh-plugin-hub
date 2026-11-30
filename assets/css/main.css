@@ -292,14 +292,13 @@ button, input, select, textarea { font: inherit; }
 .card h3 a { color: var(--color-ink); text-decoration: none; }
 .card h3 a:hover { color: var(--color-accent-text); text-decoration: underline; }
 .aliases { font-size: var(--text-xs); color: var(--color-muted); margin: 0 0 var(--space-sm); line-height: 1.5; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; flex: 0 0 auto; }
-/* 2026-11-30 修 v2：摘要不再用 flex 拉伸去吃剩余高度——那样遇到「标题 2 行 +
-   别名 + 页脚 2 行」时容器只剩 2 行，而 line-clamp 算 4 行，省略号落在被切掉的第 4 行，
-   读者看到的就是半行字。改为摘要高度由 line-clamp 自己决定（flex:0 0 auto），
-   行数按最坏情况保守估算：100cqw = 正方形内容边长，减 200px 常驻高度后按 23px/行折算。
-   305px 卡 → 3 行，358px 卡 → 5 行；页脚 margin-top:auto 贴底，中间留白吸收差异。
-   不支持 round()/cqw 时退回 3 行。 */
-.card-summary { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-sm); flex: 0 0 auto; line-height: 1.65; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; -webkit-line-clamp: clamp(2, round(down, calc((100cqw - 200px) / 23px), 1), 6); overflow: hidden; }
-.card-foot { display: flex; align-items: center; gap: var(--space-2xs); flex-wrap: wrap; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); font-size: var(--text-xs); flex: 0 0 auto; margin-top: auto; }
+/* 2026-11-30 v3：摘要行数按「每张卡实际剩余空间」动态算，不再写死。
+   CSS 的 line-clamp 只能写整数或按 cqw 估，估不准就会留白或切出半行字（v1/v2 的坑）。
+   这里让摘要 flex:1 1 0 吃满标题/别名/页脚之外的全部空间；site.js 用
+   「实测高度 ÷ 行高取整数」写 inline -webkit-line-clamp，空间多就多显示几行。
+   CSS 里的 4 行只是 JS 未加载时的兜底，防的是溢出（无省略号但仍完整可读）。 */
+.card-summary { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-sm); flex: 1 1 0; min-height: 0; line-height: 1.65; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.card-foot { display: flex; align-items: center; gap: var(--space-2xs); flex-wrap: wrap; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); font-size: var(--text-xs); flex: 0 0 auto; }
 .mini-tag { font-family: var(--font-outlier); font-size: 10.5px; color: var(--color-muted); background: var(--color-paper-2); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
 /* 🔴 2026-11-21：卡片里的 warn 文案整句中文，配合 nowrap 会把卡片 min-content 顶到 500~670px，
    390px 视口下整页横向溢出。卡片内改成可换行，全文留在详情页。
