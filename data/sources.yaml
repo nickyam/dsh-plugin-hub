@@ -409,3 +409,25 @@
   - 公众号
   - 单插件
   - 安全
+- id: wx-download-growth-2026-11-19
+  title: 两周下载量增长较快的10个DeepSeek Harness插件
+  kind: wechat
+  publisher: TwoPeanuts的AI（TwoPeanuts的AI）
+  url: https://mp.weixin.qq.com/s/soKbu76nXWo3E_VoCNxLMQ
+  date_note: 2026-11-19 17:47（浙江）
+  note: 第三十五篇。榜单文，从 11 月 14 日那期下载增长榜里挑两周增量较大的 10 个插件：dsh-windows-mcp、dsh-context、ds-harness-remote、dsh-genui、dsh-ops、dsh-see-now、dsh-free-search、dsh-purge、dsh-vision-router、dsh-mnemon。逐条按包名到官方仓库 README 与 npm registry 核实：8 个此前已收录只补发现线索（windows-mcp / context / remote / genui / ops / free-search / purge / vision-router），新建 2 条——dsh-see-now（SAOS-3624，Apache-2.0，屏幕/摄像头按变化帧拼图交给模型，npm latest 0.2.9）、dsh-mnemon（omdsh-dev，MIT，分层可组合记忆 + 记忆空间 + Skills 自进化，npm latest 0.5.57）。文章写的版本号（0.2.5 / 0.5.48 等）是核验当日快照，按纪律不写死进卡片，以 README/npm 现值为准。文章对 dsh-purge 的口径是「npm 只有 0.0.0-stage 占位包、原榜发行身份待确认、不给安装命令」，与第三十四篇按衍生分支 lzzzz666888/dsh-purge-optimized 收录不矛盾（一个说榜单原项身份未定、一个收可独立核实的衍生分支），已收条目不因此改动。文章点出的原图包名 dsh-harness-remote 实为 ds-harness-remote 与库内一致；各插件下载增长数据属特定时间切片，不采信进卡。
+  tags:
+  - 公众号
+  - 插件清单
+  - 下载榜
+- id: wx-synapse-2026-10-29
+  title: dsh插件推荐 - 把dsh的线性对话变成非线性对话，在画布中查看对话内容
+  kind: wechat
+  publisher: Patrick jj（Ai实用talk）
+  url: https://mp.weixin.qq.com/s/pcXteK74OB7c4B7kww3L6w
+  date_note: 2026-10-29 14:29（广东）
+  note: 第三十六篇。单插件深度文，主角 dsh-synapse（github.com/liangmianya/dsh-synapse，已在库），按官方 README 核对文章三处要点一致并补进已有条目 notes：DSH 插件按 profile 分套装（桌面 App 与 dsh web 互不影响，装错不报错只是顶部不出「会话地图」开关）、版本是硬门槛但包内未声明约束（进去了行为不对先查版本别急着重装）、一个 profile 只跑一个 dsh web（两实例共用同一画布文件，最后写的会盖掉前面的）。文章「只存画布元数据/卡片布局/分支锚点、不另造一套会话历史、不改 prompt/工具 schema」的边界叙述与 README 吻合，作为读者视角的边界说明吸收；「中文 3001 字、8 分钟」等阅读统计与作者评价不采信。本篇不新建条目。
+  tags:
+  - 公众号
+  - 单插件
+  - 会话地图

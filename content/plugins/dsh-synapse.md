@@ -25,7 +25,7 @@ params:
     - 双向同步：在地图或 DSH 原生对话中切换会话，当前上下文保持一致
     - 过程不挡路：工具调用与结果按 callId 折叠进对应回答，只显示「工具 N」
     tags: *id001
-    notes: 需 DeepSeek Harness >= 0.1.7-rc.2 与 Node.js >= 22.19.0；桌面 App 装完需重启，装到另一套 profile 时顶部看不到「会话地图」开关（把 --profile 换成另一套再装）。
+    notes: 需 DeepSeek Harness >= 0.1.7-rc.2 与 Node.js >= 22.19.0。装前三个坑（第二十八篇深度文与官方 README 一致）：DSH 插件按 profile 分套装，桌面 App 与 dsh web 互不影响，装错不报错只是顶部不出「会话地图」开关，换 --profile 重装即可；版本是硬门槛但包内未声明约束、装时不会拦，进得去却行为不对先查版本别急着重装；一个 profile 只跑一个 dsh web，两实例共用同一份画布文件，最后写的会盖掉前面的。画布只存元数据/卡片布局/分支锚点、血缘仍取 DSH 原生 fork 关系，删掉画布不丢会话，但它不是备份。
     repo_confirmed: true
     install_kind: plain
     dsh_host_label: ≥0.1.7-rc.2
@@ -42,13 +42,13 @@ params:
       forks_label: '74'
       pushed_date: '2026-11-24'
       stale: false
-    entry_updated: '2026-11-29'
+    entry_updated: '2026-11-30'
     category_label: 界面与体验
     status_label: 社区
     weight: 1020
     url: /plugins/dsh-synapse/
   generated: true
-lastmod: '2026-11-29'
+lastmod: '2026-11-30'
 ---
 
 DSH 的可视化对话工作台，把同一工作区中的会话、追问和分支组织成一张可浏览、可拖拽、可缩放的地图，保留 DSH 原生会话作为唯一事实来源。

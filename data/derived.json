@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-30 12:29",
+  "generated_at": "2026-11-30 12:34",
   "generated_date": "2026-11-30",
   "stats": {
-    "plugins": 151,
-    "repos_confirmed": 151,
+    "plugins": 153,
+    "repos_confirmed": 153,
     "categories": 13,
-    "stars_median": 511,
-    "stars_median_label": "511",
-    "gh_synced": 150,
-    "gh_synced_at": "2026-11-30T04:29:24Z",
+    "stars_median": 548,
+    "stars_median_label": "548",
+    "gh_synced": 152,
+    "gh_synced_at": "2026-11-30T04:34:00Z",
     "install_kinds": {
-      "plain": 47,
+      "plain": 49,
       "named": 36,
       "git": 36,
       "release": 4,
@@ -18,8 +18,8 @@
       "manual": 24,
       "none": 3
     },
-    "plain_count": 47,
-    "host_ranges": 33,
+    "plain_count": 49,
+    "host_ranges": 35,
     "host_notes": 16,
     "confusions": {
       "same_name": 8,
@@ -55,7 +55,7 @@
       "id": "memory",
       "label": "记忆与知识",
       "desc": "跨会话记忆、项目上下文、知识库",
-      "count": 16
+      "count": 17
     },
     {
       "id": "billing",
@@ -91,7 +91,7 @@
       "id": "visual",
       "label": "视觉与设计",
       "desc": "看图、UI 还原、图表与设计资产",
-      "count": 10
+      "count": 11
     },
     {
       "id": "content",
