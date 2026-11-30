@@ -40,16 +40,10 @@
       <div class="stat" title="把已确认官方仓库的插件各自星标从小到大排，取中间那个数；比「总和」更能代表典型体量"><strong>★ {{ $stats.stars_median_label }}</strong><span>仓库星标中位数 <abbr class="stat-q" title="中位数不是平均数：一半插件比它高、一半比它低，个别超大仓库拉不动它">?</abbr></span></div>
       <div class="stat"><strong>{{ $stats.categories }}</strong><span>个分类</span></div>
     </div>
-    <p class="stats-note">星标中位数：把已确认仓库的 {{ $stats.gh_synced }} 个插件按星标排序，取正中间那个数。不用总和，是因为总和会被 DSH 本体这类超大仓库一次性拉高，看不出「典型插件有多大」。</p>
   </div>
 </section>
 
 <div class="wrap" id="catalog">
-  <div class="notice">
-    <span class="notice-icon">!</span>
-    <div><strong>先说清楚：</strong>这是读书笔记式的索引，不是已实测的插件清单。每个插件的简介、安装、功能都按对应官方仓库的 README 整理；DSH 仍是开发者预览版，兼容性随时会变，安装前请回到官方仓库自行核对。<a href="{{ "about/" | relURL }}">收录方法</a></div>
-  </div>
-
   <div class="toolbar">
     <div class="searchbox">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
