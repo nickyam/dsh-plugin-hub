@@ -10,6 +10,8 @@
 
 **视觉**（2026-11-30 换肤）：DeepSeek 官网取向——纯白底、蓝白渐变柔光、圆角、多层柔和阴影、一套无衬线到底。主色沿用 **#3C5DFF**（DeepSeek 鲸鱼蓝，AGENTS 铁律 4 锁定），IBM Plex Mono 只留给版本号 / 命令 / 数字作工具感点缀；色板骨架参考 hallmark **Cobalt**（near-white + cobalt），已不再用早期的 **Almanac** 档案风（石板蓝纸底 / 方角 / 双线规 / 衬线正文）。仍是自建零依赖浅色主题，CSS 全在 `assets/css/main.css`，全站纯静态、无后端无统计。
 
+首页 hero 右侧「按名字找插件」面板的示例**每次刷新轮换**（2026-11-30 16:1x）：候选从 `confusions.yaml` 的同名消解 / 易错包名与 `plugins.yaml` 的 `dsh_host` 生成，共 50+ 条，不含编造内容；`layouts/index.html` 的内联脚本用 `sessionStorage` 记住上一条，连续刷新不会抽到同一条，禁用 JS 时保留静态默认示例。结果区固定高 97px、搜索框与说明各截 1/2 行，长短文案切换时面板不跳。
+
 ## 快速开始
 
 ```bash

@@ -13,7 +13,22 @@
     </div>
     {{/* 2026-11-30：换肤后 hero 从「档案卡」改成官网取向的圆角搜索面板。
         只示意本站真正做的那件事——按名字确认是不是同一个插件；不画假浏览器窗口，
-        不放编造的命令或数字。aria-hidden：纯装饰，正文已把信息说完。 */}}
+        不放编造的命令或数字。aria-hidden：纯装饰，正文已把信息说完。
+        2026-11-30 16:1x：示例改为每次刷新轮换，候选全部取自站内已有台账，
+        用 sessionStorage 避开上一条，保证连续刷新不会抽到同一条。 */}}
+    {{ $examples := slice }}
+    {{ range hugo.Data.confusions.same_name }}
+      {{ $examples = $examples | append (dict "id" (printf "same:%s" .key) "q" .key "kind" "同名消解" "title" .key "desc" .lead) }}
+    {{ end }}
+    {{ range hugo.Data.confusions.package_name }}
+      {{ $examples = $examples | append (dict "id" (printf "pkg:%s" .id) "q" .warn "kind" "易错包名" "title" (printf "%s → %s" .warn .use) "desc" .why) }}
+    {{ end }}
+    {{ range hugo.Data.plugins }}
+      {{ $plug := . }}
+      {{ with .dsh_host }}
+        {{ $examples = $examples | append (dict "id" (printf "host:%s" $plug.id) "q" $plug.name "kind" "宿主版本" "title" $plug.name "desc" (printf "要求 DSH %s，装前先对版本" .)) }}
+      {{ end }}
+    {{ end }}
     <aside class="hero-panel" aria-hidden="true">
       <div class="hero-panel-bar"><span>按名字找插件</span><kbd>⌘K</kbd></div>
       <div class="hero-panel-body">
@@ -33,6 +48,34 @@
         <p class="hero-panel-foot">内容以官方仓库 README 为准</p>
       </div>
     </aside>
+    <script>
+    (function () {
+      var ex = JSON.parse({{ $examples | jsonify }});
+      if (!ex || !ex.length) return;
+      var panel = document.querySelector('.hero-panel');
+      if (!panel) return;
+      var key = 'dsh-hero-example', prev = null;
+      try { prev = sessionStorage.getItem(key); } catch (e) {}
+      var pool = ex;
+      if (prev) {
+        var rest = ex.filter(function (x) { return x.id !== prev; });
+        if (rest.length) pool = rest;
+      }
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      if (!pick) return;
+      var q = panel.querySelector('.hero-panel-search span');
+      var caps = panel.querySelectorAll('.hero-panel-cap');
+      var k = panel.querySelector('.hero-panel-row-k');
+      var v = panel.querySelector('.hero-panel-row-v');
+      if (q) q.textContent = pick.q;
+      if (k) k.textContent = pick.title;
+      if (v) v.textContent = pick.desc;
+      Array.prototype.forEach.call(caps, function (cap) {
+        cap.classList.toggle('hero-panel-cap--on', cap.textContent.trim() === pick.kind);
+      });
+      try { sessionStorage.setItem(key, pick.id); } catch (e) {}
+    })();
+    </script>
   </div>
 </section>
 
