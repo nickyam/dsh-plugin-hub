@@ -292,17 +292,22 @@ button, input, select, textarea { font: inherit; }
 .card h3 a { color: var(--color-ink); text-decoration: none; }
 .card h3 a:hover { color: var(--color-accent-text); text-decoration: underline; }
 .aliases { font-size: var(--text-xs); color: var(--color-muted); margin: 0 0 var(--space-sm); line-height: 1.5; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; flex: 0 0 auto; }
-/* 摘要吃掉剩余高度，行数随卡片实际可用高度算（100cqw = 正方形内容边长）。
-   减掉徽章/标题/别名/页脚的常驻高度后按 23px 一行折算，最多 8 行；
-   浏览器不支持 round()/cqw 时退回 4 行，仍会截断出省略号。 */
-.card-summary { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-md); flex: 1 1 auto; min-height: 0; line-height: 1.65; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; -webkit-line-clamp: clamp(2, round(down, calc((100cqw - 168px) / 23px), 1), 8); overflow: hidden; }
-.card-foot { display: flex; align-items: center; gap: var(--space-2xs); flex-wrap: wrap; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); font-size: var(--text-xs); flex: 0 0 auto; }
+/* 2026-11-30 修 v2：摘要不再用 flex 拉伸去吃剩余高度——那样遇到「标题 2 行 +
+   别名 + 页脚 2 行」时容器只剩 2 行，而 line-clamp 算 4 行，省略号落在被切掉的第 4 行，
+   读者看到的就是半行字。改为摘要高度由 line-clamp 自己决定（flex:0 0 auto），
+   行数按最坏情况保守估算：100cqw = 正方形内容边长，减 200px 常驻高度后按 23px/行折算。
+   305px 卡 → 3 行，358px 卡 → 5 行；页脚 margin-top:auto 贴底，中间留白吸收差异。
+   不支持 round()/cqw 时退回 3 行。 */
+.card-summary { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-sm); flex: 0 0 auto; line-height: 1.65; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; -webkit-line-clamp: clamp(2, round(down, calc((100cqw - 200px) / 23px), 1), 6); overflow: hidden; }
+.card-foot { display: flex; align-items: center; gap: var(--space-2xs); flex-wrap: wrap; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); font-size: var(--text-xs); flex: 0 0 auto; margin-top: auto; }
 .mini-tag { font-family: var(--font-outlier); font-size: 10.5px; color: var(--color-muted); background: var(--color-paper-2); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
 /* 🔴 2026-11-21：卡片里的 warn 文案整句中文，配合 nowrap 会把卡片 min-content 顶到 500~670px，
-   390px 视口下整页横向溢出。卡片内改成可换行 + 最多两行，全文留在详情页。 */
+   390px 视口下整页横向溢出。卡片内改成可换行，全文留在详情页。
+   2026-11-30 v2：正方形容不下两行 warn（标题两行时页脚 72.8px 会把卡撑溢出 10px），
+   warn 压到 1 行；「4 天前有提交」那个正常 mini-tag 仍可换行，别一起压。 */
 .card-foot { align-items: flex-start; }
 .card-foot .mini-tag { white-space: normal; overflow-wrap: anywhere; text-align: left; }
-.card-foot .mini-tag-warn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.45; }
+.card-foot .mini-tag-warn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; line-height: 1.45; }
 .mini-tag--warn { color: var(--color-ink-2); background: var(--color-paper-3); }
 .mini-tag--accent { color: var(--color-accent-text); background: var(--color-accent-wash); }
 .card-gh { flex-shrink: 0; display: inline-flex; align-items: baseline; gap: 3px; font-family: var(--font-outlier); font-size: 12px; color: var(--color-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
