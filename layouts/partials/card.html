@@ -24,7 +24,7 @@
     {{ with $p.gh }}{{ with .stars_label }}<span class="card-gh" title="GitHub 仓库星标数，抓取快照"><span aria-hidden="true">★</span> {{ . }}</span>{{ end }}{{ end }}
   </div>
   {{ with $p.aliases }}<p class="aliases">也叫 {{ delimit . "、" }}</p>{{ end }}
-  <p class="card-summary">{{ $p.summary }}</p>
+  <p class="card-summary"><span class="card-summary-in">{{ $p.summary }}</span></p>
   <div class="card-foot">
     {{ with $p.gh }}{{ with .pushed_date }}<span class="mini-tag" data-pushed="{{ . }}">{{ . }}</span>{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}{{ else }}<span class="mini-tag">未取到仓库数据</span>{{ end }}
     {{/* 2026-11-29：宿主版本。短标签由 build_data.py 的 host_label() 算好——

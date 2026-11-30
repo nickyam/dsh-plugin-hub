@@ -37,6 +37,50 @@
   }
 })();
 
+/* ── 整卡可点：点卡片任意空白/摘要/页脚进详情页（2026-11-30） ──
+   卡片出现在首页 / 分类页 / 标签页，里面只有两个链接：标题（进详情）与
+   左上角分类徽章（进分类页）。徽章放过、其余区域点一下就进详情页；
+   标题链接保持原生行为，键盘 Tab + 回车照常可用。
+   两处防误触：拖选文字（按下到抬起位移 >6px）不跳；修饰键/中键开新标签。 */
+(function () {
+  var downX = 0, downY = 0;
+  document.addEventListener('mousedown', function (e) {
+    downX = e.clientX; downY = e.clientY;
+  }, true);
+
+  function targetCard(el) {
+    return el && el.closest ? el.closest('.card') : null;
+  }
+  function openDetail(card, e) {
+    var link = card.querySelector('h3 a');
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      window.open(link.href, '_blank', 'noopener');
+    } else {
+      window.location.href = link.href;
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.button !== 0 || e.defaultPrevented) return;
+    var card = targetCard(e.target);
+    if (!card || card.hidden) return;
+    if (e.target.closest('.cat-badge')) return;   // 分类徽章仍进分类页
+    if (e.target.closest('a')) return;            // 标题等真实链接走原生行为
+    if (Math.abs(e.clientX - downX) > 6 || Math.abs(e.clientY - downY) > 6) return; // 拖选文字
+    openDetail(card, e);
+  });
+
+  document.addEventListener('auxclick', function (e) {
+    if (e.button !== 1) return;                   // 中键新标签
+    var card = targetCard(e.target);
+    if (!card || card.hidden || e.target.closest('a')) return;
+    e.preventDefault();
+    var link = card.querySelector('h3 a');
+    if (link) window.open(link.href, '_blank', 'noopener');
+  });
+})();
+
 (function () {
   /* ── 详情页：复制安装命令（所有页面都跑，和首页搜索无关） ── */
   function bindCopy() {
@@ -104,17 +148,20 @@
     var cards = document.querySelectorAll('.card');
     cards.forEach(function (card) {
       var sm = card.querySelector('.card-summary');
-      if (!sm || !card.offsetParent) return;   // hidden 卡片跳过
-      var lh = parseFloat(getComputedStyle(sm).lineHeight);
+      var inner = sm && sm.querySelector('.card-summary-in');
+      if (!sm || !inner || !card.offsetParent) return;   // hidden 卡片跳过
+      var lh = parseFloat(getComputedStyle(inner).lineHeight);
       if (!lh || lh <= 0) return;
-      /* 先清掉上次的 max-height 再量：否则 resize 变大后量到的还是旧值。
-         必须把高度钉成「行数 × 行高」的整数倍——flex 分配的剩余高度常带零头，
+      /* 先清掉内层上次的 max-height 再量外层：否则 resize 变大后量到的还是旧值。
+         外层 .card-summary 是 flex:1 + justify-content:center，负责占满剩余空间并
+         把文字垂直居中；内层 .card-summary-in 才做 line-clamp 截断。
+         必须把内层高度钉成「行数 × 行高」的整数倍——flex 分配的剩余高度常带零头，
          只写 line-clamp 的话，多出的零头会让浏览器把下一行上半截画出来（半行字）。 */
-      sm.style.maxHeight = '';
+      inner.style.maxHeight = '';
       var h = sm.getBoundingClientRect().height;
       var lines = Math.max(1, Math.floor(h / lh));
-      sm.style.maxHeight = (lines * lh) + 'px';
-      sm.style.webkitLineClamp = String(lines);
+      inner.style.maxHeight = (lines * lh) + 'px';
+      inner.style.webkitLineClamp = String(lines);
     });
   }
   fitSummaries();
