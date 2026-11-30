@@ -1,4 +1,42 @@
 /* 首页筛选 / 本地搜索 / 分类吸顶 / 复制命令，零依赖 */
+
+/* ── 明暗切换：全站都要跑，必须放在下面 `if (!input) return` 之前 ── */
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('[data-theme-toggle]');
+  var meta = document.querySelector('meta[data-theme-color]');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function apply(theme, save) {
+    root.dataset.theme = theme;
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#ffffff');
+    if (btn) {
+      var name = theme === 'dark' ? '切换到浅色模式' : '切换到暗色模式';
+      btn.setAttribute('aria-label', name);
+      btn.setAttribute('title', name);
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    }
+    if (save) { try { localStorage.setItem('dsh-theme', theme); } catch (e) {} }
+  }
+
+  apply(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+
+  if (btn) btn.addEventListener('click', function () {
+    apply(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  });
+
+  /* 系统主题变化只在用户没手动点过时跟随；点过之后以 localStorage 为准。 */
+  if (mq) {
+    var onChange = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('dsh-theme'); } catch (err) {}
+      if (saved !== 'light' && saved !== 'dark') apply(e.matches ? 'dark' : 'light', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+})();
+
 (function () {
   /* ── 详情页：复制安装命令（所有页面都跑，和首页搜索无关） ── */
   function bindCopy() {

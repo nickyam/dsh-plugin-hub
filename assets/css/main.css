@@ -93,6 +93,30 @@
   --filters-bar-h: 62px;
 }
 
+/* ── Dark tokens：同一套组件只换色板，主色 #3C5DFF 保持不变（AGENTS 铁律 4）。
+   暗底上把蓝字提亮到 #9fb0ff 保 WCAG AA；所有组件颜色都走变量，无硬编码白块。 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0b1120;
+  --color-paper-2: #111a2e;
+  --color-paper-3: #1b2740;
+  --color-sheet: #142038;
+  --color-ink: #f1f5f9;
+  --color-ink-2: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-rule: #24334f;
+  --color-rule-2: #3a4c6b;
+  --color-accent-text: #9fb0ff;
+  --color-accent-2: #6b83ff;
+  --color-accent-wash: rgba(60, 93, 255, .18);
+  --color-focus: #9fb0ff;
+  --color-danger: #f08a80;
+  --color-backdrop: rgba(2, 6, 23, .72);
+  --color-shadow-soft: rgba(0, 0, 0, .28);
+  --color-shadow-mid: rgba(0, 0, 0, .44);
+  --color-shadow-strong: rgba(0, 0, 0, .66);
+}
+
 /* ── Base ────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -161,6 +185,13 @@ button, input, select, textarea { font: inherit; }
 .nav sup { font-family: var(--font-outlier); font-size: 10px; color: var(--color-accent-text); margin-left: 3px; }
 .header-search { display: inline-flex; align-items: center; gap: 7px; border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); padding: 7px 13px; border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; transition: border-color var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out); }
 .header-search:hover { border-color: var(--color-rule-2); background: var(--color-paper); text-decoration: none; }
+/* 明暗切换：浅色显月亮（点它变暗），暗色显太阳（点它变亮）。图标纯装饰，文字靠 aria-label。 */
+.theme-toggle { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink-2); cursor: pointer; transition: background var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.theme-toggle:hover { background: var(--color-paper-3); border-color: var(--color-rule-2); color: var(--color-accent-text); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* ── Hero（蓝白渐变 + 圆角搜索面板，取代 Almanac 档案卡）── */
 .hero {

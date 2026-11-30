@@ -18,8 +18,23 @@
     {{- $desc = printf "标签「%s」下的 %d 个 DSH 插件，简介、安装命令与功能亮点均依据官方 GitHub 仓库 README 整理。" .Title (len .Pages) -}}
   {{- end -}}
   <meta name="description" content="{{ $desc }}">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  {{/* 首屏防闪：在 CSS 之前定好主题，暗色用户不会先看到一帧白底。
+       无后端，偏好只存 localStorage；读不到（隐私模式等）就跟随系统。 */}}
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('dsh-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+        var m = document.querySelector('meta[data-theme-color]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#0b1120' : '#ffffff');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="{{ .Permalink }}">
 
   {{/* 标签索引页与「只挂一两个插件」的标签页一律 noindex：307 个标签里 247 个只挂 1 条，属于薄内容重复页。
