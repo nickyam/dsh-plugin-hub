@@ -470,7 +470,7 @@ button, input, select, textarea { font: inherit; }
      实测（真 390×844）旧档案卡会把分类栏挤到 1514px、第一张卡挤到 1652px，约两屏。 */
   .hero-panel-caps, .hero-panel-foot { display: none; }
   .hero-panel-body { padding: var(--space-md); }
-  /* 首屏副文案长句在小屏收 4 行，完整意思仍可从「看收录方法」进 about 读 */
+  /* 首屏副文案长句在小屏收 4 行，完整意思仍可从「关于本站」进 about 读 */
   .hero-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 
   /* 触控目标：窄屏把可点元素的命中区补到 ≥24px（WCAG 2.2 SC 2.5.8）。
