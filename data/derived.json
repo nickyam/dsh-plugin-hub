@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-30 12:34",
-  "generated_date": "2026-11-30",
+  "generated_at": "2026-12-02 23:17",
+  "generated_date": "2026-12-02",
   "stats": {
-    "plugins": 153,
-    "repos_confirmed": 153,
+    "plugins": 154,
+    "repos_confirmed": 154,
     "categories": 13,
-    "stars_median": 548,
-    "stars_median_label": "548",
-    "gh_synced": 152,
-    "gh_synced_at": "2026-11-30T04:34:00Z",
+    "stars_median": 575,
+    "stars_median_label": "575",
+    "gh_synced": 153,
+    "gh_synced_at": "2026-12-02T15:17:25Z",
     "install_kinds": {
-      "plain": 49,
+      "plain": 50,
       "named": 36,
       "git": 36,
       "release": 4,
@@ -18,9 +18,9 @@
       "manual": 24,
       "none": 3
     },
-    "plain_count": 49,
+    "plain_count": 50,
     "host_ranges": 35,
-    "host_notes": 16,
+    "host_notes": 17,
     "confusions": {
       "same_name": 8,
       "package_name": 10
@@ -91,7 +91,7 @@
       "id": "visual",
       "label": "视觉与设计",
       "desc": "看图、UI 还原、图表与设计资产",
-      "count": 11
+      "count": 12
     },
     {
       "id": "content",

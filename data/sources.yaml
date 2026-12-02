@@ -431,3 +431,15 @@
   - 公众号
   - 单插件
   - 会话地图
+- id: wx-drawai-2026-11-29
+  title: dsh插件推荐 - dsh-drawai 更新到 0.4.9：右栏一块能跟模型一起改的画布
+  kind: wechat
+  publisher: Patrick jj（Ai实用talk）
+  url: https://mp.weixin.qq.com/s/6dWif9nAED36cJkeQb-ezQ
+  date_note: 2026-11-29 14:23（广东）
+  note: 第三十七篇。单插件深度文，主角 dsh-drawai（github.com/fourzkw/dsh-drawai，MIT，master，npm latest 0.4.10，★957），此前未收录，本篇新建条目。文章 0.4.9 三个更新点按官方 docs/release.md 核对一致：motion_setup（status/prepare）把「装 260MB 视频运行时 + 110MB FFmpeg」从工具调用的 await 里挪出、signal 一路传到渲染/裁切/拼图/ffmpeg 使取消真的能取消、运行时安装改可复用 staging 目录抗摔。其余要点与官方 README 吻合：diagram_read/apply/export 三工具、expectRevision 并发护栏、旧 .drawio 迁移保留原文件、视频节点 + shotcraft_search 镜头卡 + motion_project/motion_preview/motion_render apply 回填、15 种整片风格、文生图已暂停、复刻不保证与原素材完全一致。宿主按 peer @deepseek-ai/dsh-tools 三段范围（非单一连续区间），按纪律写 dsh_host_note 不写 dsh_host；README 安装示例写 @0.4.6、npm 现值已 0.4.10，安装栏不写死版本。文章「500 多兆」与官方 release 的 260MB+110MB 口径不同，样片描述、作者对排版能力的评价、阅读统计与结尾三连号召不采信。
+  tags:
+  - 公众号
+  - 单插件
+  - 画布
+  - 视频
