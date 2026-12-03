@@ -1,8 +1,8 @@
 {{ $base := "" }}{{ with .File }}{{ $base = .BaseFileName }}{{ end }}
 {{/* 2026-12-03：页头并入凌零集全站骨架。
-     第一行 = 全站板块（AI 资源清单 / DSH 插件图谱 / 札记），品牌回凌零集首页；
-     第二行 = 本板块内导航（插件库 / 别装错 / 分类 / 怎么装 / 关于本站）。
-     以前「插件库、别装错」和品牌挤在一行，分不清是全站导航还是站内导航。 */}}
+     只有一行：品牌 + 全站板块（AI 资源清单 / DSH 插件图谱 / 札记）。
+     板块内页面（插件库 / 别装错 / 分类 / 怎么装 / 关于本站）改由页脚与首页入口承担，
+     不再单独占一条二级导航带（与主站 /free/、/blog/ 保持一致）。 */}}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="凌零集（Limzero AI Hub）首页">
@@ -28,14 +28,3 @@
     </button>
   </div>
 </header>
-<nav class="subnav" aria-label="DSH 插件图谱导航">
-  <div class="wrap subnav-in">
-    <a href="{{ "plugins/" | relURL }}" {{ if eq .Section "plugins" }}aria-current="page"{{ end }}>插件库</a>
-    {{/* 本站在聚合站之外唯一有结构性优势的东西——同名消解。
-       放在第二个位置，是因为「别装错」比「分类浏览」更能说明这个站的不同。 */}}
-    <a href="{{ "confusions/" | relURL }}" {{ if eq .Type "confusions" }}aria-current="page"{{ end }}>别装错</a>
-    <a href="{{ "categories/" | relURL }}" {{ if eq .Type "categories" }}aria-current="page"{{ end }}>分类</a>
-    <a href="{{ "guide/" | relURL }}" {{ if eq $base "guide" }}aria-current="page"{{ end }}>怎么装</a>
-    <a href="{{ "about/" | relURL }}" {{ if eq $base "about" }}aria-current="page"{{ end }}>关于本站</a>
-  </div>
-</nav>
