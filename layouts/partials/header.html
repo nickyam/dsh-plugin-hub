@@ -1,26 +1,26 @@
 {{ $base := "" }}{{ with .File }}{{ $base = .BaseFileName }}{{ end }}
+{{/* 2026-12-03：页头并入凌零集全站骨架。
+     第一行 = 全站板块（AI 资源清单 / DSH 插件图谱 / 札记），品牌回凌零集首页；
+     第二行 = 本板块内导航（插件库 / 别装错 / 分类 / 怎么装 / 关于本站）。
+     以前「插件库、别装错」和品牌挤在一行，分不清是全站导航还是站内导航。 */}}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首页">
-      <span class="brand-mark">DSH</span>
-      <span class="brand-text">插件图谱<small>非官方中文资料库</small></span>
+    <a class="brand" href="/" aria-label="凌零集（Limzero AI Hub）首页">
+      <span class="brand-mark">凌</span>
+      <span class="brand-text">凌零集<small>LIMZERO AI HUB</small></span>
     </a>
-    <nav class="nav" aria-label="主导航">
-      <a href="{{ "plugins/" | relURL }}" {{ if eq .Section "plugins" }}class="is-current"{{ end }}>插件库</a>
-      {{/* 2026-11-29：本站在聚合站之外唯一有结构性优势的东西——同名消解。
-         放在第二个位置，是因为「别装错」比「分类浏览」更能说明这个站的不同。 */}}
-      <a href="{{ "confusions/" | relURL }}" {{ if eq .Type "confusions" }}class="is-current"{{ end }}>别装错</a>
-      <a href="{{ "categories/" | relURL }}" {{ if eq .Type "categories" }}class="is-current"{{ end }}>分类</a>
-      <a href="{{ "guide/" | relURL }}" {{ if eq $base "guide" }}class="is-current"{{ end }}>怎么装</a>
-      <a href="{{ "about/" | relURL }}" {{ if eq $base "about" }}class="is-current"{{ end }}>关于本站</a>
+    <nav class="nav" aria-label="全站板块">
+      <a href="/free/">AI 资源清单</a>
+      <a href="{{ site.Home.RelPermalink }}" class="is-current" aria-current="page">DSH 插件图谱</a>
+      <a href="/blog/">札记</a>
     </nav>
-    {{/* 全站搜索：以前只是个跳回首页 #catalog 的链接，详情页/分类页根本搜不了。现在唤起浮层。 */}}
+    {{/* 全站搜索：唤起本板块的插件搜索浮层（快捷键 / 或 ⌘K）。 */}}
     <button class="header-search" type="button" data-search-open aria-haspopup="dialog" title="搜索插件（快捷键 / 或 ⌘K）">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>搜插件</span>
       <kbd>/</kbd>
     </button>
-    {{/* 2026-11-30：明暗切换。浅色显月亮（点它变暗），暗色显太阳（点它变亮）；
+    {{/* 明暗切换。浅色显月亮（点它变暗），暗色显太阳（点它变亮）；
          图标纯装饰，状态与操作名由 JS 写进 aria-label / aria-pressed。 */}}
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到暗色模式" title="切换到暗色模式" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
@@ -28,3 +28,14 @@
     </button>
   </div>
 </header>
+<nav class="subnav" aria-label="DSH 插件图谱导航">
+  <div class="wrap subnav-in">
+    <a href="{{ "plugins/" | relURL }}" {{ if eq .Section "plugins" }}aria-current="page"{{ end }}>插件库</a>
+    {{/* 本站在聚合站之外唯一有结构性优势的东西——同名消解。
+       放在第二个位置，是因为「别装错」比「分类浏览」更能说明这个站的不同。 */}}
+    <a href="{{ "confusions/" | relURL }}" {{ if eq .Type "confusions" }}aria-current="page"{{ end }}>别装错</a>
+    <a href="{{ "categories/" | relURL }}" {{ if eq .Type "categories" }}aria-current="page"{{ end }}>分类</a>
+    <a href="{{ "guide/" | relURL }}" {{ if eq $base "guide" }}aria-current="page"{{ end }}>怎么装</a>
+    <a href="{{ "about/" | relURL }}" {{ if eq $base "about" }}aria-current="page"{{ end }}>关于本站</a>
+  </div>
+</nav>

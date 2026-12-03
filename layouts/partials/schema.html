@@ -28,7 +28,7 @@
   {{- with $p.repo }}{{ $app = merge $app (dict "codeRepository" .) }}{{ end -}}
   {{- with $p.install }}{{ $app = merge $app (dict "softwareHelp" (dict "@type" "CreativeWork" "text" .)) }}{{ end -}}
   {{- $crumbs := slice
-      (dict "@type" "ListItem" "position" 1 "name" "首页" "item" site.Home.Permalink)
+      (dict "@type" "ListItem" "position" 1 "name" "DSH 插件图谱" "item" site.Home.Permalink)
       (dict "@type" "ListItem" "position" 2 "name" "插件库" "item" (printf "%splugins/" site.Home.Permalink))
       (dict "@type" "ListItem" "position" 3 "name" $p.category_label "item" (printf "%scategories/%s/" site.Home.Permalink $p.category))
       (dict "@type" "ListItem" "position" 4 "name" $p.name "item" .Permalink) -}}

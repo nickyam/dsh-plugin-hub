@@ -171,13 +171,14 @@ button, input, select, textarea { font: inherit; }
 .brand:hover { text-decoration: none; }
 .brand-mark {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 34px; background: var(--color-accent); color: var(--color-accent-ink);
-  font-family: var(--font-outlier); font-weight: 500; font-size: 13px; letter-spacing: 0;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  /* 2026-12-03：徽章从鲸鱼蓝改成与主站凌零集一致的墨色（--color-ink 在暗色下自动反白），
+     蓝色留给交互控件 —— 页头一眼看出去，品牌与其他站点是同一个。 */
+  width: 26px; height: 26px; background: var(--color-ink); color: var(--color-paper);
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 0;
+  border-radius: 8px;
 }
 .brand-text { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); line-height: 1.15; display: flex; flex-direction: column; color: var(--color-ink); }
-.brand-text small { font-family: var(--font-body); font-weight: 400; font-size: 11px; color: var(--color-muted); }
+.brand-text small { font-family: var(--font-body); font-weight: 400; font-size: 10px; letter-spacing: .12em; color: var(--color-muted); }
 .nav { display: flex; align-items: center; gap: var(--space-2xs); flex: 1; }
 .nav a { color: var(--color-ink-2); font-size: var(--text-sm); padding: 7px 12px; text-decoration: none; border-radius: var(--radius-pill); transition: background var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .nav a:hover { background: var(--color-paper-3); text-decoration: none; }
@@ -193,6 +194,16 @@ button, input, select, textarea { font: inherit; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
+/* ── 板块内次级导航（与主站凌零集 .subnav 同款）───────────
+   2026-12-03：页头第一行是全站板块，第二行才是本板块内的页面。
+   不加 position:sticky —— 两行都吸顶会吃掉窄屏一半的首屏高度。 */
+.subnav { border-bottom: var(--rule-hair) solid var(--color-rule); background: color-mix(in srgb, var(--color-paper-2) 76%, transparent); }
+.subnav-in { display: flex; align-items: center; gap: var(--space-2xs); height: 42px; overflow-x: auto; scrollbar-width: none; }
+.subnav-in::-webkit-scrollbar { display: none; }
+.subnav a { font-size: var(--text-sm); color: var(--color-muted); padding: 5px 11px; border-radius: var(--radius-pill); text-decoration: none; white-space: nowrap; transition: background var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.subnav a:hover { color: var(--color-ink); background: var(--color-paper-3); text-decoration: none; }
+.subnav a[aria-current] { color: var(--color-accent-text); background: var(--color-accent-wash); font-weight: 500; }
+
 /* ── Hero（蓝白渐变 + 圆角搜索面板，取代 Almanac 档案卡）── */
 .hero {
   background:
@@ -201,7 +212,9 @@ button, input, select, textarea { font: inherit; }
   padding-top: var(--space-3xl); padding-bottom: 0;
 }
 .hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-2xl); align-items: center; }
-.hero h1 { margin: 0 0 var(--space-md); }
+.hero h1 { margin: 0 0 var(--space-md); display: flex; flex-direction: column; gap: 8px; }
+/* h1 现在是板块名，slogan 降为副题：字号压在 h1 的 55% 左右，仍用正文无衬线 */
+.hero h1 small { font-family: var(--font-body); font-size: clamp(1rem, 1.5vw, 1.28rem); font-weight: 500; color: var(--color-ink-2); letter-spacing: 0; line-height: 1.5; max-width: var(--measure-narrow); }
 .hero-sub { font-size: var(--text-lead); color: var(--color-ink-2); max-width: var(--measure-narrow); margin: 0 0 var(--space-lg); line-height: 1.6; }
 .hero-sub code { font-family: var(--font-outlier); font-size: .86em; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: 6px; padding: 1px 6px; color: var(--color-accent-text); overflow-wrap: anywhere; }
 .hero-sub strong { color: var(--color-ink); font-weight: 600; }
@@ -441,12 +454,12 @@ button, input, select, textarea { font: inherit; }
 
 /* ── Footer ─────────────────────────────────────────── */
 .site-footer { background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); margin-top: var(--space-2xl); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr; gap: var(--space-2xl); padding-top: var(--space-2xl); padding-bottom: var(--space-xl); }
+.footer-grid { display: grid; grid-template-columns: 2fr .85fr .85fr .9fr 1.4fr; gap: var(--space-xl); padding-top: var(--space-2xl); padding-bottom: var(--space-xl); }
 /* 第一列是品牌徽章（.brand-mark 34px 高），其余三列是 14px 的 h3（17.5px 高）。
    若 h3 保持自然高度，四列正文起点会差 16.5px——「浏览/本站/一句话免责」比
    第一列说明文字高一截，看起来不齐。把 h3 撑到与徽章同高并垂直居中，四列
    正文起点与标题中心全部对齐。 */
-.footer-grid h3 { min-height: 34px; display: flex; align-items: center; font-size: var(--text-sm); margin: 0 0 var(--space-md); color: var(--color-ink); font-family: var(--font-display); }
+.footer-grid h3 { min-height: 26px; display: flex; align-items: center; font-size: var(--text-sm); margin: 0 0 var(--space-md); color: var(--color-ink); font-family: var(--font-display); }
 .footer-grid a { display: block; font-size: var(--text-sm); color: var(--color-ink-2); margin-bottom: var(--space-sm); text-decoration: none; }
 .footer-grid a:hover { color: var(--color-accent-text); text-decoration: underline; }
 .footer-grid p { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-sm); line-height: 1.6; }
@@ -465,9 +478,12 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 700px) {
   :root { --header-h: auto; }
   .wrap { padding-inline: var(--gutter); }
-  .header-inner { height: auto; flex-wrap: wrap; gap: var(--space-sm); padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+  /* 2026-12-03：页头多了一行板块导航，390×844 上三行（品牌 106 + 二级 43）吃掉 149px，
+     近 18% 首屏。压缩上下内边距与行距，压到 ~116px。 */
+  .header-inner { height: auto; flex-wrap: wrap; gap: 6px; padding-top: 6px; padding-bottom: 6px; }
   .nav { order: 3; flex: 0 0 100%; width: 100%; overflow-x: auto; }
-  .nav a { padding: 5px 9px; white-space: nowrap; }
+  .nav a { padding: 4px 9px; white-space: nowrap; }
+  .subnav-in { height: 38px; }
   /* 小屏收起文字，只留图标 —— 以前整个隐藏，详情页在手机上就没有搜索入口了 */
   .header-search { padding: 6px 9px; }
   .header-search span, .header-search kbd { display: none; }

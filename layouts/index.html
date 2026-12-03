@@ -3,7 +3,9 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1>同名插件满天飞，<br>先确认你要装的是哪一个</h1>
+      {{/* 2026-12-03：h1 归位为板块名「DSH 插件图谱」，原来那句 slogan 降为副题。
+           以前进站第一眼看到的是一句口号，不知道自己在凌零集的哪个板块里。 */}}
+      <h1>DSH 插件图谱<small>同名插件满天飞，先确认你要装的是哪一个</small></h1>
       <p class="hero-sub">生态里同一族东西常常共用一个名字：有的叫 <code>dsh-web-ui-all</code>，有的叫 <code>@linxin666/dsh-web-all</code>，其实是一回事；而 <code>dsh-git-graph</code> 和 <code>dsh-git-graph-readonly</code> 却是两个完全不同的项目。本站 {{ $stats.plugins }} 条全部读过官方 GitHub 仓库的 README，把<strong>同名、近名、易错包名、宿主版本要求</strong>都标在卡片上——装之前先看一眼。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#catalog">浏览 {{ $stats.plugins }} 个插件</a>
