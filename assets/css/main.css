@@ -161,9 +161,9 @@ button, input, select, textarea { font: inherit; }
 /* ── Header ─────────────────────────────────────────── */
 .site-header {
   position: sticky; top: 0; z-index: 300;
-  background: color-mix(in srgb, var(--color-paper) 86%, transparent);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  backdrop-filter: saturate(180%) blur(14px);
+  /* 实底，不用毛玻璃：sticky 元素挂 backdrop-filter，滚动时要重绘整块模糊，
+     macOS 上会明显滞后——页头停在旧位置、下面空一截，看着像被截断。 */
+  background: var(--color-paper);
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 .header-inner { display: flex; align-items: center; gap: var(--space-lg); height: var(--header-h); }
@@ -249,7 +249,7 @@ button, input, select, textarea { font: inherit; }
 .searchbox { display: flex; align-items: center; gap: var(--space-sm); background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); padding: 0 var(--space-md); color: var(--color-muted); box-shadow: var(--shadow-card); transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
 .searchbox:focus-within { border-color: var(--color-accent); box-shadow: var(--shadow-focus), var(--shadow-card); }
 .searchbox input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 13px 0; font-size: var(--text-md); color: var(--color-ink); font-family: var(--font-body); }
-.filters-wrap { position: sticky; top: var(--header-real-h, 66px); z-index: 200; background: color-mix(in srgb, var(--color-paper) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); margin-bottom: var(--space-lg); }
+.filters-wrap { position: sticky; top: var(--header-real-h, 66px); z-index: 200; background: var(--color-paper); margin-bottom: var(--space-lg); }
 .filters-wrap.is-stuck { box-shadow: inset 0 -1px 0 var(--color-rule), 0 12px 22px -20px var(--color-shadow-strong); }
 .filters { display: flex; gap: var(--space-xs); overflow-x: auto; padding: var(--space-md) 0 var(--space-xs); scrollbar-width: thin; scroll-behavior: smooth; }
 .filters::-webkit-scrollbar { height: 4px; }
